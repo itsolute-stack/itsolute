@@ -277,6 +277,8 @@ function mapServiceParam(p?: string) {
     // These must match lib/content/copy/contact.ts serviceOptions exactly —
     // the form preselects by string equality, so a near-miss silently
     // preselects nothing.
+    case 'shutter-automation':
+      return 'Rolling shutter automation'
     case 'video-door-phones':
       return 'Video door phone'
     case 'smart-door-locks':

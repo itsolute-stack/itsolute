@@ -244,6 +244,16 @@ export function EntranceDistrictPage({ slug }: { slug: string }) {
             <p className="mt-6 text-base md:text-lg text-slate-600 leading-relaxed">
               {d.alsoAtEntrance.body}
             </p>
+            <p className="mt-4 text-base md:text-lg text-slate-600 leading-relaxed">
+              {d.shutterLine}{' '}
+              <Link
+                href="/shutter-automation"
+                className="text-[color:var(--color-electric)] hover:underline"
+              >
+                Rolling shutter automation
+              </Link>
+              .
+            </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
               <Link
                 href={DOOR_PHONES_HREF}

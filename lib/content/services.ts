@@ -9,6 +9,7 @@ import {
   Fence,
   House,
   MapPin,
+  RectangleHorizontal,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -152,6 +153,21 @@ export const services: Service[] = [
       'Entrance automation AMC',
     ],
     href: '/entrance-automation',
+  },
+  {
+    slug: 'shutter-automation',
+    title: 'Rolling Shutter Automation',
+    tagline: 'Motorise a new or existing rolling shutter.',
+    description:
+      'Automatic rolling shutters for shops, homes and garages across Kerala \u2014 side and centre motors, remote control as standard, fitted to new or existing shutters.',
+    icon: RectangleHorizontal,
+    features: [
+      'Shop and showroom shutters',
+      'Home, garage and car porch shutters',
+      'Motorising an existing shutter',
+      'Remote control, with app on selected models',
+    ],
+    href: '/shutter-automation',
   },
   {
     slug: 'karnataka',

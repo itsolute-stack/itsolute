@@ -124,6 +124,16 @@ export const clusters = {
     hubLabel: 'See Karnataka',
     group: 'automation',
   },
+  'shutter-automation': {
+    slug: 'shutter-automation',
+    name: 'Shutter automation',
+    shortName: 'Shutters',
+    description:
+      'Motorised rolling shutters for shops, homes and garages \u2014 motor types, retrofits and what decides the cost.',
+    hubUrl: '/shutter-automation',
+    hubLabel: 'See shutter automation',
+    group: 'automation',
+  },
 } as const satisfies Record<string, Cluster>
 
 export type ClusterSlug = keyof typeof clusters

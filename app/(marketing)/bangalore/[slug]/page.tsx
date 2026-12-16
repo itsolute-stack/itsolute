@@ -16,6 +16,7 @@ import {
   getAllBangaloreAreaSlugs,
 } from '@/lib/content/copy/bangaloreAreas'
 import { AreaPage } from '@/components/bangalore/AreaPage'
+import { ShutterCrossLink } from '@/components/shutter/ShutterCrossLink'
 import { BENGALURU_BUSINESS_ID } from '@/lib/schema'
 import { SITE_URL } from '@/lib/content/site'
 
@@ -139,6 +140,7 @@ export default async function BangaloreServicePage({
       }}
       extraSection={
         <>
+          {slug === 'roller-gate-automation' ? <ShutterCrossLink /> : null}
           {included}
           {areaLinks.length > 0 ? (
             <Section theme="light" size="md">

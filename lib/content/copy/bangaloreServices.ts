@@ -537,7 +537,7 @@ export const bangaloreServices: Record<string, EntranceProduct> = {
         {
           icon: Gauge,
           title: 'First, the thing people mean',
-          body: 'A roller gate here means a swing gate with a motorised wheel at the bottom of each leaf, rolling along the ground to open it. It is not a rolling shutter, and we do not install shutters.',
+          body: 'A roller gate here means a swing gate with a motorised wheel at the bottom of each leaf, rolling along the ground to open it. It is not a rolling shutter — that is a different product, and we automate those too.',
         },
         {
           icon: DoorOpen,
@@ -584,7 +584,7 @@ export const bangaloreServices: Record<string, EntranceProduct> = {
         },
         {
           title: 'No shutter confusion',
-          body: 'If what you actually want is a rolling shutter, we will say so at the enquiry rather than at the survey. We do not install shutters, and sending you to the right trade early is cheaper for you.',
+          body: 'If what you actually want is a motorised rolling shutter, say so at the enquiry and we will point you at the right page rather than surveying the wrong thing. We automate those as well — they are simply a different job from a gate.',
         },
       ],
     },
@@ -635,7 +635,7 @@ export const bangaloreServices: Record<string, EntranceProduct> = {
     faqs: [
       {
         q: 'Is a roller gate the same as a rolling shutter?',
-        a: 'No, and the words cause genuine confusion so it is worth being blunt. A rolling shutter is a slatted curtain that rolls up into a box above the opening, usually on a shopfront. A roller gate, in the sense we use it, is an ordinary swing gate with a motorised wheel at the bottom of each leaf that rolls along the ground. We install the second and not the first.',
+        a: 'No, and the words cause genuine confusion so it is worth being blunt. A rolling shutter is a slatted curtain that rolls up into a box above the opening, usually on a shopfront. A roller gate, in the sense we use it, is an ordinary swing gate with a motorised wheel at the bottom of each leaf that rolls along the ground. We install both, but they are separate jobs — if it is the shutter you want, see our rolling shutter automation page.',
       },
       {
         q: 'Why choose wheel-drive over an arm motor?',

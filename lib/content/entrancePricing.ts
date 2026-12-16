@@ -310,6 +310,68 @@ export const SMART_LOCK_PRICES: PriceRow[] = []
 /** Empty on purpose — see the note above. */
 export const CURTAIN_MOTOR_PRICES: PriceRow[] = []
 
+/* -------------------------------------------------------------------------
+ * Rolling shutter automation.
+ *
+ * Motors fitted to new or existing rolling shutters. Priced per slot and all
+ * three slots are empty on purpose: a shutter motor is quoted from width,
+ * weight, slat type and motor type together, and a single "from" figure drawn
+ * before any of those are known would mislead on most jobs.
+ *
+ * While a slot is empty the page shows SHUTTER_NO_PRICE_NOTE instead of a
+ * table and emits no Offer schema. Fill a slot and the table and the Offer
+ * appear on their own:
+ *
+ *   export const SHUTTER_PRICES: Record<ShutterProductKey, PriceRow[]> = {
+ *     'shop-shutter': [{ label: 'Side motor, up to 4 m', from: '₹X', minPrice: X }],
+ *     ...
+ *   }
+ *
+ * Keep every figure GST-inclusive, like the gate and barrier prices above.
+ * Karnataka reads the same slots through regionShutterPrices(), which applies
+ * BANGALORE_UPLIFT — so filling a slot once prices both regions.
+ * ---------------------------------------------------------------------- */
+
+export type ShutterProductKey =
+  | 'shop-shutter'
+  | 'home-garage-shutter'
+  | 'motorise-existing'
+
+/** Empty on purpose — see the note above. */
+export const SHUTTER_PRICES: Record<ShutterProductKey, PriceRow[]> = {
+  'shop-shutter': [],
+  'home-garage-shutter': [],
+  'motorise-existing': [],
+}
+
+/** Shown instead of a price table while a shutter slot is empty. */
+export const SHUTTER_NO_PRICE_NOTE =
+  'Price depends on shutter size, weight and motor type \u2014 quoted after a free site survey.'
+
+/**
+ * Shutter rows for a region. Kerala returns the slot untouched; Karnataka
+ * lifts every figure by BANGALORE_UPLIFT, exactly as gates and barriers do.
+ * An empty slot stays empty in both.
+ */
+export function regionShutterPrices(
+  key: ShutterProductKey,
+  region: PriceRegion,
+): PriceRow[] {
+  const rows = SHUTTER_PRICES[key]
+  if (region === 'kerala') return rows
+  return rows.map((r) => {
+    const minPrice = r.minPrice + BANGALORE_UPLIFT
+    return { label: r.label, from: inr(minPrice), minPrice }
+  })
+}
+
+/** Every shutter row for a region, for the hub's combined table. */
+export function allShutterPrices(region: PriceRegion): PriceRow[] {
+  return (Object.keys(SHUTTER_PRICES) as ShutterProductKey[]).flatMap((k) =>
+    regionShutterPrices(k, region),
+  )
+}
+
 /** Shown instead of a price table while a product's price slot is empty. */
 export const NO_PRICE_NOTE =
   'Price depends on the model and your site — quoted after a free site survey.'

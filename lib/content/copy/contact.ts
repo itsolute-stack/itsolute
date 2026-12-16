@@ -18,6 +18,7 @@ export const contactCopy = {
     'Networking / WiFi setup',
     'CCTV & surveillance',
     'Entrance automation (gates / barriers)',
+    'Rolling shutter automation',
     'Video door phone',
     'Smart door lock',
     'Curtain / blind motors',

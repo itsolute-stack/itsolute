@@ -101,6 +101,7 @@ export default function HomePage() {
             href: '/entrance-automation',
           },
           { label: 'Home automation', href: '/home-automation' },
+          { label: 'Rolling shutter automation', href: '/shutter-automation' },
         ]}
         image={images.entranceFeature}
       />

@@ -6,6 +6,7 @@ import { Container } from '@/components/layout/Container'
 import { Section } from '@/components/layout/Section'
 import { SectionHeader } from '@/components/shared/SectionHeader'
 import { ProductPage } from '@/components/products/ProductPage'
+import { ShutterCrossLink } from '@/components/shutter/ShutterCrossLink'
 import {
   getEntranceProduct,
   getAllEntranceSlugs,
@@ -64,7 +65,9 @@ export default async function EntranceProductPage({
         `${rowLabel} installed by ITSolute across Kerala, with safety sensors and battery backup as standard. Starting price includes GST.`
       }
       extraSection={
-        <Section theme="light" size="md">
+        <>
+          {slug === 'automatic-gates' ? <ShutterCrossLink /> : null}
+          <Section theme="light" size="md">
           <Container>
             <SectionHeader
               eyebrow="AREAS WE SERVE"
@@ -84,7 +87,8 @@ export default async function EntranceProductPage({
               ))}
             </div>
           </Container>
-        </Section>
+          </Section>
+        </>
       }
     />
   )

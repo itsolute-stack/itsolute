@@ -93,6 +93,12 @@ export const entranceHubCopy = {
         tagline: 'Fingerprint, PIN, card or app.',
         blurb: 'Keyless entry fitted to the door you already have, with a mechanical key as backup. Unlock methods vary by model, and temporary codes for guests or domestic help are available on selected models.',
       },
+      {
+        title: 'Rolling Shutter Automation',
+        href: '/shutter-automation',
+        tagline: 'Motorise a new or existing shutter.',
+        blurb: 'Automatic rolling shutters for shops, homes and garages — side and centre motors, opened on a remote instead of by hand. Fitted to the shutter you already have, or a new one.',
+      },
     ],
   },
 

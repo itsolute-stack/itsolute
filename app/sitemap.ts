@@ -8,6 +8,7 @@ import { getAllHomeAutomationSlugs } from '@/lib/content/copy/homeAutomation'
 import { getAllBangaloreServiceSlugs } from '@/lib/content/copy/bangaloreServices'
 import { getAllBangaloreAreaSlugs } from '@/lib/content/copy/bangaloreAreas'
 import { getAllKarnatakaCitySlugs } from '@/lib/content/copy/karnataka'
+import { getAllShutterSlugs } from '@/lib/content/copy/shutterAutomation'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date()
@@ -33,6 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/networking', priority: 0.8, changeFreq: 'monthly' },
     { path: '/cctv', priority: 0.9, changeFreq: 'monthly' },
     { path: '/entrance-automation', priority: 0.9, changeFreq: 'monthly' },
+    { path: '/shutter-automation', priority: 0.9, changeFreq: 'monthly' },
     { path: '/home-automation', priority: 0.9, changeFreq: 'monthly' },
     { path: '/automation', priority: 0.9, changeFreq: 'monthly' },
     { path: '/connect', priority: 0.9, changeFreq: 'monthly' },
@@ -89,6 +91,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }))
 
+  const shutterPages = getAllShutterSlugs().map((slug) => ({
+    url: `${base}/shutter-automation/${slug}`,
+    lastModified: now,
+    changeFrequency: 'monthly' as const,
+    priority: 0.9,
+  }))
+
   const karnatakaCityPages = getAllKarnatakaCitySlugs().map((slug) => ({
     url: `${base}/karnataka/${slug}`,
     lastModified: now,
@@ -116,6 +125,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...bangaloreServicePages,
     ...bangaloreAreaPages,
     ...karnatakaCityPages,
+    ...shutterPages,
     ...industryPages,
     ...blogPosts,
   ]

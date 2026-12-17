@@ -1,6 +1,6 @@
 import Script from 'next/script'
 import Link from 'next/link'
-import { ArrowRight, Check } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { Container } from '@/components/layout/Container'
 import { Section } from '@/components/layout/Section'
 import { SectionHeader } from '@/components/shared/SectionHeader'
@@ -20,14 +20,14 @@ import { serviceSchema, faqSchema, breadcrumbSchema, productOffersSchema } from 
 const ROWS = allShutterPrices('kerala')
 
 export const metadata = {
-  title: { absolute: 'Rolling Shutter Automation in Kerala | ITSolute' },
+  title: { absolute: 'Automatic Rolling Shutters for Homes in Kerala' },
   description:
-    'Motorise a new or existing rolling shutter for shops, homes and garages across Kerala. Side and centre motors, remote control. Free site survey.',
+    'Motorised window, car porch, garage and balcony rolling shutters for Kerala homes. Close them all on a remote. Free site survey.',
   alternates: { canonical: `${SITE_URL}/shutter-automation` },
   openGraph: {
-    title: 'Rolling Shutter Automation in Kerala | ITSolute',
+    title: 'Automatic Rolling Shutters for Homes in Kerala',
     description:
-      'Automatic rolling shutters for shops, homes and garages across Kerala. Free site survey.',
+      'Motorised window, car porch, garage and balcony rolling shutters for Kerala homes. Free site survey.',
     url: `${SITE_URL}/shutter-automation`,
   },
 }
@@ -45,9 +45,9 @@ export default function ShutterAutomationPage() {
         secondaryCta={{ label: 'WhatsApp us', message: shutterHub.hero.whatsappMessage }}
         image={{
           src: '/images/shutter-automation/hub.jpg',
-          alt: 'Motorised rolling shutter opening at a shopfront in Kerala',
+          alt: 'Motorised rolling shutters closing over the windows of a Kerala home',
           intent:
-            'Rolling shutter part-way open at a Kerala shopfront in the morning, shopkeeper holding a remote',
+            'Aluminium roller shutters part-way down over the windows of a Kerala house, rain starting outside',
         }}
       />
 
@@ -100,36 +100,37 @@ export default function ShutterAutomationPage() {
         </Container>
       </Section>
 
-      {/* Who it's for */}
+      {/* Why homes fit them */}
       <Section theme="light">
         <Container>
-          <SectionHeader eyebrow={shutterHub.who.eyebrow} headline={shutterHub.who.headline} />
-          <ul className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {shutterHub.who.items.map((item) => (
-              <li
-                key={item}
-                className="flex items-start gap-3 rounded-lg border border-slate-200 bg-white p-5"
+          <SectionHeader
+            eyebrow={shutterHub.reasons.eyebrow}
+            headline={shutterHub.reasons.headline}
+          />
+          <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+            {shutterHub.reasons.items.map((r) => (
+              <div
+                key={r.title}
+                className="flex flex-col gap-3 rounded-lg border border-slate-200 bg-white p-6"
               >
-                <Check
-                  aria-hidden
-                  className="mt-0.5 h-5 w-5 shrink-0 text-[color:var(--color-electric)]"
-                  strokeWidth={2.5}
-                />
-                <span className="text-base leading-relaxed text-slate-700">{item}</span>
-              </li>
+                <h3 className="text-lg font-medium tracking-tight text-[color:var(--color-ink)]">
+                  {r.title}
+                </h3>
+                <p className="text-sm leading-relaxed text-slate-600">{r.body}</p>
+              </div>
             ))}
-          </ul>
+          </div>
         </Container>
       </Section>
 
-      {/* The three product pages */}
+      {/* The four residential product pages */}
       <Section theme="cream">
         <Container>
           <SectionHeader
             eyebrow={shutterHub.products.eyebrow}
             headline={shutterHub.products.headline}
           />
-          <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3 lg:gap-5">
+          <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
             {shutterHub.products.items.map((item) => (
               <Link
                 key={item.href}
@@ -146,6 +147,28 @@ export default function ShutterAutomationPage() {
                 </span>
               </Link>
             ))}
+          </div>
+        </Container>
+      </Section>
+
+      {/* Shops, last and clearly secondary */}
+      <Section theme="light" size="md">
+        <Container>
+          <div className="max-w-3xl">
+            <SectionHeader
+              eyebrow={shutterHub.shops.eyebrow}
+              headline={shutterHub.shops.headline}
+            />
+            <p className="mt-6 text-base md:text-lg leading-relaxed text-slate-600">
+              {shutterHub.shops.body}
+            </p>
+            <Link
+              href={shutterHub.shops.href}
+              className="group mt-6 inline-flex items-center gap-2 text-base font-medium text-[color:var(--color-electric)] hover:underline"
+            >
+              {shutterHub.shops.label}
+              <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
           </div>
         </Container>
       </Section>

@@ -1,4 +1,7 @@
 import {
+  Sun,
+  Home,
+  Wind,
   RectangleHorizontal,
   Settings,
   RadioTower,
@@ -19,11 +22,16 @@ import { regionShutterPrices, SHUTTER_NO_PRICE_NOTE } from '@/lib/content/entran
  * Rolling shutter automation — motors fitted to new or existing rolling
  * shutters.
  *
- * Scope is narrow on purpose and the copy keeps it that way: ROLLING shutters
- * only. Not window shutters, not storm or hurricane shutters, not fire
- * shutters, not plantation shutters, not sectional garage doors. Those are
- * different products from different trades, and a page that blurs the line
- * buys enquiries we have to turn away.
+ * Scope is ROLLING shutters, and the market is residential: windows, car
+ * porches and garages, balconies and sit-outs. Shops are secondary and come
+ * last everywhere.
+ *
+ * Window rolling shutters ARE in scope — aluminium roller shutters over a
+ * window, usually on a tubular motor. What stays out, because it is a
+ * different product from a different trade: storm and hurricane shutters,
+ * fire shutters, plantation (louvred) shutters, and sectional garage doors.
+ * Blurring that line buys enquiries we have to turn away, so no page may
+ * suggest any of them.
  *
  * Nothing here publishes a price. All three slots in entrancePricing.ts are
  * empty, so every page renders SHUTTER_NO_PRICE_NOTE and emits no Offer
@@ -36,62 +44,88 @@ const PRICE_DISCLAIMER =
 /** The two motor types, described once so every page says the same thing. */
 export const SHUTTER_MOTOR_TYPES = [
   {
-    title: 'Side motor',
-    body: 'Mounts to the side of the shutter and drives the barrel from there. Common where there is little room above the shutter, and the usual answer on heavier or wider shutters.',
+    title: 'Centre (tubular) motor',
+    body: 'Sits inside the barrel the shutter rolls onto, so nothing is added beside the opening. The normal choice for window and balcony shutters, where there is no room for anything bulky beside the frame.',
   },
   {
-    title: 'Centre (tubular) motor',
-    body: 'Sits inside the barrel the shutter rolls onto, so nothing is added beside the opening. Needs enough space above the shutter for the barrel it lives in.',
+    title: 'Side motor',
+    body: 'Mounts to the side of the shutter and drives the barrel from there. Used where there is little space above the shutter, and on the heavier porch, garage and shopfront shutters.',
   },
 ]
 
 /** What decides which motor — repeated as the honest answer to "which one?". */
 export const SHUTTER_MOTOR_CHOICE =
-  'Which one fits depends on the shutter’s width, its weight and the space above it. That is measured at the survey rather than decided from a photograph.'
+  'Which one fits depends on the shutter’s width, its weight and the space above it. Windows and balconies are usually tubular; a wide porch or garage shutter more often takes a side motor. That is measured at the survey rather than decided from a photograph.'
 
 export const shutterHub = {
   hero: {
     eyebrow: 'ROLLING SHUTTER AUTOMATION · KERALA',
-    headline: 'Automatic Rolling Shutters & Shutter Automation in Kerala',
-    sub: 'Motorise a new or existing rolling shutter — open it from a remote instead of lifting it. For shops, showrooms, warehouses, homes and garages across Kottayam, Ernakulam, Pathanamthitta and Alappuzha.',
-    whatsappMessage: 'Hi ITSolute, I want to automate a rolling shutter.',
+    headline:
+      'Automatic Rolling Shutters for Homes in Kerala — Windows, Porches & Garages',
+    sub: 'Close every window from one remote when the rain starts. Motorised rolling shutters for windows, car porches, garages, balconies and sit-outs across Kottayam, Ernakulam, Pathanamthitta and Alappuzha.',
+    whatsappMessage: 'Hi ITSolute, I want automatic rolling shutters for my home.',
   },
   intro: {
     eyebrow: 'WHAT IT IS',
-    headline: 'The same shutter, opened by a motor.',
+    headline: 'The same shutter, closed without getting up.',
     paragraphs: [
-      'Shutter automation means fitting a motor to a rolling shutter so it opens and closes on a remote rather than by hand. The shutter itself does not change: the same slats, the same guides, the same opening. What changes is that nobody has to haul it up at eight in the morning and drag it down at nine at night.',
-      'It works on new shutters and on ones already installed, in galvanised steel, aluminium or perforated grill, subject to the condition of the shutter — which is the first thing we check. A motorised rolling shutter is not a different product from the one you have; it is the one you have, with the lifting taken out.',
+      'Shutter automation means fitting a motor to a rolling shutter so it opens and closes on a remote rather than by hand. Most of what we do is residential: aluminium roller shutters over windows, a shutter across the car porch, something that turns an open sit-out into a closed room at night.',
+      'It works on new shutters and on ones already fitted, subject to the condition of the shutter — which is the first thing we check. A motorised rolling shutter is not a different product from the one you have; it is the one you have, with the lifting and the walking round the house taken out of it.',
     ],
   },
   motors: {
-    eyebrow: 'SIDE OR CENTRE MOTOR',
+    eyebrow: 'TUBULAR OR SIDE MOTOR',
     headline: 'Two motor types, and the shutter decides.',
     body: SHUTTER_MOTOR_CHOICE,
   },
-  who: {
-    eyebrow: 'WHO IT’S FOR',
-    headline: 'Anywhere a shutter gets opened every single day.',
+  reasons: {
+    eyebrow: 'WHY HOMES FIT THEM',
+    headline: 'Six reasons, and none of them is novelty.',
     items: [
-      'Shops and showrooms opening and closing twice a day, every day',
-      'Warehouses and godowns with wide, heavy shutters',
-      'Homes with a rolling shutter at the car porch',
-      'Garages where the car waits outside while the shutter goes up',
+      {
+        title: 'Rain arrives faster than you can walk',
+        body: 'A monsoon squall gets through open windows before anyone has reached the far end of the house. On selected models one button closes every shutter at once.',
+      },
+      {
+        title: 'Afternoon heat on west-facing windows',
+        body: 'A closed shutter keeps the sun off the glass rather than letting the room heat up and the fan fight it until evening.',
+      },
+      {
+        title: 'Privacy without darkness',
+        body: 'Perforated and vision shutters cut the view in without shutting out the light and air, which is the usual complaint about closing up a ground-floor room.',
+      },
+      {
+        title: 'A house left empty',
+        body: 'Shutters closed on a timer, on selected models, make an empty house look lived in — which matters for families abroad or away for a season.',
+      },
+      {
+        title: 'Windows nobody can reach',
+        body: 'Stairwell and high-level windows get left open because reaching them is a job. A motor makes them the same as every other window.',
+      },
+      {
+        title: 'Shutters that got too heavy',
+        body: 'A porch shutter that was manageable ten years ago is not manageable for everyone in the house now. This is the reason older parents most often give.',
+      },
     ],
   },
   products: {
     eyebrow: 'WHAT WE AUTOMATE',
-    headline: 'Three jobs, depending on what you have.',
+    headline: 'Start with whichever is annoying you most.',
     items: [
       {
-        title: 'Shop shutters',
-        href: '/shutter-automation/shop-shutters',
-        blurb: 'Wide shopfront shutters opened twice a day by whoever holds the key. Remotes for staff, and a closing routine that takes seconds.',
+        title: 'Window shutters',
+        href: '/shutter-automation/window-shutters',
+        blurb: 'Aluminium roller shutters over windows, on a remote. Security, rain and heat in one, and group control on selected models so the whole house closes at once.',
       },
       {
-        title: 'Home & garage shutters',
+        title: 'Car porch & garage',
         href: '/shutter-automation/home-garage-shutters',
-        blurb: 'Car porches and garages, opened from inside the car. Safety sensors on selected models, and quiet enough not to wake the house.',
+        blurb: 'The most common Kerala job: a porch shutter opened from the driver’s seat so nobody gets out in the rain.',
+      },
+      {
+        title: 'Balcony & sit-out',
+        href: '/shutter-automation/balcony-sit-out-shutters',
+        blurb: 'Turn an open sit-out into a secure, rain-proof room at night, with perforated shutters where you want to keep the air moving.',
       },
       {
         title: 'Motorise an existing shutter',
@@ -100,45 +134,52 @@ export const shutterHub = {
       },
     ],
   },
+  shops: {
+    eyebrow: 'ALSO FOR SHOPS & SMALL BUSINESSES',
+    headline: 'The same motors, a heavier shutter.',
+    body: 'Most of our shutter work is residential, but shopfronts, showrooms and godowns use the same motors on a larger scale — wide shutters opened and closed twice a day, with remotes so opening does not wait for one key-holder.',
+    href: '/shutter-automation/shop-shutters',
+    label: 'Automatic shop shutters',
+  },
   power: {
     eyebrow: 'POWER CUTS',
     headline: 'What happens when the power goes.',
-    body: 'Most motors have a manual chain or lever so the shutter can be opened by hand, and that is the fallback worth knowing about before anything else. Some motors can also run from a shop or home inverter or UPS — whether yours can depends on the motor, so it is settled at the survey rather than assumed. We will tell you plainly which applies to the model you are quoted.',
+    body: 'Most motors have a manual override so the shutter can be worked by hand, and that is the fallback worth knowing about before anything else. Some motors can also run from a home inverter or UPS — whether yours can depends on the motor, so it is settled at the survey rather than assumed. We will tell you plainly which applies to the model you are quoted.',
   },
   together: {
-    eyebrow: 'WORKS WITH YOUR ENTRANCE',
-    headline: 'The shutter is rarely the only thing at the front.',
-    body: 'A shop with an automatic shutter usually has a gate, cameras or both. Because we install all of it, the cabling and the power can be planned once rather than three times.',
+    eyebrow: 'WORKS WITH THE REST OF THE HOUSE',
+    headline: 'Shutters are rarely the only thing on the list.',
+    body: 'A house getting shutters usually has a gate, a door phone or cameras in the same conversation. Because we install all of it, the cabling and the power get planned once rather than three times.',
     links: [
-      { label: 'Gate automation', href: '/entrance-automation/automatic-gates', why: 'Automatic gates for the compound or the yard.' },
+      { label: 'Gate automation', href: '/entrance-automation/automatic-gates', why: 'Automatic gates for the compound or the driveway.' },
       { label: 'Video door phones', href: '/entrance-automation/video-door-phones', why: 'See who is at the door before opening it.' },
-      { label: 'CCTV', href: '/cctv', why: 'Cameras covering the shutter and everything around it.' },
+      { label: 'CCTV', href: '/cctv', why: 'Cameras covering the house and the entrance.' },
     ],
   },
   faqs: [
     {
-      q: 'What does rolling shutter automation cost?',
-      a: 'It is quoted after a free site survey, because the figure turns on things we have to see: the width and height of the shutter, how heavy it is, the slat type, which motor suits it, and how many remotes you want. Publishing one starting price would be misleading on most jobs, since a narrow home shutter and a wide shopfront are very different installations. The survey is free and the quote is fixed and written before anything is ordered.',
+      q: 'What do automatic shutters cost for a house?',
+      a: 'It is quoted after a free site survey, because the figure turns on things we have to see: how many openings, the width and height of each, whether they are new or existing shutters, and which motor suits them. A single window and a whole ground floor are very different jobs, so one starting price would mislead on most homes. The survey is free and the quote is fixed and in writing before anything is ordered.',
     },
     {
-      q: 'Can the shutter still be opened in a power cut?',
-      a: 'Most motors have a manual chain or lever, so the shutter opens by hand when there is no power — that is the fallback to ask about before anything else. Depending on the motor, it can also run from your shop or home inverter or UPS, which is worth deciding at installation rather than after a long cut. We tell you which applies to the specific model you are quoted, rather than promising it in general.',
+      q: 'Can I close every window with one button?',
+      a: 'On selected models, yes — group control lets one remote close a room, a floor or the whole house at once, which is the feature people use most when rain comes in suddenly. It is not on every motor and cannot be added to one that does not support it, so if it matters, it needs settling before the model is chosen. Individual remote control is standard on everything we fit.',
     },
     {
-      q: 'Can you motorise the shutter I already have?',
-      a: 'Usually yes, and it is the cheaper route. What decides it is the shutter’s condition rather than its age: whether it runs freely in its guides by hand, whether the slats are sound, whether there is space above for the barrel, and whether there is power within a sensible run. Where something needs attention first we quote that separately from the motor, so you can see the two numbers and decide.',
+      q: 'Will the shutters still work in a power cut?',
+      a: 'Most motors have a manual override, so a shutter can be worked by hand when there is no power — that is the fallback to ask about before anything else. Depending on the motor it can also run from a home inverter or UPS, which is worth deciding at installation rather than after a long cut. We tell you which applies to the specific model you are quoted rather than promising it in general.',
     },
     {
-      q: 'Is it remote control, or an app?',
-      a: 'Remote control is standard on everything we fit. A wall push-button or key switch is available on selected setups, which shops often want so staff can open without carrying a remote. App and voice control are available on selected models, not all of them, so if either matters it needs to be settled before the model is chosen rather than after it is on the wall.',
+      q: 'Can you fit shutters to windows in a finished house?',
+      a: 'Usually, and most of our window work is exactly that. What the survey checks is the lintel space above each window, whether the shutter box can sit inside or outside the opening, and where power can come from. In a house still being built all three are easy to plan; in a finished one they decide what is practical, and we will tell you before quoting rather than after.',
     },
     {
-      q: 'Is an automatic shutter noisy?',
-      a: 'Quieter than hauling one up by hand, which is the comparison that matters, but not silent. A correctly sized motor on a shutter running freely in its guides makes a steady hum for the few seconds it travels. Noise usually means something else — a motor working against a shutter heavier than it was sized for, or guides that need cleaning — and both are avoidable at the survey.',
+      q: 'Are they secure enough to leave the house closed up?',
+      a: 'A closed roller shutter over a window is a physical barrier and a visible one, which is most of the value — a house that looks shut and attended is a house that gets passed over. On selected models timers can open and close them on a schedule so an empty house does not look empty. We would not claim a shutter replaces a grille or an alarm; it works alongside them.',
     },
     {
-      q: 'What maintenance does it need?',
-      a: 'The motor needs little; the shutter needs the same care it always did. Guides collect dust and grit, and a shutter that drags in its guides makes the motor work harder on every cycle. An AMC covers cleaning and checking the guides, the barrel and the mountings, testing any safety sensors fitted, and checking the manual override still works — which is the one nobody tests until they need it.',
+      q: 'What maintenance do they need?',
+      a: 'The motor needs little; the shutter needs the same care it always did. Guides collect dust and, near the coast, salt, and a shutter that drags in its guides makes the motor work harder on every cycle. An AMC covers cleaning and checking the guides, barrel and mountings, testing any sensors fitted, and checking the manual override still works — which is the one nobody tries until they need it.',
     },
   ] as FAQ[],
 }
@@ -154,6 +195,297 @@ function shutterPricing(key: Parameters<typeof regionShutterPrices>[0]) {
 }
 
 export const shutterProducts: Record<string, EntranceProduct> = {
+  'window-shutters': {
+    slug: 'window-shutters',
+    contactService: 'shutter-automation',
+    metaTitle: 'Automatic Window Shutters for Homes in Kerala',
+    metaDescription:
+      'Motorised aluminium window rolling shutters for Kerala homes — security, rain and heat in one, closed on a remote. Free site survey.',
+    serviceName: 'Automatic Window Shutter Installation',
+    serviceType: 'Rolling Shutter Automation',
+    priceLow: '',
+    priceHigh: '',
+    whatsappMessage: 'Hi ITSolute, I want automatic window shutters for my home.',
+    heroIntent:
+      'Aluminium roller shutter coming down over a window of a Kerala home, remote in hand',
+    heroAlt: 'Motorised aluminium roller shutter over a window of a Kerala home',
+    hero: {
+      eyebrow: 'WINDOW SHUTTERS · KERALA',
+      headline: 'Motorised Window Rolling Shutters for Kerala Homes',
+      sub: 'Electric window roller shutters that handle security, rain and afternoon heat at once — and on selected models close every window in the house from one remote.',
+    },
+    install: {
+      eyebrow: 'WHAT WE INSTALL',
+      headline: 'One shutter, three problems solved.',
+      items: [
+        {
+          icon: RectangleHorizontal,
+          title: 'Aluminium window roller shutters',
+          body: 'Rolled down over the window and into its guides. Supplied and fitted new, or motorised where you already have shutters and the shutter allows it.',
+        },
+        {
+          icon: ShieldCheck,
+          title: 'Security you can see',
+          body: 'A closed shutter is a physical barrier and a visible one. It works alongside grilles and an alarm rather than replacing either, and a house that looks shut gets passed over.',
+        },
+        {
+          icon: Sun,
+          title: 'Rain and heat',
+          body: 'Keeps a squall out of the room and the afternoon sun off west-facing glass, which is the difference between a room the fan can cool and one it cannot.',
+        },
+        {
+          icon: RadioTower,
+          title: 'One remote, every window',
+          body: 'Remote control is standard per shutter. Group control — closing a room, a floor or the house at once — is available on selected models, along with timers and app or voice control.',
+        },
+      ],
+    },
+    who: {
+      eyebrow: 'WHO IT’S FOR',
+      headline: 'Houses where windows are a daily decision.',
+      items: [
+        'Homes where a sudden downpour means running round closing windows',
+        'West-facing rooms that are unusable by four in the afternoon',
+        'Ground-floor rooms where privacy means keeping the curtains shut',
+        'Stairwell and high-level windows nobody can reach without a stool',
+        'Houses left empty while the family is away or abroad',
+      ],
+    },
+    why: {
+      eyebrow: 'WHY ITSOLUTE',
+      headline: 'The window decides what can be fitted.',
+      points: [
+        {
+          title: 'Lintel space, measured',
+          body: 'The shutter rolls into a box, and that box needs somewhere to sit. How much space there is above each window is the first thing we measure, because it decides whether the box goes inside or outside the opening.',
+        },
+        {
+          title: 'Inside or outside mounting',
+          body: 'Mounted inside the reveal the shutter is tidier and loses a little opening width; mounted outside it keeps the full window and is visible on the facade. We show you both at the survey rather than deciding for you.',
+        },
+        {
+          title: 'Wiring planned per window',
+          body: 'Every motorised window needs power at the box. In a house under construction that is trivial; in a finished one it is the thing that decides which windows are practical, and we say so before quoting.',
+        },
+        {
+          title: 'Group control specified up front',
+          body: 'Closing the whole house from one button is the feature people use most and the one that cannot be added later. If you want it, it decides the model before anything else does.',
+        },
+      ],
+    },
+    process: {
+      eyebrow: 'HOW IT GOES',
+      headline: 'Window by window, then a single quote.',
+      steps: [
+        {
+          index: '01',
+          title: 'Free site survey',
+          body: 'We measure each window, check the lintel space above it, work out inside or outside mounting, and find where power can come from.',
+        },
+        {
+          index: '02',
+          title: 'Written quote',
+          body: 'Per window, so you can see what each one costs and stage the work if you would rather do the west side first. Group control and timers listed where the model supports them.',
+        },
+        {
+          index: '03',
+          title: 'Installation',
+          body: 'Boxes and guides fitted, motors set, limits adjusted so each shutter seats properly, remotes paired and any group paired together.',
+        },
+        {
+          index: '04',
+          title: 'Handover',
+          body: 'We show the household the remotes, the group button where fitted, and the manual override on each shutter.',
+        },
+      ],
+    },
+    pricing: shutterPricing('window-shutter'),
+    amc: {
+      eyebrow: 'AFTER INSTALLATION',
+      headline: 'Several shutters, all outdoors.',
+      body: 'Window shutters sit in the weather and there are usually a lot of them. Guides collect dust, and near the coast salt, and a shutter dragging in its guides makes its motor work harder every time it runs.',
+      points: [
+        'Guides cleaned and checked on every shutter, not a sample',
+        'Boxes and mountings checked after a monsoon',
+        'Limits re-set so each shutter still seats fully',
+        'Group pairing and timers re-checked on models that have them',
+        'Manual override tested on each shutter',
+      ],
+    },
+    faqs: [
+      {
+        q: 'What do automatic window shutters cost?',
+        a: 'Quoted after a free site survey, and priced per window rather than as one lump, so you can see what each opening costs and stage the work if you want to. What moves it is the size of each window, whether the shutters are new or existing, which motor suits them, and whether you want group control. A single starting figure would be meaningless across a house with windows of five different sizes.',
+      },
+      {
+        q: 'Can they fit windows in a house that is already built?',
+        a: 'Usually, and most of our window work is retrofit. The survey checks three things per window: the lintel space above it for the shutter box, whether that box should sit inside the reveal or outside on the facade, and where power can reach it. Those decide what is practical. In a finished house the wiring is normally the constraint rather than the shutter itself, and we tell you which windows are straightforward before you commit.',
+      },
+      {
+        q: 'Can I close all the windows with one button?',
+        a: 'On selected models, yes. Group control lets one remote close a room, a floor or the whole house at once, and it is the feature people reach for when rain starts suddenly. It is not available on every motor and cannot be added to one that does not support it, so if it matters it needs deciding before the model is chosen. Individual remote control is standard on everything we fit.',
+      },
+      {
+        q: 'Will they help with the afternoon heat?',
+        a: 'Yes, and it is one of the better reasons to fit them on a west-facing room. A closed shutter stops the sun reaching the glass at all, which is different from a curtain, where the heat is already inside the room before the fabric does anything. It will not make the room cold, but it keeps it at a temperature a fan can work with rather than one it cannot.',
+      },
+      {
+        q: 'Can they close on a timer while we are away?',
+        a: 'On selected models, yes — timers open and close shutters on a schedule, so a house that is empty does not look empty. For families abroad or away for a season that is usually the point of the whole installation. App control, where the model supports it, lets you change the schedule from wherever you are. Both are model-dependent and worth settling at the survey.',
+      },
+      {
+        q: 'How secure are they really?',
+        a: 'A closed aluminium roller shutter is a physical barrier over the glass and a visible sign the house is shut up, and most of its value is that a house which looks attended gets passed over. We would not tell you it replaces a grille or an alarm, because it does not — it works alongside them. What it does better than either is combine that with keeping the rain and the heat out.',
+      },
+    ],
+    guides: [],
+  },
+
+  'balcony-sit-out-shutters': {
+    slug: 'balcony-sit-out-shutters',
+    contactService: 'shutter-automation',
+    metaTitle: 'Balcony & Sit-out Shutters in Kerala — Motorised',
+    metaDescription:
+      'Motorised shutters for Kerala balconies and sit-outs — a secure, rain-proof room at night, with perforated options that keep the air moving.',
+    serviceName: 'Motorised Balcony and Sit-out Shutter Installation',
+    serviceType: 'Rolling Shutter Automation',
+    priceLow: '',
+    priceHigh: '',
+    whatsappMessage: 'Hi ITSolute, I want motorised shutters for my balcony or sit-out.',
+    heroIntent:
+      'Perforated roller shutter half-closed across the sit-out of a Kerala house in the evening',
+    heroAlt: 'Motorised perforated shutter across the sit-out of a Kerala home',
+    hero: {
+      eyebrow: 'BALCONY & SIT-OUT · KERALA',
+      headline: 'Motorised Shutters for Balconies & Sit-outs',
+      sub: 'Close an open sit-out into a secure, rain-proof room at night — and open it back up in the morning without carrying anything or lifting anything.',
+    },
+    install: {
+      eyebrow: 'WHAT WE INSTALL',
+      headline: 'An open room that closes when you want it to.',
+      items: [
+        {
+          icon: Home,
+          title: 'Across the opening',
+          body: 'A roller shutter spanning the balcony or sit-out, running in guides down each side. Usually a tubular motor, since there is rarely room beside the opening for anything bulky.',
+        },
+        {
+          icon: Wind,
+          title: 'Perforated and vision shutters',
+          body: 'Perforated slats keep air moving and light coming through while still closing the space off. On a Kerala sit-out that is usually the version people want, rather than a solid shutter.',
+        },
+        {
+          icon: ShieldCheck,
+          title: 'Closed up at night',
+          body: 'An open sit-out is the easiest way into a ground-floor house. Closing it is the difference between furniture you leave out and furniture you carry in.',
+        },
+        {
+          icon: RadioTower,
+          title: 'One remote',
+          body: 'Remote as standard. Where the house has window shutters too, group control on selected models closes the sit-out with everything else.',
+        },
+      ],
+    },
+    who: {
+      eyebrow: 'WHO IT’S FOR',
+      headline: 'Outdoor rooms that are only outdoor half the time.',
+      items: [
+        'Sit-outs where rain blows in and the furniture gets moved every monsoon',
+        'Ground-floor balconies that nobody is comfortable leaving open overnight',
+        'Apartments where the balcony is usable except when the wind picks up',
+        'Houses where the sit-out is really a room, and is treated as one',
+      ],
+    },
+    why: {
+      eyebrow: 'WHY ITSOLUTE',
+      headline: 'The span is what makes this different.',
+      points: [
+        {
+          title: 'Wider than a window',
+          body: 'A sit-out opening is usually far wider than a window, which changes the motor and sometimes means more than one shutter across the span. We measure rather than assume one will do.',
+        },
+        {
+          title: 'Air matters more than it does elsewhere',
+          body: 'A solid shutter turns a sit-out into a store room. Perforated and vision slats keep it a place people sit, and we will steer you there unless you specifically want it sealed.',
+        },
+        {
+          title: 'Where the box goes',
+          body: 'Balconies and sit-outs rarely have a convenient lintel. Where the shutter box can be mounted, and how it looks from the road, both get worked out at the survey.',
+        },
+        {
+          title: 'Weather on an exposed face',
+          body: 'A sit-out shutter takes driving rain down one face and sits in damp air for months. How it is sealed and where the cable enters decide whether that is uneventful.',
+        },
+      ],
+    },
+    process: {
+      eyebrow: 'HOW IT GOES',
+      headline: 'Measure the span, then the slat.',
+      steps: [
+        {
+          index: '01',
+          title: 'Free site survey',
+          body: 'We measure the opening, work out whether it takes one shutter or more, find somewhere for the box, and check where power can come from.',
+        },
+        {
+          index: '02',
+          title: 'Written quote',
+          body: 'Solid or perforated, how many shutters, the motor and installation — itemised and fixed before anything is ordered.',
+        },
+        {
+          index: '03',
+          title: 'Installation',
+          body: 'Guides fixed down each side, box mounted, motor set, limits adjusted so the shutter seats cleanly at the bottom, remotes paired.',
+        },
+        {
+          index: '04',
+          title: 'Handover',
+          body: 'We show you the remote, any group pairing with the rest of the house, and the manual override.',
+        },
+      ],
+    },
+    pricing: shutterPricing('balcony-shutter'),
+    amc: {
+      eyebrow: 'AFTER INSTALLATION',
+      headline: 'The most exposed shutter on the house.',
+      body: 'A sit-out shutter faces the weather more directly than a window one and spans more, so the guides take more and the motor carries more. It is the one worth having looked at on a schedule.',
+      points: [
+        'Guides cleaned along a longer run than a window shutter has',
+        'Slats checked where wind loads them most',
+        'Box, mountings and cable entry checked after the monsoon',
+        'Limits re-set so the shutter still seats at the bottom',
+        'Manual override tested',
+      ],
+    },
+    faqs: [
+      {
+        q: 'Will a shutter make the sit-out dark and stuffy?',
+        a: 'Not if you choose a perforated or vision shutter, which is what most people here want. The slats have openings that keep air moving and light coming through while still closing the space off physically. A solid shutter turns a sit-out into a store room, and we will say so rather than fitting one unless you specifically want the space sealed.',
+      },
+      {
+        q: 'How wide an opening can you cover?',
+        a: 'Wider than a window, and the span is the thing that changes the job. A single shutter covers a lot, but beyond a point the right answer is more than one across the opening — which is kinder to the motor and gives you the option of closing half. We measure the span at the survey and tell you which it is rather than quoting one shutter and discovering later.',
+      },
+      {
+        q: 'Where does the shutter box go on a balcony?',
+        a: 'That is the main question on a sit-out, because unlike a window there is rarely a lintel sitting ready for it. Depending on the structure it mounts under a beam, inside the opening, or on the face above it. How it looks from outside matters here more than it does on a window, so we go through the options with you at the survey rather than choosing on the day.',
+      },
+      {
+        q: 'Can it close with the rest of the house?',
+        a: 'On selected models, yes — group control can include the sit-out shutter with the window shutters, so one button closes everything when the rain starts. Remote control is standard regardless. If you are fitting window shutters at the same time it is worth specifying the group together, since it cannot be added to a motor that does not support it.',
+      },
+      {
+        q: 'Will it stand up to the monsoon on an exposed side?',
+        a: 'It should, and how it is installed decides that more than the product does. A sit-out shutter takes driving rain down one face for months, so the sealing, the mounting height and where the cable enters the box all get decided for the exposure rather than by habit. On a very exposed face we will say what we would do differently, and the service interval is worth agreeing with that in mind.',
+      },
+      {
+        q: 'Can I still use the sit-out normally?',
+        a: 'That is the point of it being motorised. The shutter is up and out of the way during the day, in its box above the opening, and the space is exactly what it was before. It comes down when you want it — at night, during a storm, or when the house is empty. The alternative most people are living with is carrying furniture in and out, which is the thing this replaces.',
+      },
+    ],
+    guides: [],
+  },
+
   'shop-shutters': {
     slug: 'shop-shutters',
     contactService: 'shutter-automation',
@@ -302,10 +634,10 @@ export const shutterProducts: Record<string, EntranceProduct> = {
   'home-garage-shutters': {
     slug: 'home-garage-shutters',
     contactService: 'shutter-automation',
-    metaTitle: 'Automatic Rolling Shutter for Home & Garage',
+    metaTitle: 'Car Porch & Garage Shutters in Kerala — Automatic',
     metaDescription:
-      'Automatic rolling shutters for Kerala homes, garages and car porches. Open from the car on a remote. Free site survey, quote in writing.',
-    serviceName: 'Automatic Rolling Shutter Installation for Homes and Garages',
+      'Motorised car porch and garage rolling shutters across Kerala. Open from the driver’s seat on a remote. Free site survey, quote in writing.',
+    serviceName: 'Car Porch and Garage Shutter Automation',
     serviceType: 'Rolling Shutter Automation',
     priceLow: '',
     priceHigh: '',
@@ -314,18 +646,18 @@ export const shutterProducts: Record<string, EntranceProduct> = {
       'Rolling shutter rising at a Kerala house car porch in the rain, car waiting with headlights on',
     heroAlt: 'Automatic rolling shutter opening at the car porch of a Kerala home',
     hero: {
-      eyebrow: 'HOME & GARAGE · KERALA',
-      headline: 'Automatic Rolling Shutters for Homes, Garages & Car Porches',
-      sub: 'Open the garage from inside the car instead of getting out in the rain. Aluminium or galvanised rolling shutters, new or existing, motorised and quiet enough not to wake the house.',
+      eyebrow: 'CAR PORCH & GARAGE · KERALA',
+      headline: 'Automatic Car Porch & Garage Rolling Shutters',
+      sub: 'The car porch is the shutter most Kerala homes automate first — opened from the driver’s seat instead of getting out in the rain. New or existing shutters, quiet enough not to wake the house.',
     },
     install: {
       eyebrow: 'WHAT WE INSTALL',
-      headline: 'Sized for a house, not a shopfront.',
+      headline: 'The porch first, the garage second.',
       items: [
         {
           icon: Car,
-          title: 'Car porch and garage shutters',
-          body: 'The common case: a shutter across the porch or garage opening, operated from the driver’s seat. Usually lighter than a shopfront, which widens the motor options.',
+          title: 'The car porch',
+          body: 'The commonest shutter job in a Kerala home: a shutter across the porch, worked from the driver’s seat. Wide, but lighter than a shopfront, which widens the motor options.',
         },
         {
           icon: RadioTower,
@@ -449,7 +781,7 @@ export const shutterProducts: Record<string, EntranceProduct> = {
     contactService: 'shutter-automation',
     metaTitle: 'Motorise Your Existing Rolling Shutter in Kerala',
     metaDescription:
-      'Convert a manual rolling shutter to automatic across Kerala. The five checks that decide whether yours is a straightforward retrofit. Free site survey.',
+      'Motorise the window or car porch shutter you already have. The five checks that decide whether yours is a straightforward retrofit. Free site survey.',
     serviceName: 'Rolling Shutter Motor Retrofit',
     serviceType: 'Rolling Shutter Automation',
     priceLow: '',
@@ -461,7 +793,7 @@ export const shutterProducts: Record<string, EntranceProduct> = {
     hero: {
       eyebrow: 'RETROFIT · KERALA',
       headline: 'Convert Your Manual Rolling Shutter to Automatic',
-      sub: 'Keep the shutter you have and add an automatic shutter opener to it. Five checks at the survey decide whether it is a straightforward retrofit or needs work first — and we tell you which.',
+      sub: 'Keep the window or porch shutter you already have and add a motor to it. Five checks at the survey decide whether it is a straightforward retrofit or needs work first — and we tell you which.',
     },
     install: {
       eyebrow: 'THE FIVE CHECKS',
@@ -491,12 +823,13 @@ export const shutterProducts: Record<string, EntranceProduct> = {
     },
     who: {
       eyebrow: 'WHO IT’S FOR',
-      headline: 'Anyone with a shutter that works but is a chore.',
+      headline: 'Homes with shutters that work but are a chore.',
       items: [
+        'Car porch shutters fitted years before anyone considered a motor',
+        'Window shutters that were always meant to be closed more than they are',
+        'Houses where the shutter is sound and simply heavier than it used to be',
+        'Anyone quoted for whole new shutters who suspects they do not need them',
         'Shops whose shutter is sound and simply heavy',
-        'Homes with a porch shutter fitted years before anyone considered a motor',
-        'Businesses changing hands where the shutter stays and the habits change',
-        'Anyone quoted for a whole new shutter who suspects they do not need one',
       ],
     },
     why: {

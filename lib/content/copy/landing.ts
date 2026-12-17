@@ -470,131 +470,146 @@ export function withDistrict(template: string, district: string): string {
 export const lpShutterAutomation: LpPage = {
   slug: 'shutter-automation',
   source: 'lp-shutter',
-  title: 'Automatic Rolling Shutters in {district} | Free Site Survey | ITSolute',
+  title: 'Automatic Shutters for Homes in {district} | Free Site Survey',
   eyebrow: 'ROLLING SHUTTER AUTOMATION · {district}',
-  h1: 'Automatic Rolling Shutters in {district}',
-  sub: 'Open your shop or garage shutter with a remote. New or existing shutters. Free site survey.',
+  h1: 'Automatic Rolling Shutters for Your Home in {district}',
+  sub: 'Windows, car porch, garage and balcony — close them all with a remote. Free site survey.',
   priceAnchor: 'Price after a free site survey',
   priceNote:
-    'Shutter motors are quoted from width, weight and motor type together, so we price yours after seeing it. The survey is free and the quote is fixed and in writing.',
+    'Shutters are quoted per opening, from the size, whether they are new or existing, and which motor suits them. The survey is free and the quote is fixed and in writing.',
   whatsappMessage:
-    'Hi ITSolute, I want a quote for automating a rolling shutter in {district}.',
+    'Hi ITSolute, I want a quote for automatic shutters at my home in {district}.',
   heroImage: {
     src: '/images/lp/shutter-hero.jpg',
-    alt: 'Motorised rolling shutter opening at a shopfront, remote control in hand',
+    alt: 'Motorised roller shutters closing over the windows of a home',
   },
   pain: {
-    heading: 'Four reasons people stop lifting it by hand',
+    heading: 'Four reasons homes fit them',
     items: [
       {
-        title: 'It is heavy, twice a day',
-        body: 'A wide shutter takes real effort to haul up in the morning and drag down at night. Every day, in every weather, for as long as the shop is open.',
+        title: 'The rain beats you to the windows',
+        body: 'A downpour arrives faster than anyone can walk round the house closing up. On selected models one button closes every shutter at once.',
       },
       {
-        title: 'Everyone waits for the key-holder',
-        body: 'Staff standing outside until one person arrives is time paid for and not worked. Remotes mean the first person there can open up.',
+        title: 'The house is left open while you are away',
+        body: 'A home standing empty for a season, or while the family is abroad, is a home that looks empty. Shutters closed on a timer, on selected models, do not.',
       },
       {
-        title: 'Getting out in the rain',
-        body: 'At a house, arriving home in the monsoon means stopping, getting out, lifting a wet shutter, and getting back in soaked.',
+        title: 'Heat and glare through the glass',
+        body: 'A west-facing room is unusable by four in the afternoon. A closed shutter stops the sun reaching the window rather than letting the heat in and curtaining it.',
       },
       {
-        title: 'Backs give out',
-        body: 'Shutters are lifted with the back far more often than with the legs. It is the closing cycle at the end of a long day that does the damage.',
+        title: 'The porch shutter is heavy, every day',
+        body: 'Lifting it at the start of the day and dragging it down at the end is the part of the house nobody volunteers for, and it gets harder with time.',
       },
     ],
   },
   choices: {
-    heading: 'Which one are you?',
-    note: 'Both are quoted after a free site survey — pick the closer one and we will take it from there.',
+    heading: 'Where do you want to start?',
+    note: 'Everything is quoted after a free site survey — pick the closest and we will take it from there. Shops and showrooms too: the same motors on a heavier shutter.',
     items: [
       {
-        label: 'Shops & showrooms',
+        label: 'Windows',
         bestFor:
-          'Wide shopfront shutters opened and closed every day, with remotes for staff so opening does not wait for one person.',
-        preset: 'Shop',
-        image: {
-          src: '/images/lp/shutter-shop.jpg',
-          alt: 'Motorised shutter opening at a shopfront in the morning',
-        },
+          'Aluminium roller shutters over your windows, for security, rain and the afternoon sun. Group control on selected models closes the whole house at once.',
+        preset: 'Windows',
+        image: { src: '/images/lp/shutter-window.jpg', alt: 'Roller shutter closing over a house window' },
       },
       {
-        label: 'Homes & garages',
+        label: 'Car porch & garage',
         bestFor:
-          'Car porches and garages opened from the driver’s seat, with safety sensors available on selected models.',
-        preset: 'Home or garage',
-        image: {
-          src: '/images/lp/shutter-home.jpg',
-          alt: 'Rolling shutter rising at the car porch of a house',
-        },
+          'Opened from the driver’s seat so nobody gets out in the rain. The shutter most Kerala homes automate first.',
+        preset: 'Car porch or garage',
+        image: { src: '/images/lp/shutter-porch.jpg', alt: 'Shutter rising at the car porch of a house' },
+      },
+      {
+        label: 'Balcony & sit-out',
+        bestFor:
+          'Close an open sit-out into a secure, rain-proof room at night, with perforated shutters that keep the air moving.',
+        preset: 'Balcony or sit-out',
+        image: { src: '/images/lp/shutter-balcony.jpg', alt: 'Perforated shutter across the sit-out of a house' },
       },
     ],
   },
   included: {
     heading: 'What the installation covers',
     items: [
-      'The motor, sized to your shutter — side or centre, whichever fits',
+      'The motor, sized to each shutter — tubular or side, whichever fits',
       'Remote control as standard',
-      'Limits set so the shutter stops exactly where it should',
-      'Manual chain or lever on most motors, tested before we leave',
+      'Limits set so every shutter seats properly',
+      'Manual override on most motors, tested before we leave',
       'Installation quoted after the free site survey',
       'Warranty from the manufacturer, varying by brand',
     ],
     addOns:
-      'Add-ons quoted at the survey: extra remotes, safety sensors and auto-stop on selected models, a wall push-button or key switch on selected setups, app and voice control on selected models, and an AMC.',
+      'Add-ons quoted at the survey: extra remotes, group control to close the house from one button, timers while you are away, app and voice control — all on selected models — plus safety sensors on selected models and an AMC.',
     images: [
-      { src: '/images/lp/shutter-motor.jpg', alt: 'Side motor fitted to a rolling shutter barrel' },
-      { src: '/images/lp/shutter-remote.jpg', alt: 'Remote control used to open a rolling shutter' },
+      { src: '/images/lp/shutter-motor.jpg', alt: 'Tubular motor inside a rolling shutter barrel' },
+      { src: '/images/lp/shutter-remote.jpg', alt: 'Remote control closing a house shutter' },
     ],
   },
   retrofit: {
-    heading: 'Already have a shutter?',
-    body: 'Most existing rolling shutters can be motorised, which costs less than replacing one. What decides it is the shutter’s condition rather than its age: whether it runs freely in its guides by hand, the state of the slats, the space above it, and whether power can reach the motor. We check all of that at the survey and tell you plainly if something needs fixing first.',
+    heading: 'Already have shutters?',
+    body: 'Most existing rolling shutters can be motorised, which costs less than replacing them. What decides it is the shutter’s condition rather than its age: whether it runs freely in its guides by hand, the state of the slats, the space above it, and whether power can reach the motor. We check all of that at the survey and tell you plainly if something needs fixing first.',
   },
   faqs: [
     {
-      q: 'What does it cost?',
-      a: 'It is quoted after a free site survey. The figure turns on the width and height of the shutter, how heavy it is, which motor suits it and how many remotes you want — and a single starting price would mislead on most jobs. The survey is free, the quote is fixed and in writing, and nothing is ordered until you approve it.',
+      q: 'What does it cost for a house?',
+      a: 'It is quoted after a free site survey and priced per opening, so you can see what each window or porch costs and stage the work if you want to. What moves the figure is the size of each opening, whether the shutters are new or existing, which motor suits them, and whether you want group control. One starting price across a house with five different window sizes would be meaningless.',
     },
     {
-      q: 'Can you motorise my existing shutter?',
-      a: 'Usually yes, and it is cheaper than a new one. We check five things: the width, the weight, the condition of the slats and guides, the space above the shutter, and whether there is power within a sensible run. Where something needs attention first, we quote that separately from the motor so you can see both numbers.',
+      q: 'Can I close every window with one remote?',
+      a: 'On selected models, yes — group control closes a room, a floor or the whole house at once, which is what people reach for when the rain starts. It is not on every motor and cannot be added later to one that does not support it, so if it matters it decides the model. Individual remote control is standard on everything we fit.',
+    },
+    {
+      q: 'Can you fit them to a house that is already built?',
+      a: 'Usually, and most of our window work is retrofit. The survey checks the lintel space above each window, whether the shutter box sits inside the reveal or outside, and where power can reach it. In a finished house the wiring is normally what decides which openings are practical, and we tell you that before quoting rather than after.',
     },
     {
       q: 'What happens in a power cut?',
-      a: 'Most motors have a manual chain or lever, so the shutter can still be opened or closed by hand — which matters at a shop, where leaving it open is not an option. Depending on the motor it can also run from your shop or home inverter or UPS. Which applies depends on the motor, so we confirm it for the model you are quoted rather than promising it in general.',
+      a: 'Most motors have a manual override, so a shutter can be worked by hand when there is no power. Depending on the motor it can also run from a home inverter or UPS, which is worth deciding at installation rather than after a long cut. Which applies depends on the motor, so we confirm it for the model you are quoted rather than promising it in general.',
     },
     {
-      q: 'How many remotes do I get, and can I add more?',
-      a: 'Remote control is standard with the motor, and extra remotes can be added — quoted at the survey, since how many you need depends on how many people open up. Shops often add a wall push-button or key switch as well, available on selected setups, because it cannot be left at home in a jacket pocket.',
+      q: 'Can they close while we are away?',
+      a: 'On selected models timers open and close shutters on a schedule, so a house left empty does not look empty — which is usually the point for families abroad or away for a season. App control, where the model supports it, lets you change that from wherever you are. Both are model-dependent and settled at the survey.',
     },
     {
-      q: 'How long does installation take?',
-      a: 'For a straightforward shutter it is usually a single visit once the motor has arrived, with the survey and the order ahead of it. What extends it is work the shutter needs first, or a power point that has to be brought to the motor position — both identified at the survey, so the timeline you are given already accounts for them.',
-    },
-    {
-      q: 'What maintenance does it need?',
-      a: 'The motor needs little. The shutter needs the same care it always did — guides collect dust and grit, and a shutter dragging in its guides makes the motor work harder every cycle. An AMC covers cleaning and checking the guides, barrel and mountings, testing any sensors fitted, and checking the manual override still works.',
+      q: 'What maintenance do they need?',
+      a: 'The motor needs little; the shutters need the same care they always did. Guides collect dust, and near the coast salt, and a shutter dragging in its guides makes its motor work harder every cycle. An AMC covers cleaning and checking the guides, boxes and mountings, re-setting limits, and checking the manual override still works.',
     },
   ],
-  finalCtaHeading: 'Get your shutter surveyed, free.',
+  finalCtaHeading: 'Get your home surveyed, free.',
   formStepOne: {
-    legend: 'What is the shutter on?',
-    options: ['Shop', 'Home or garage', 'Warehouse', 'Not sure'],
+    legend: 'What do you want to automate?',
+    options: ['Windows', 'Car porch or garage', 'Balcony or sit-out', 'Shop', 'Not sure'],
   },
   formStepTwo: [
     {
-      key: 'shutterWidth',
-      legend: 'How wide is the shutter?',
-      options: ['Under 3 m', '3–5 m', 'Over 5 m', 'Not sure'],
+      key: 'shutterCount',
+      legend: 'How many windows or shutters?',
+      options: ['1', '2–4', '5+', 'Not sure'],
     },
     {
       key: 'shutterStatus',
-      legend: 'New or existing shutter?',
-      options: ['New shutter', 'Existing shutter'],
+      legend: 'New or existing shutters?',
+      options: ['New shutters', 'Existing shutters'],
     },
   ],
   districtOnStepThree: true,
   subjectPrefix: 'Shutter automation lead',
   leadService: 'shutter-automation',
+}
+
+/** ?t= on the shutter landing page, preselecting step 1. */
+export const LP_SHUTTER_TYPES: Record<string, string> = {
+  window: 'Windows',
+  porch: 'Car porch or garage',
+  balcony: 'Balcony or sit-out',
+  shop: 'Shop',
+}
+
+export function resolveShutterType(raw?: string | string[]): string | null {
+  const value = Array.isArray(raw) ? raw[0] : raw
+  const key = value?.toLowerCase().trim()
+  return (key && LP_SHUTTER_TYPES[key]) || null
 }

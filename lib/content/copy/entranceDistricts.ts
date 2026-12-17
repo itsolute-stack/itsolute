@@ -220,7 +220,7 @@ export const entranceDistricts: Record<string, EntranceDistrict> = {
       body: 'Our workshop is on Parthas Lane, so Kottayam is the district we reach fastest \u2014 which makes it the easiest place to do the gate and the front door on the same visit. A video door phone lets you see who rang before you walk out, and a smart door lock ends the business of leaving a spare key with a neighbour.',
     },
     shutterLine:
-      'Shops around Kottayam town open and close a shutter by hand twice a day, every day \u2014 if that is the part you would rather automate, see rolling shutter automation.',
+      'When the monsoon arrives mid-afternoon, closing every window in the house is a job \u2014 motorised window shutters do it from one remote.',
     faqs: [
       {
         q: 'How quickly can you do a site survey in Kottayam?',
@@ -288,7 +288,7 @@ export const entranceDistricts: Record<string, EntranceDistrict> = {
       body: 'Shared entrances are the Ernakulam problem: a flat or an office where too many people need access and a key gets copied once too often. A video door phone at the main panel calls the right flat, and a smart door lock issues a code you can withdraw \u2014 both fitted alongside the gate or barrier.',
     },
     shutterLine:
-      'On the commercial streets of Kochi a wide shopfront shutter is a two-person job at closing time; motorising it is a separate service, and we cover that too.',
+      'Apartments and villas around Kochi increasingly want the balcony or sit-out closed off at night without losing the air; perforated shutters do that.',
     faqs: [
       {
         q: 'Can you install a boom barrier for an apartment association?',
@@ -354,7 +354,7 @@ export const entranceDistricts: Record<string, EntranceDistrict> = {
       body: 'Many houses here sit empty for months while the family is abroad, and a caretaker holds the key. A video door phone with app answering on selected models lets you see your own door from wherever you are, and a smart door lock means access can be given for a week and taken back after.',
     },
     shutterLine:
-      'Plenty of houses here have a rolling shutter at the car porch rather than a gate at the road \u2014 those can be motorised as well.',
+      'Plenty of houses here stand empty while the family is abroad, and shutters that close on a timer make a home look lived in.',
     faqs: [
       {
         q: 'Can I open the gate from abroad?',
@@ -419,7 +419,7 @@ export const entranceDistricts: Record<string, EntranceDistrict> = {
       body: 'Coastal air is hard on anything with contacts in it, doors included \u2014 and a timber door that swells in the monsoon will fight a badly aligned lock. We fit video door phones and smart door locks here with that in mind, checking the seal on the outdoor unit and the door alignment rather than treating it as an indoor job.',
     },
     shutterLine:
-      'Coastal air is as hard on a shutter track as it is on a gate motor, so if yours is getting stiff to lift, rolling shutter automation is worth looking at.',
+      'Coastal air is hard on window shutter guides, so near the sea we specify and service them with that in mind.',
     faqs: [
       {
         q: 'Will a gate motor survive the monsoon and salty air here?',

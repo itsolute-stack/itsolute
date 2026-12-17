@@ -157,15 +157,15 @@ export const services: Service[] = [
   {
     slug: 'shutter-automation',
     title: 'Rolling Shutter Automation',
-    tagline: 'Motorise a new or existing rolling shutter.',
+    tagline: 'Windows, car porches, garages and balconies.',
     description:
-      'Automatic rolling shutters for shops, homes and garages across Kerala \u2014 side and centre motors, remote control as standard, fitted to new or existing shutters.',
+      'Motorised rolling shutters for Kerala homes \u2014 windows, car porches, garages, balconies and sit-outs, closed on a remote. Shops and showrooms too.',
     icon: RectangleHorizontal,
     features: [
-      'Shop and showroom shutters',
-      'Home, garage and car porch shutters',
-      'Motorising an existing shutter',
-      'Remote control, with app on selected models',
+      'Window rolling shutters',
+      'Car porch and garage shutters',
+      'Balcony and sit-out shutters',
+      'Motorising shutters you already have',
     ],
     href: '/shutter-automation',
   },

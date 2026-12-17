@@ -46,6 +46,8 @@ type Props = {
   subjectPrefix?: string
   /** `service` on the lead, so shutter leads do not file as entrance work. */
   service?: string
+  /** Step 1 answer resolved from ?t= server-side, so the ad lands on step 2. */
+  initialType?: string
 }
 
 const PHONE_RE = /^[6-9]\d{9}$/
@@ -59,6 +61,7 @@ export function QuoteForm({
   districtOnStepThree = false,
   subjectPrefix,
   service = 'entrance-automation',
+  initialType,
 }: Props) {
   // GA4 form identity, one per landing page.
   const locPrefix = source === 'lp-shutter' ? 'lp_shutter' : 'lp'
@@ -77,8 +80,11 @@ export function QuoteForm({
     startedRef.current = true
     trackEvent('form_start', { form_name: formName })
   }
-  const [step, setStep] = useState(1)
-  const [type, setType] = useState('')
+  // ?t= lands the visitor on step 2 with step 1 already answered — an ad for
+  // window shutters should not ask what they want automated.
+  const presetType = initialType && stepOne.options.includes(initialType) ? initialType : ''
+  const [step, setStep] = useState(presetType ? 2 : 1)
+  const [type, setType] = useState(presetType)
   const [location, setLocation] = useState(() =>
     LP_LOCATION_OPTIONS.some((o) => o.value === districtName) ? districtName : '',
   )

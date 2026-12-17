@@ -333,15 +333,19 @@ export const CURTAIN_MOTOR_PRICES: PriceRow[] = []
  * ---------------------------------------------------------------------- */
 
 export type ShutterProductKey =
-  | 'shop-shutter'
+  | 'window-shutter'
   | 'home-garage-shutter'
+  | 'balcony-shutter'
   | 'motorise-existing'
+  | 'shop-shutter'
 
-/** Empty on purpose — see the note above. */
+/** All empty on purpose — see the note above. */
 export const SHUTTER_PRICES: Record<ShutterProductKey, PriceRow[]> = {
-  'shop-shutter': [],
+  'window-shutter': [],
   'home-garage-shutter': [],
+  'balcony-shutter': [],
   'motorise-existing': [],
+  'shop-shutter': [],
 }
 
 /** Shown instead of a price table while a shutter slot is empty. */

@@ -44,9 +44,12 @@ export function LandingPage({
   district,
   place,
   featured,
+  initialType,
 }: {
   page: LpPage
   district: string
+  /** Step 1 answer from ?t=, where the page supports it. */
+  initialType?: string
   /** Live Google data, or null when the Places call failed — then the badge
    *  and the reviews section both render nothing. */
   place: PlaceReviews | null
@@ -71,6 +74,7 @@ export function LandingPage({
       districtOnStepThree={page.districtOnStepThree}
       subjectPrefix={page.subjectPrefix}
       service={page.leadService}
+      initialType={initialType}
     />
   )
 

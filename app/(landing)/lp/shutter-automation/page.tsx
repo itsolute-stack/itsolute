@@ -6,10 +6,11 @@ import { featuredReviews } from '@/lib/content/featuredReviews'
 import {
   lpShutterAutomation,
   resolveDistrict,
+  resolveShutterType,
   withDistrict,
 } from '@/lib/content/copy/landing'
 
-type SearchParams = Promise<{ d?: string | string[] }>
+type SearchParams = Promise<{ d?: string | string[]; t?: string | string[] }>
 
 /**
  * Google Ads landing page — paid traffic only.
@@ -51,7 +52,7 @@ export async function generateMetadata({
 }
 
 export default async function Page({ searchParams }: { searchParams: SearchParams }) {
-  const { d } = await searchParams
+  const { d, t } = await searchParams
   const { name } = resolveDistrict(d)
   // Server-side only — the Places key never reaches the browser.
   const place = await getPlaceReviews()
@@ -61,6 +62,7 @@ export default async function Page({ searchParams }: { searchParams: SearchParam
       district={name}
       place={place}
       featured={featuredReviews.shutter}
+      initialType={resolveShutterType(t) ?? undefined}
     />
   )
 }

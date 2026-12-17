@@ -41,6 +41,9 @@ export const LP_DISTRICTS = [
   'ernakulam',
   'pathanamthitta',
   'alappuzha',
+  // The shutter page runs in Bengaluru too, and an ad group there should not
+  // land on a headline that says Kerala.
+  'bangalore',
 ] as const
 
 export type LpDistrictSlug = (typeof LP_DISTRICTS)[number]
@@ -50,6 +53,7 @@ const DISTRICT_NAMES: Record<LpDistrictSlug, string> = {
   ernakulam: 'Ernakulam',
   pathanamthitta: 'Pathanamthitta',
   alappuzha: 'Alappuzha',
+  bangalore: 'Bangalore',
 }
 
 /**
@@ -117,7 +121,7 @@ export const LP_SHARED = {
 
 export type LpPage = {
   slug: string
-  source: 'lp-gate' | 'lp-barrier'
+  source: 'lp-gate' | 'lp-barrier' | 'lp-shutter'
   /** {district} is replaced at render time with the resolved name. */
   title: string
   eyebrow: string
@@ -160,6 +164,17 @@ export type LpPage = {
   finalCtaHeading: string
   /** Step 1 of the form: what are we quoting? */
   formStepOne: { legend: string; options: string[] }
+  /**
+   * Step 2, where the district picker is not the right question. The shutter
+   * page asks about the shutter here and moves the district to step 3.
+   */
+  formStepTwo?: { key: string; legend: string; options: string[] }[]
+  /** Ask the district on step 3 instead of step 2. */
+  districtOnStepThree?: boolean
+  /** Lead-email subject, so these leads sort on their own in an inbox. */
+  subjectPrefix?: string
+  /** `service` recorded on the lead. Defaults to entrance automation. */
+  leadService?: string
 }
 
 export const lpGateAutomation: LpPage = {
@@ -440,4 +455,146 @@ export function withDistrict(template: string, district: string): string {
   return template
     .replaceAll('{district}', district)
     .replaceAll('{DISTRICT}', district.toUpperCase())
+}
+
+/**
+ * Google Ads landing page — rolling shutter automation.
+ *
+ * No price anywhere: all three slots in SHUTTER_PRICES are empty, so the
+ * anchor says what happens instead of inventing a figure. Fill a slot and
+ * swap priceAnchor for the "From ₹X incl. GST" line.
+ *
+ * Scope is rolling shutters. Nothing here may suggest window, storm, fire or
+ * plantation shutters, or sectional garage doors.
+ */
+export const lpShutterAutomation: LpPage = {
+  slug: 'shutter-automation',
+  source: 'lp-shutter',
+  title: 'Automatic Rolling Shutters in {district} | Free Site Survey | ITSolute',
+  eyebrow: 'ROLLING SHUTTER AUTOMATION · {district}',
+  h1: 'Automatic Rolling Shutters in {district}',
+  sub: 'Open your shop or garage shutter with a remote. New or existing shutters. Free site survey.',
+  priceAnchor: 'Price after a free site survey',
+  priceNote:
+    'Shutter motors are quoted from width, weight and motor type together, so we price yours after seeing it. The survey is free and the quote is fixed and in writing.',
+  whatsappMessage:
+    'Hi ITSolute, I want a quote for automating a rolling shutter in {district}.',
+  heroImage: {
+    src: '/images/lp/shutter-hero.jpg',
+    alt: 'Motorised rolling shutter opening at a shopfront, remote control in hand',
+  },
+  pain: {
+    heading: 'Four reasons people stop lifting it by hand',
+    items: [
+      {
+        title: 'It is heavy, twice a day',
+        body: 'A wide shutter takes real effort to haul up in the morning and drag down at night. Every day, in every weather, for as long as the shop is open.',
+      },
+      {
+        title: 'Everyone waits for the key-holder',
+        body: 'Staff standing outside until one person arrives is time paid for and not worked. Remotes mean the first person there can open up.',
+      },
+      {
+        title: 'Getting out in the rain',
+        body: 'At a house, arriving home in the monsoon means stopping, getting out, lifting a wet shutter, and getting back in soaked.',
+      },
+      {
+        title: 'Backs give out',
+        body: 'Shutters are lifted with the back far more often than with the legs. It is the closing cycle at the end of a long day that does the damage.',
+      },
+    ],
+  },
+  choices: {
+    heading: 'Which one are you?',
+    note: 'Both are quoted after a free site survey — pick the closer one and we will take it from there.',
+    items: [
+      {
+        label: 'Shops & showrooms',
+        bestFor:
+          'Wide shopfront shutters opened and closed every day, with remotes for staff so opening does not wait for one person.',
+        preset: 'Shop',
+        image: {
+          src: '/images/lp/shutter-shop.jpg',
+          alt: 'Motorised shutter opening at a shopfront in the morning',
+        },
+      },
+      {
+        label: 'Homes & garages',
+        bestFor:
+          'Car porches and garages opened from the driver’s seat, with safety sensors available on selected models.',
+        preset: 'Home or garage',
+        image: {
+          src: '/images/lp/shutter-home.jpg',
+          alt: 'Rolling shutter rising at the car porch of a house',
+        },
+      },
+    ],
+  },
+  included: {
+    heading: 'What the installation covers',
+    items: [
+      'The motor, sized to your shutter — side or centre, whichever fits',
+      'Remote control as standard',
+      'Limits set so the shutter stops exactly where it should',
+      'Manual chain or lever on most motors, tested before we leave',
+      'Installation quoted after the free site survey',
+      'Warranty from the manufacturer, varying by brand',
+    ],
+    addOns:
+      'Add-ons quoted at the survey: extra remotes, safety sensors and auto-stop on selected models, a wall push-button or key switch on selected setups, app and voice control on selected models, and an AMC.',
+    images: [
+      { src: '/images/lp/shutter-motor.jpg', alt: 'Side motor fitted to a rolling shutter barrel' },
+      { src: '/images/lp/shutter-remote.jpg', alt: 'Remote control used to open a rolling shutter' },
+    ],
+  },
+  retrofit: {
+    heading: 'Already have a shutter?',
+    body: 'Most existing rolling shutters can be motorised, which costs less than replacing one. What decides it is the shutter’s condition rather than its age: whether it runs freely in its guides by hand, the state of the slats, the space above it, and whether power can reach the motor. We check all of that at the survey and tell you plainly if something needs fixing first.',
+  },
+  faqs: [
+    {
+      q: 'What does it cost?',
+      a: 'It is quoted after a free site survey. The figure turns on the width and height of the shutter, how heavy it is, which motor suits it and how many remotes you want — and a single starting price would mislead on most jobs. The survey is free, the quote is fixed and in writing, and nothing is ordered until you approve it.',
+    },
+    {
+      q: 'Can you motorise my existing shutter?',
+      a: 'Usually yes, and it is cheaper than a new one. We check five things: the width, the weight, the condition of the slats and guides, the space above the shutter, and whether there is power within a sensible run. Where something needs attention first, we quote that separately from the motor so you can see both numbers.',
+    },
+    {
+      q: 'What happens in a power cut?',
+      a: 'Most motors have a manual chain or lever, so the shutter can still be opened or closed by hand — which matters at a shop, where leaving it open is not an option. Depending on the motor it can also run from your shop or home inverter or UPS. Which applies depends on the motor, so we confirm it for the model you are quoted rather than promising it in general.',
+    },
+    {
+      q: 'How many remotes do I get, and can I add more?',
+      a: 'Remote control is standard with the motor, and extra remotes can be added — quoted at the survey, since how many you need depends on how many people open up. Shops often add a wall push-button or key switch as well, available on selected setups, because it cannot be left at home in a jacket pocket.',
+    },
+    {
+      q: 'How long does installation take?',
+      a: 'For a straightforward shutter it is usually a single visit once the motor has arrived, with the survey and the order ahead of it. What extends it is work the shutter needs first, or a power point that has to be brought to the motor position — both identified at the survey, so the timeline you are given already accounts for them.',
+    },
+    {
+      q: 'What maintenance does it need?',
+      a: 'The motor needs little. The shutter needs the same care it always did — guides collect dust and grit, and a shutter dragging in its guides makes the motor work harder every cycle. An AMC covers cleaning and checking the guides, barrel and mountings, testing any sensors fitted, and checking the manual override still works.',
+    },
+  ],
+  finalCtaHeading: 'Get your shutter surveyed, free.',
+  formStepOne: {
+    legend: 'What is the shutter on?',
+    options: ['Shop', 'Home or garage', 'Warehouse', 'Not sure'],
+  },
+  formStepTwo: [
+    {
+      key: 'shutterWidth',
+      legend: 'How wide is the shutter?',
+      options: ['Under 3 m', '3–5 m', 'Over 5 m', 'Not sure'],
+    },
+    {
+      key: 'shutterStatus',
+      legend: 'New or existing shutter?',
+      options: ['New shutter', 'Existing shutter'],
+    },
+  ],
+  districtOnStepThree: true,
+  subjectPrefix: 'Shutter automation lead',
+  leadService: 'shutter-automation',
 }

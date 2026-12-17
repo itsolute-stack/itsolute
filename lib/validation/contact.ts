@@ -41,6 +41,8 @@ export const contactSchema = z
     website: z.string().max(0).optional(),
     /** Set by the landing pages only: 'lp-gate' | 'lp-barrier'. */
     source: z.string().max(40).optional(),
+    /** A landing page naming its own lead-email subject. */
+    subjectPrefix: z.string().max(80).optional(),
     /**
      * Ad attribution captured on the landing pages — gclid, utm_*, landing
      * path, district. Values are clamped and the object is size-limited so a

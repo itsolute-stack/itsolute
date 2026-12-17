@@ -25,7 +25,12 @@ type Props = {
   width: number
   height: number
   className?: string
-  intent: string
+  /**
+   * Describes the photo that should replace a placeholder. Optional: without
+   * it the component is simply graceful degradation for an image that may not
+   * exist yet, and no dev TODO chip is rendered.
+   */
+  intent?: string
   priority?: boolean
   sizes?: string
   fill?: boolean
@@ -74,7 +79,7 @@ export function PlaceholderImage({
           onError={() => setErrored(true)}
         />
       )}
-      {isDev ? (
+      {isDev && intent ? (
         <span
           aria-hidden
           className="absolute left-2 top-2 z-10 rounded bg-amber-400/95 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-black"

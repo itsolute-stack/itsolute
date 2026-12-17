@@ -20,20 +20,54 @@ import { cn } from '@/lib/utils'
  * lpTracking, so submitting either counts exactly once.
  */
 
+/** One question on step 2. */
+export type StepTwoGroup = { key: string; legend: string; options: string[] }
+
 type Props = {
-  /** 'lp-gate' | 'lp-barrier' — goes to the lead email as `source`. */
+  /** 'lp-gate' | 'lp-barrier' | 'lp-shutter' — goes to the lead email. */
   source: string
   stepOne: { legend: string; options: string[] }
-  /** District resolved from ?d= server-side; preselects step 2. */
+  /** District resolved from ?d= server-side. */
   districtName: string
   whatsappMessage: string
+  /**
+   * Questions for step 2. Omitted, step 2 asks where the site is, which is
+   * what the gate and barrier pages do.
+   *
+   * The shutter page needs step 2 for the shutter itself — width, and whether
+   * it already exists — so it passes its own groups and moves the district
+   * question to step 3 with `districtOnStepThree`. Both arrangements keep the
+   * form at three steps, which is the thing that matters to completion.
+   */
+  stepTwo?: StepTwoGroup[]
+  /** Ask for the district on step 3 rather than step 2. */
+  districtOnStepThree?: boolean
+  /** Lead email subject line, when it should not be the default. */
+  subjectPrefix?: string
+  /** `service` on the lead, so shutter leads do not file as entrance work. */
+  service?: string
 }
 
 const PHONE_RE = /^[6-9]\d{9}$/
 
-export function QuoteForm({ source, stepOne, districtName, whatsappMessage }: Props) {
-  // GA4 form identity: lp-gate -> lp_gate_quote, lp-barrier -> lp_barrier_quote
-  const formName = source === 'lp-barrier' ? 'lp_barrier_quote' : 'lp_gate_quote'
+export function QuoteForm({
+  source,
+  stepOne,
+  districtName,
+  whatsappMessage,
+  stepTwo,
+  districtOnStepThree = false,
+  subjectPrefix,
+  service = 'entrance-automation',
+}: Props) {
+  // GA4 form identity, one per landing page.
+  const locPrefix = source === 'lp-shutter' ? 'lp_shutter' : 'lp'
+  const formName =
+    source === 'lp-barrier'
+      ? 'lp_barrier_quote'
+      : source === 'lp-shutter'
+        ? 'lp_shutter_quote'
+        : 'lp_gate_quote'
   // form_start fires once per page load, on the first real interaction.
   const startedRef = useRef(false)
   // Meta Lead guard — once per successful submission.
@@ -48,6 +82,8 @@ export function QuoteForm({ source, stepOne, districtName, whatsappMessage }: Pr
   const [location, setLocation] = useState(() =>
     LP_LOCATION_OPTIONS.some((o) => o.value === districtName) ? districtName : '',
   )
+  /** Answers to the step-two groups, keyed by group. */
+  const [answers, setAnswers] = useState<Record<string, string>>({})
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [errors, setErrors] = useState<{ name?: string; phone?: string }>({})
@@ -79,11 +115,18 @@ export function QuoteForm({ source, stepOne, districtName, whatsappMessage }: Pr
     return Object.keys(next).length === 0
   }
 
+  function answerLines() {
+    return (stepTwo ?? []).map(
+      (g) => `${g.legend.replace(/\?$/, '')}: ${answers[g.key] || 'Not specified'}`,
+    )
+  }
+
   function buildMessage() {
     return [
       `New quote request from the ${source} landing page.`,
       ``,
       `Looking for: ${type || 'Not specified'}`,
+      ...answerLines(),
       `Location: ${location || 'Not specified'}`,
     ].join('\n')
   }
@@ -97,15 +140,24 @@ export function QuoteForm({ source, stepOne, districtName, whatsappMessage }: Pr
     const payload = {
       name: name.trim(),
       phone,
-      service: 'entrance-automation',
+      service,
       message: buildMessage(),
       source,
-      meta: { ...attribution, type, district: location },
+      meta: { ...attribution, type, district: location, ...answers },
+      ...(subjectPrefix ? { subjectPrefix: `${subjectPrefix} — ${location || 'Kerala'}` } : {}),
     }
 
     // Prepared up front so the fallback carries everything they typed.
     const fallback = whatsappLink(
-      `Hi ITSolute, I'd like a quote.\n\nName: ${name.trim()}\nPhone: +91 ${phone}\nLooking for: ${type || '—'}\nLocation: ${location || '—'}`,
+      [
+        `Hi ITSolute, I'd like a quote.`,
+        ``,
+        `Name: ${name.trim()}`,
+        `Phone: +91 ${phone}`,
+        `Looking for: ${type || '—'}`,
+        ...answerLines(),
+        `Location: ${location || '—'}`,
+      ].join('\n'),
     )
 
     try {
@@ -153,7 +205,7 @@ export function QuoteForm({ source, stepOne, districtName, whatsappMessage }: Pr
           target="_blank"
           rel="noopener noreferrer"
           onClick={fireWhatsAppOnce}
-          data-location="lp_form_success"
+          data-location={`${locPrefix}_form_success`}
           className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-[#25D366] px-5 text-sm font-medium text-[color:var(--color-ink)]"
         >
           <MessageCircle aria-hidden className="h-4 w-4" />
@@ -224,7 +276,7 @@ export function QuoteForm({ source, stepOne, districtName, whatsappMessage }: Pr
         </fieldset>
       ) : null}
 
-      {step === 2 ? (
+      {step === 2 && !stepTwo ? (
         <fieldset className="mt-5">
           <legend className="text-lg font-medium tracking-tight text-[color:var(--color-ink)]">
             Where is the site?
@@ -251,6 +303,51 @@ export function QuoteForm({ source, stepOne, districtName, whatsappMessage }: Pr
             ))}
           </div>
         </fieldset>
+      ) : null}
+
+      {/*
+        Product questions instead of the district picker. More than one group
+        means tapping cannot advance on its own, so this variant gets an
+        explicit Continue that stays disabled until every group is answered.
+      */}
+      {step === 2 && stepTwo ? (
+        <div className="mt-5 flex flex-col gap-6">
+          {stepTwo.map((group) => (
+            <fieldset key={group.key}>
+              <legend className="text-lg font-medium tracking-tight text-[color:var(--color-ink)]">
+                {group.legend}
+              </legend>
+              <div className="mt-4 grid grid-cols-2 gap-2">
+                {group.options.map((o) => (
+                  <button
+                    key={o}
+                    type="button"
+                    onClick={() => {
+                      markStarted()
+                      setAnswers((a) => ({ ...a, [group.key]: o }))
+                    }}
+                    className={cn(
+                      'min-h-12 rounded-md border px-3 py-3 text-sm font-medium transition-colors',
+                      answers[group.key] === o
+                        ? 'border-[color:var(--color-electric)] bg-[color:var(--color-electric)] text-white'
+                        : 'border-slate-300 text-[color:var(--color-ink)] hover:border-slate-400',
+                    )}
+                  >
+                    {o}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+          ))}
+          <button
+            type="button"
+            disabled={stepTwo.some((g) => !answers[g.key])}
+            onClick={() => setStep(3)}
+            className="min-h-12 w-full rounded-md bg-[color:var(--color-electric)] px-5 text-sm font-medium text-white disabled:opacity-50"
+          >
+            Continue
+          </button>
+        </div>
       ) : null}
 
       {step === 3 ? (
@@ -301,6 +398,33 @@ export function QuoteForm({ source, stepOne, districtName, whatsappMessage }: Pr
             <p className="mt-1 text-sm text-red-600">{errors.phone}</p>
           ) : null}
 
+          {districtOnStepThree ? (
+            <>
+              <label
+                htmlFor={`lp-district-${source}`}
+                className="mt-4 block text-sm text-slate-600"
+              >
+                District or city
+              </label>
+              <select
+                id={`lp-district-${source}`}
+                value={location}
+                onChange={(e) => {
+                  markStarted()
+                  setLocation(e.target.value)
+                }}
+                className="mt-1 min-h-12 w-full rounded-md border border-slate-300 bg-white px-3 text-base text-[color:var(--color-ink)] outline-none focus:border-[color:var(--color-electric)]"
+              >
+                <option value="">Select</option>
+                {LP_LOCATION_OPTIONS.map((o) => (
+                  <option key={o.value} value={o.value}>
+                    {o.value}
+                  </option>
+                ))}
+              </select>
+            </>
+          ) : null}
+
           <button
             type="submit"
             disabled={status === 'sending'}
@@ -322,7 +446,7 @@ export function QuoteForm({ source, stepOne, districtName, whatsappMessage }: Pr
                 href={fallbackWa}
                 target="_blank"
                 rel="noopener noreferrer"
-                data-location="lp_form_fallback"
+                data-location={`${locPrefix}_form_fallback`}
                 onClick={() => {
                   fireLeadOnce()
                   fireWhatsAppOnce()

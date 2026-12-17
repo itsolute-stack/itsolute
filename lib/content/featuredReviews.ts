@@ -39,7 +39,9 @@ export type FeaturedReview = {
 export const featuredReviews: {
   gate: FeaturedReview[]
   barrier: FeaturedReview[]
+  shutter: FeaturedReview[]
 } = {
   gate: [],
   barrier: [],
+  shutter: [],
 }

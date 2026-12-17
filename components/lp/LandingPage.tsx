@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { PlaceholderImage } from '@/components/shared/PlaceholderImage'
 import Link from 'next/link'
 import { Check, MapPin, Clock, ShieldCheck, FileText, Wrench } from 'lucide-react'
 import { Logo } from '@/components/shared/Logo'
@@ -53,6 +53,12 @@ export function LandingPage({
   featured: FeaturedReview[]
 }) {
   const d = (s: string) => withDistrict(s, district)
+  /**
+   * GA4 placement prefix. Gates and barriers kept lp_* so their existing
+   * reports stay continuous; the shutter page uses lp_shutter_* so its leads
+   * can be separated from the gate ones in the same property.
+   */
+  const loc = page.source === 'lp-shutter' ? 'lp_shutter' : 'lp'
   const waMessage = d(page.whatsappMessage)
 
   const form = (
@@ -61,6 +67,10 @@ export function LandingPage({
       stepOne={page.formStepOne}
       districtName={district}
       whatsappMessage={waMessage}
+      stepTwo={page.formStepTwo}
+      districtOnStepThree={page.districtOnStepThree}
+      subjectPrefix={page.subjectPrefix}
+      service={page.leadService}
     />
   )
 
@@ -75,13 +85,13 @@ export function LandingPage({
           <div className="flex items-center gap-2">
             <CallAction
               label="Call"
-              dataLocation="lp_topbar"
+              dataLocation={`${loc}_topbar`}
               className="border border-slate-300 text-[color:var(--color-ink)]"
             />
             <WhatsAppAction
               message={waMessage}
               label="WhatsApp"
-              dataLocation="lp_topbar"
+              dataLocation={`${loc}_topbar`}
             />
           </div>
         </Container>
@@ -118,7 +128,7 @@ export function LandingPage({
                   <WhatsAppAction
                     message={waMessage}
                     label="Chat on WhatsApp"
-                    dataLocation="lp_hero"
+                    dataLocation={`${loc}_hero`}
                   />
                 </div>
 
@@ -142,9 +152,11 @@ export function LandingPage({
 
               <div className="lg:col-span-5">
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-white/10">
-                  <Image
+                  <PlaceholderImage
                     src={page.heroImage.src}
                     alt={page.heroImage.alt}
+                    width={1200}
+                    height={900}
                     fill
                     priority
                     sizes="(min-width: 1024px) 40vw, 100vw"
@@ -197,9 +209,11 @@ export function LandingPage({
                 >
                   {/* aspect-square matches the 1:1 source, so nothing reflows as it loads */}
                   <div className="relative aspect-square w-full bg-slate-100">
-                    <Image
+                    <PlaceholderImage
                       src={c.image.src}
                       alt={c.image.alt}
+                      width={800}
+                      height={800}
                       fill
                       sizes="(min-width: 1024px) 23vw, (min-width: 640px) 45vw, 92vw"
                       className="object-cover"
@@ -309,9 +323,11 @@ export function LandingPage({
                   key={img.src}
                   className="relative aspect-[3/2] w-full overflow-hidden rounded-lg border border-slate-200 bg-slate-100"
                 >
-                  <Image
+                  <PlaceholderImage
                     src={img.src}
                     alt={img.alt}
+                    width={900}
+                    height={600}
                     fill
                     sizes="(min-width: 640px) 46vw, 92vw"
                     className="object-cover"
@@ -436,11 +452,11 @@ export function LandingPage({
                   <WhatsAppAction
                     message={waMessage}
                     label="Chat on WhatsApp"
-                    dataLocation="lp_final_cta"
+                    dataLocation={`${loc}_final_cta`}
                   />
                   <CallAction
                     label={`Call ${SITE.contact.phoneDisplay}`}
-                    dataLocation="lp_final_cta"
+                    dataLocation={`${loc}_final_cta`}
                     className="border border-white/20 text-white"
                   />
                 </div>
@@ -468,7 +484,7 @@ export function LandingPage({
         </Container>
       </footer>
 
-      <StickyActionBar whatsappMessage={waMessage} />
+      <StickyActionBar whatsappMessage={waMessage} locationPrefix={loc} />
     </>
   )
 }

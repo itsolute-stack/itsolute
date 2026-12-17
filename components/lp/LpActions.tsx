@@ -137,7 +137,14 @@ export function FormScrollButton({
  * Hides itself while a quote form is on screen so it never covers the fields
  * the visitor is filling in.
  */
-export function StickyActionBar({ whatsappMessage }: { whatsappMessage: string }) {
+export function StickyActionBar({
+  whatsappMessage,
+  locationPrefix = 'lp',
+}: {
+  whatsappMessage: string
+  /** GA4 placement prefix, so each landing page reports separately. */
+  locationPrefix?: string
+}) {
   const [formVisible, setFormVisible] = useState(false)
 
   useEffect(() => {
@@ -169,13 +176,13 @@ export function StickyActionBar({ whatsappMessage }: { whatsappMessage: string }
     >
       <CallAction
         label="Call"
-        dataLocation="lp_sticky_bar"
+        dataLocation={`${locationPrefix}_sticky_bar`}
         className="border border-slate-300 text-[color:var(--color-ink)]"
       />
       <WhatsAppAction
         message={whatsappMessage}
         label="WhatsApp"
-        dataLocation="lp_sticky_bar"
+        dataLocation={`${locationPrefix}_sticky_bar`}
       />
       <FormScrollButton
         label="Quote"

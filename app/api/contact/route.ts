@@ -32,7 +32,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true })
   }
 
-  const { name, business, phone, email, service, message, source, meta, location } =
+  const { name, business, phone, email, service, message, source, meta, location, subjectPrefix } =
     parsed.data
 
   const apiKey = process.env.RESEND_API_KEY
@@ -53,9 +53,13 @@ export async function POST(req: Request) {
   // Location goes in the subject so Bengaluru leads are separable in an inbox
   // without opening them.
   const where = location ? ` · ${location}` : ''
-  const subject = isLanding
-    ? `New ${source} lead: ${name} · ${service}${where}`
-    : `New enquiry: ${name} · ${business} · ${service}${where}`
+  // A landing page can name its own subject — the shutter page sends
+  // "Shutter automation lead — {district}" so those leads sort on their own.
+  const subject = subjectPrefix
+    ? `${subjectPrefix}: ${name}`
+    : isLanding
+      ? `New ${source} lead: ${name} · ${service}${where}`
+      : `New enquiry: ${name} · ${business} · ${service}${where}`
 
   const text = [
     isLanding

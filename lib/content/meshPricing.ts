@@ -226,19 +226,22 @@ export type PickerResult = {
 }
 
 /**
- * Recommendation, in the order the brief sets:
- *   1. One weak room                      -> One-Room Fix
- *   2. 3+ floors, over 3,000 sq ft, or
- *      coverage needed outside            -> Villa, with the backhaul note
- *   3. 2 floors, or 1,500–3,000 sq ft     -> 3-Unit Mesh
- *   4. Otherwise (1 floor, up to 1,500)   -> 2-Unit Mesh
- * The villa check runs before the 3-unit check so a 2-floor house that also
- * needs the garden covered is not under-sized.
+ * Recommendation (owner rule, 2026-12-19):
+ *   1. 3+ floors, over 3,000 sq ft, or
+ *      coverage needed outside              -> Villa, with the backhaul note
+ *   2. One weak room AND 1 floor AND
+ *      up to 1,500 sq ft                    -> One-Room Fix
+ *   3. 2 floors, or 1,500–3,000 sq ft       -> 3-Unit Mesh (even with one weak room)
+ *   4. Otherwise (1 floor, up to 1,500)     -> 2-Unit Mesh
+ * The One-Room Fix is only for small single-floor homes: a bigger house with
+ * one weak room today has the same walls and floors as one with several.
  */
 export function recommendPackage(a: PickerAnswers): PickerResult {
-  if (a.weakArea === 'one_room') return { key: 'extender_single', backhaulNote: false }
   if (a.floors === '3+' || a.size === 'over3000' || a.weakArea === 'outside') {
     return { key: 'mesh_villa', backhaulNote: true }
+  }
+  if (a.weakArea === 'one_room' && a.floors === '1' && a.size === 'upto1500') {
+    return { key: 'extender_single', backhaulNote: false }
   }
   if (a.floors === '2' || a.size === '1500to3000') return { key: 'mesh_3', backhaulNote: false }
   return { key: 'mesh_2', backhaulNote: false }

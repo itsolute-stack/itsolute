@@ -65,7 +65,7 @@ export const MESH_HEADLINE_PRICE = packagePriceLine(P3)
 /** Short price phrase for meta descriptions: "Deco M4 3-unit kit from ₹12,000 incl. GST". */
 const META_PRICE =
   P3.kitFrom === null
-    ? 'Price after survey'
+    ? 'Quoted from your photos'
     : `Deco M4 3-unit kit from ${inr(P3.kitFrom)} incl. GST`
 
 export const MESH_CHILD_LINKS = [
@@ -195,7 +195,7 @@ export const meshHub = {
       {
         label: 'Speed',
         extender: 'A single-radio extender can roughly halve the usable bandwidth it passes on.',
-        mesh: 'Units talk over a dedicated wireless link, or over cable on selected models.',
+        mesh: 'Units link to each other wirelessly, with a dedicated band or a cable between them on selected models.',
       },
       {
         label: 'Suits',
@@ -424,7 +424,7 @@ export const meshChildren: Record<string, MeshChild> = {
         {
           icon: Layers,
           title: 'Mesh is one network',
-          body: 'One name across the house, with devices moving between units on their own. The units talk over a dedicated link \u2014 or over cable on selected models.',
+          body: 'One name across the house, with devices moving between units on their own. The units link to each other wirelessly, or over cable on selected models.',
         },
         {
           icon: Home,

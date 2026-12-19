@@ -1,0 +1,128 @@
+---
+title: "Kerala Vision, Asianet & BSNL Routers with Mesh"
+slug: kerala-vision-asianet-bsnl-mesh
+excerpt: "Setting up mesh WiFi with a Kerala Vision, Asianet, BSNL or Airtel connection: Access Point mode, bridge mode, logins and MAC binding."
+date: "2026-12-19"
+cluster: home-wifi
+relatedPosts:
+  - jio-fiber-router-tp-link-deco
+  - why-wifi-weak-upstairs-kerala
+  - wifi-extender-vs-mesh
+keywords: ["kerala vision mesh wifi", "asianet broadband mesh wifi", "bsnl ftth mesh wifi", "airtel xstream mesh", "ont bridge mode mesh", "mesh wifi with isp router kerala"]
+faqs:
+  - q: "Which is better, Access Point mode or bridge mode?"
+    a: "Both avoid double NAT. Access Point mode keeps the ISP router as the router and is the simpler choice in most homes. Bridge mode lets the mesh do the routing, which suits some setups, but it depends on the ISP equipment allowing it and on the connection details being available."
+  - q: "What is MAC binding?"
+    a: "Some connections are tied to the hardware address of the router the ISP installed. If a different device tries to connect directly, the connection may not come up until the ISP updates the binding. It matters if the mesh is going to take over as the router; it does not matter in Access Point mode."
+  - q: "My BSNL router was installed by a local franchise. Does that matter?"
+    a: "It can. BSNL FTTH equipment varies by area and by who installed it, so the settings available differ. The mesh can almost always run in Access Point mode behind it; whether bridge mode is possible depends on the device and the franchise."
+  - q: "Do I need to tell my ISP I am adding mesh?"
+    a: "In Access Point mode, usually not: nothing changes on the ISP's side. If the ISP equipment goes into bridge mode or the mesh takes over the connection login, you may need your connection details or the ISP's help."
+---
+
+Mesh WiFi works with any internet provider. What changes from one provider to another is how it connects to the equipment they installed. This post covers the common Kerala providers other than Jio: Kerala Vision, Asianet, BSNL FTTH and Airtel Xstream. If you have JioFiber, our [Jio Fiber and Deco setup guide](/blog/jio-fiber-router-tp-link-deco) covers it.
+
+Settings vary by router model and by what your ISP allows, and they change with firmware updates. Treat this as the principle rather than a menu-by-menu script.
+
+## The one rule: one router
+
+Whatever the provider, the aim is the same: **only one device in the house should be doing the routing.** Two routers in a row creates double NAT, which quietly breaks video calls, online games, remote CCTV viewing and some smart-home apps while browsing seems fine.
+
+There are two ways to get to one router.
+
+### Option 1: Access Point mode
+
+Keep the ISP's router doing the routing. Connect the main mesh unit to it by cable and set the mesh to Access Point mode. The mesh then only spreads WiFi.
+
+- **Pros:** simple, nothing changes on the ISP side, works with almost any equipment.
+- **Cons:** some mesh features that depend on routing, such as certain parental controls or detailed device reports, may be limited on selected models in Access Point mode.
+
+### Option 2: Bridge mode
+
+Put the ISP equipment, usually the ONT, into bridge mode so it just passes the connection through. The mesh then becomes the router and handles the connection login itself.
+
+- **Pros:** the mesh has full control, and all its routing features are available.
+- **Cons:** needs the ISP equipment to support bridge mode, needs your connection details, and may need the ISP's help with MAC binding.
+
+In most homes we use Access Point mode. Bridge mode is worth it when the mesh's routing features matter to you and the equipment allows it.
+
+## Kerala Vision
+
+Kerala Vision connections typically come with an ONT, sometimes with routing built in.
+
+- **Access Point mode:** keep the existing router and run the mesh behind it. Works in nearly every case.
+- **Bridge mode:** put the ONT in bridge mode so the mesh becomes the router. The connection may be tied to the original device's hardware address, called MAC binding, which then needs to be handled.
+
+Which suits depends on the equipment you have. A photo of the ONT and any router next to it usually tells us.
+
+## Asianet
+
+Asianet broadband typically comes with an Asianet-supplied router.
+
+- **Usually:** the mesh runs in Access Point mode behind the Asianet router.
+- **Where the connection allows** the mesh to log in directly, it can take over as the router instead.
+
+Switch off the Asianet router's own WiFi where possible so there is one network name in the house.
+
+## BSNL FTTH
+
+BSNL fibre is common across Kerala, and the ONT or router may have come from a local franchise rather than BSNL directly. Equipment and settings vary accordingly.
+
+- **Access Point mode:** run the mesh behind the existing ONT or router. Works with almost any equipment.
+- **Bridge mode:** where the ONT supports it, put it in bridge mode and enter your connection login on the mesh so it becomes the router.
+
+If you are not sure who installed your BSNL equipment, a photo of the label on the ONT helps.
+
+## Airtel Xstream
+
+Airtel Xstream fibre comes with an Airtel router.
+
+- **Keep the Airtel router** and run the mesh in Access Point mode behind it.
+- **Switch off the Airtel WiFi** where that is possible, so there is one network name.
+
+## What to have ready
+
+Whichever provider you have, a few things make setup quicker, especially if the mesh is going to take over the connection:
+
+- **A photo of the ONT and the router,** including the labels with the model numbers.
+- **The admin login for the ISP router,** if you have it. It is sometimes on the label and sometimes held by the ISP or the franchise.
+- **Your connection details,** such as the username and password for the connection login, if bridge mode is planned. Your ISP can provide them.
+- **The current WiFi name and password,** if you want the mesh to take them over so devices reconnect without being set up again.
+
+In Access Point mode, most of this is not needed. The mesh simply connects to the ISP router.
+
+## CCTV and port forwarding
+
+If you view your cameras from outside the house, the camera system may rely on port forwarding or on the recorder reaching out to the manufacturer's service. In Access Point mode, any port forwarding stays on the ISP router, where it already is, so nothing changes. If the mesh becomes the router, port forwarding has to be set up again on the mesh. This is one reason Access Point mode is the simpler default in houses with cameras.
+
+## If the ISP replaces the router
+
+After a fault, the ISP may replace the ONT or router. In Access Point mode, the mesh usually needs nothing more than its cable plugged into the new router, though the old router's WiFi may need switching off again. If the mesh was running as the router with the ISP equipment in bridge mode, the new equipment has to be put back into bridge mode, and any MAC binding may need updating. Keep a note of which setup you have, so whoever visits knows.
+
+## The parts that are the same everywhere
+
+### Where the units go
+
+The provider does not change the house. The main unit sits next to the ISP router, connected by cable. The next unit goes where it still has a good link, often by the stairs, and the next where the signal runs out. Reinforced concrete weakens WiFi strongly, more so at 5 GHz, which is why upstairs is usually the problem. Our post on [why WiFi dies upstairs](/blog/why-wifi-weak-upstairs-kerala) explains it.
+
+### One network name
+
+Whatever the provider, two networks in one house confuse devices. Turn off the ISP router's WiFi where possible, or give the mesh the old network name and password so devices reconnect without being set up again.
+
+### Check it is not the plan
+
+Run a speed test standing next to the ISP router. If it is poor there, the plan, the line or the ISP equipment is the issue, and mesh will not fix it. Call the provider first.
+
+### Extenders behave the same with every ISP
+
+An extender does not care who your provider is; it repeats whatever the router sends. If you are deciding between an extender and mesh, our [extender vs mesh post](/blog/wifi-extender-vs-mesh) has the three-question test.
+
+## What it costs
+
+The provider does not change the price. Our standard package is the Deco M4 3-unit kit at ₹12,000 including GST, with installation and configuration from ₹1,000, which includes setting it up with your ISP equipment.
+
+## Next step
+
+Our [ISP and mesh page](/mesh-wifi/jio-fiber-mesh) covers each provider in one place. Send us a photo of your ISP router or ONT and the rooms that are weak, and we will tell you how the mesh will connect.
+
+*ITSolute is an independent IT company. Brand names belong to their owners; we are not affiliated with or endorsed by them.*

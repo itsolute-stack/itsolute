@@ -1,0 +1,119 @@
+---
+title: "Jio Fiber Router + TP-Link Deco: Setup Guide"
+slug: jio-fiber-router-tp-link-deco
+excerpt: "How to set up TP-Link Deco mesh behind a JioFiber router: why Access Point mode, how to avoid double NAT, and where the units should go."
+date: "2026-12-19"
+cluster: home-wifi
+relatedPosts:
+  - kerala-vision-asianet-bsnl-mesh
+  - choosing-mesh-wifi-kerala-home
+  - mesh-wifi-price-kerala
+keywords: ["jio fiber deco setup", "jiofiber mesh wifi", "deco access point mode jio", "jio fiber double nat", "tp-link deco with jio router", "jio fiber wifi weak upstairs"]
+faqs:
+  - q: "Do I need to replace my Jio router to use mesh?"
+    a: "No. In most homes the Jio router stays exactly where it is and keeps doing the routing. The mesh is connected to it by cable and run in Access Point mode, so it only spreads the WiFi."
+  - q: "What happens if I set the Deco up in router mode behind Jio?"
+    a: "You get two routers in a row, which is called double NAT. Browsing usually still works, so it is easy to miss, but video calls, online games, remote camera viewing and some smart-home apps can misbehave. Access Point mode avoids it."
+  - q: "Should I switch off the Jio router's WiFi?"
+    a: "Where the router allows it, yes. Otherwise devices see two networks, the Jio one and the mesh one, and some will cling to whichever they joined first. One network name across the house is the point of mesh."
+  - q: "Will mesh make my Jio plan faster?"
+    a: "No. Mesh carries the speed of your plan to more of the house. If the speed is poor even standing next to the Jio router, the plan or the line is the issue, and that is for Jio to look at."
+---
+
+JioFiber is one of the most common connections in Kerala homes, and the Jio router that comes with it often does a fine job in the room it sits in. The trouble starts upstairs. This guide covers how a TP-Link Deco mesh system is set up with a JioFiber router so you get one strong network across the house.
+
+The general approach is the same with any mesh system and most ISP routers. Settings and screens vary by router model and change with firmware updates, so treat this as the principle rather than a click-by-click script.
+
+## The one decision that matters: Access Point mode
+
+A mesh system can run in one of two modes:
+
+- **Router mode.** The mesh does the routing itself: it hands out addresses, runs the firewall and connects to the internet.
+- **Access Point mode.** The mesh only spreads WiFi. Something else, here the Jio router, does the routing.
+
+With a JioFiber connection, the Jio router is normally doing the routing already. If you plug a Deco in behind it in router mode, you now have two routers in a row.
+
+### Why two routers is a problem
+
+Your router gives every device in the house a private address and translates it to the internet, which is called NAT. Put a second router behind the first and that translation happens twice: **double NAT**.
+
+Browsing mostly survives double NAT, which is why people do not notice it at first. What tends to break is anything that needs a connection back in to your device: video calls that drop or have one-way audio, online games that cannot find a match, CCTV apps that cannot see the cameras from outside, and some smart-home devices.
+
+**Access Point mode avoids double NAT.** The Jio router stays the only router; the Deco system just extends its network.
+
+## Step by step
+
+### 1. Connect the main Deco to the Jio router by cable
+
+The first Deco unit, the one that connects to the internet, needs an Ethernet cable to a LAN port on the Jio router. It sits near the router.
+
+### 2. Set the Deco up in the app
+
+The Deco app walks you through adding the main unit. During or after setup, the operation mode can be changed between router mode and access point mode in the app's advanced settings. Choose Access Point mode.
+
+### 3. Add the other units
+
+Each extra unit is added in the app and placed where it still has a good link to the previous one. That is the part that decides whether upstairs actually works. More on placement below.
+
+### 4. One network name
+
+Where the Jio router allows it, switch off its own WiFi. Otherwise you will have the Jio network and the Deco network side by side, and some devices will stay on the weak one. If you prefer, the Deco network can take over the old network name and password so devices reconnect without being set up again.
+
+### 5. Check from the far rooms
+
+Walk to the rooms that were weak and run a speed test. Compare it with a test standing next to the Jio router. In a well-placed system the two should be in the same range for everyday plans.
+
+## If the Jio router is in an awkward place
+
+Sometimes the fibre comes in at a corner of the house, inside a cupboard or upstairs, and the Jio router sits there. That does not stop mesh working. The main Deco unit goes next to the Jio router, connected by cable, and the other units carry the network from there. If a cable can run from the Jio router to a more central spot, the main unit can sit there instead, which often helps the whole system. Moving the fibre itself is Jio's job.
+
+## Where the units should go
+
+This is where most self-installs go wrong.
+
+**Main unit:** next to the Jio router, connected by cable.
+
+**Second unit:** usually on or near the stair landing. The stairwell is often the easiest path for WiFi between floors, because there is no slab in the way. A unit placed directly above the router, on the other side of a reinforced concrete slab, often gets a poorer link than one placed by the stairs.
+
+**Third unit:** at the far end of the upper floor, or wherever the signal runs out.
+
+Each unit should be placed where it still has a strong link back, not in the middle of the dead zone. A unit in the dead zone can only repeat the weak signal it receives.
+
+Reinforced concrete weakens WiFi strongly, more so at 5 GHz. If a cable route exists between floors, along the stairwell, through a conduit or a duct, Deco will use Ethernet backhaul automatically once units are cabled, and that makes the system much more consistent.
+
+## Things that cause trouble
+
+- **A switch in the middle.** If the Deco units are connected through a network switch, some switches may not pass Deco backhaul traffic properly. If the units behave oddly when cabled through a switch, that is the first suspect.
+- **The Jio router in a cupboard.** Metal cabinets and enclosed spaces weaken the signal from the main unit too. Keep the main Deco out in the open.
+- **Two networks with the same name but different passwords.** Devices try to join and fail.
+- **Firmware updates.** Router and mesh firmware updates sometimes change menus. If a setting is not where you expect it, it has probably moved.
+
+## After setup: a few useful settings
+
+**Keep the network name.** Giving the Deco network the same name and password as the old Jio WiFi means phones, TVs and smart devices reconnect without being set up one by one. Switch the Jio WiFi off first, so the two do not clash.
+
+**Guest network.** On selected models the Deco app can create a separate guest network, so visitors get internet without joining the network your own devices and cameras use.
+
+**Power cuts.** Mesh units come back on by themselves when power returns, like any router, but they take a minute or two to rebuild the network. Tip: keep the router and mesh units on your inverter or UPS so WiFi stays up in power cuts.
+
+**Firmware.** Let the Deco app keep the units up to date. Updates fix bugs and security issues.
+
+**Leave the Jio router where the fibre is.** Moving it means moving the fibre, which is Jio's job, not something to attempt yourself.
+
+## When it is not the WiFi
+
+Before blaming coverage, run a speed test standing right next to the Jio router. If the speed is poor there too, mesh will not help: the plan, the fibre line or the router itself needs Jio's attention. Mesh carries whatever speed reaches the router to the rest of the house; it does not add speed.
+
+## Other providers
+
+Kerala Vision, Asianet, BSNL and Airtel connections follow the same principle with some differences, such as bridge mode on some ONTs and connection logins on others. Our post on [Kerala Vision, Asianet and BSNL routers with mesh](/blog/kerala-vision-asianet-bsnl-mesh) covers them.
+
+## What it costs
+
+Our standard package is the Deco M4 3-unit kit at ₹12,000 including GST, with installation and configuration from ₹1,000, which includes setting it up in Access Point mode behind your Jio router. The [Deco vs Orbi post](/blog/choosing-mesh-wifi-kerala-home) covers the other systems.
+
+## Next step
+
+Our [Jio Fiber and mesh page](/mesh-wifi/jio-fiber-mesh) explains how we set mesh up with each provider. Send us a photo of your Jio router and the rooms that are weak, and we will tell you what the house needs.
+
+*ITSolute is an independent IT company. Brand names belong to their owners; we are not affiliated with or endorsed by them.*

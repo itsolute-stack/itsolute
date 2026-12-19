@@ -7,13 +7,13 @@
  *
  * RULES THIS FILE ENFORCES BY SHAPE
  *   - A price that is not confirmed is `null`, and every helper turns `null`
- *     into "Price after survey". Never fill a slot with a guess.
+ *     into "Quoted from your photos". Never fill a slot with a guess.
  *   - A promise that is not confirmed is a flag defaulting to false (or null),
  *     and copy that depends on it renders only when it is on. Nothing behind
  *     a flag may appear anywhere while the flag is off.
  *   - The 3-unit package is a TP-Link Deco M4: WiFi 5 (AC1200). It is never
  *     described as WiFi 6. WiFi 6 / WiFi 7 exists only as the upgrade inside
- *     the villa package, on selected models, priced after survey.
+ *     the villa package, on selected models, quoted from photos.
  *   - No coverage figures. Mesh is sized by floors and walls at the survey;
  *     manufacturer square-foot claims assume open layouts and are not quoted.
  */
@@ -39,9 +39,9 @@ export type MeshPackage = {
   floors: number | null
   /** Units in the kit; null where the survey decides. */
   units: number | null
-  /** Kit price from, in rupees. null = "Price after survey". */
+  /** Kit price from, in rupees. null = "Quoted from your photos". */
   kitFrom: number | null
-  /** Installation from, in rupees. null = quoted after survey. */
+  /** Installation from, in rupees. null = quoted from photos. */
   installFrom: number | null
   /** Models we supply in this package. Shown as products we sell, not as an affiliation. */
   models: string[]
@@ -120,11 +120,11 @@ export const MESH_PACKAGES: MeshPackage[] = [
       ...STANDARD_INCLUDES,
       'Ethernet backhaul planned where cable can run, on selected models',
     ],
-    wifiNote: 'WiFi 6 / WiFi 7 options on selected models, price after survey',
+    wifiNote: 'WiFi 6 / WiFi 7 options on selected models, quoted from your photos',
   },
 ]
 
-/** Priced add-ons. All unconfirmed, so all render as quoted after survey. */
+/** Priced add-ons. All unconfirmed, so all render as quoted from photos. */
 export const MESH_ADD_ONS = {
   extraUnitFrom: null as number | null,
   ethernetBackhaulRunFrom: null as number | null,
@@ -147,7 +147,7 @@ export const MESH_FLAGS = {
   EXTENDER_UPGRADE_CREDIT: false,
 }
 
-export const MESH_NO_PRICE = 'Price after survey'
+export const MESH_NO_PRICE = 'Quoted from your photos'
 
 /** ₹12,000 — Indian digit grouping, matching every other price on the site. */
 export function inr(n: number): string {
@@ -162,7 +162,7 @@ export function getMeshPackage(key: MeshPackageKey): MeshPackage {
   return pkg
 }
 
-/** "from ₹12,000 incl. GST", or "Price after survey" while the kit price is unconfirmed. */
+/** "from ₹12,000 incl. GST", or "Quoted from your photos" while the kit price is unconfirmed. */
 export function formatPrice(pkg: MeshPackage): string {
   if (pkg.kitFrom === null) return MESH_NO_PRICE
   return `from ${inr(pkg.kitFrom)} ${GST_SUFFIX}`
@@ -187,7 +187,7 @@ export function installedTotalFrom(pkg: MeshPackage): number | null {
 /**
  * The price line for a package card and the landing-page price chip:
  * "Deco M4 3-unit kit ₹12,000 incl. GST + installation from ₹1,000".
- * Falls back to "Price after survey" while the kit price is unconfirmed.
+ * Falls back to "Quoted from your photos" while the kit price is unconfirmed.
  */
 export function packagePriceLine(pkg: MeshPackage): string {
   if (pkg.kitFrom === null) return MESH_NO_PRICE

@@ -40,6 +40,7 @@ export const footerNav: { heading: string; links: NavLink[] }[] = [
       { label: 'Software & Licensing', href: '/software' },
       { label: 'Laptop Care & Repair', href: '/laptop-care' },
       { label: 'Networking & Office WiFi', href: '/networking' },
+      { label: 'Mesh WiFi', href: '/mesh-wifi' },
       { label: 'CCTV & Surveillance', href: '/cctv' },
       { label: 'Entrance Automation', href: '/entrance-automation' },
       { label: 'Rolling Shutter Automation', href: '/shutter-automation' },

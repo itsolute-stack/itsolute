@@ -16,6 +16,7 @@ export const contactCopy = {
     'Laptop repair / care',
     'Software licensing',
     'Networking / WiFi setup',
+    'Mesh WiFi / Whole-Home WiFi',
     'CCTV & surveillance',
     'Entrance automation (gates / barriers)',
     'Rolling shutter automation',

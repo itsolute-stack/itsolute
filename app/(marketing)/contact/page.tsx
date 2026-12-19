@@ -270,6 +270,8 @@ function mapServiceParam(p?: string) {
       return 'Software licensing'
     case 'networking':
       return 'Networking / WiFi setup'
+    case 'mesh-wifi':
+      return 'Mesh WiFi / Whole-Home WiFi'
     case 'cctv':
       return 'CCTV & surveillance'
     case 'entrance-automation':

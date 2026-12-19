@@ -129,10 +129,21 @@ export const clusters = {
     name: 'Shutter automation',
     shortName: 'Shutters',
     description:
-      'Motorised rolling shutters for shops, homes and garages \u2014 motor types, retrofits and what decides the cost.',
+      'Motorised rolling shutters for Kerala homes \u2014 windows, porches, retrofits, power cuts and what decides the cost.',
     hubUrl: '/shutter-automation',
     hubLabel: 'See shutter automation',
     group: 'automation',
+  },
+  'home-wifi': {
+    slug: 'home-wifi',
+    name: 'Home WiFi',
+    shortName: 'Home WiFi',
+    description:
+      'Mesh WiFi for Kerala homes \u2014 extenders versus mesh, ISP routers, wired backhaul and why concrete floors stop WiFi.',
+    hubUrl: '/mesh-wifi',
+    hubLabel: 'See mesh WiFi installation',
+    // A network topic: it sits with networking and CCTV, not with gate motors.
+    group: 'it',
   },
 } as const satisfies Record<string, Cluster>
 

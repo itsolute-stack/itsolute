@@ -237,6 +237,11 @@ export type EntranceProduct = {
    */
   heroIntent?: string
   /**
+   * Hero photo path when it is not the default `/images/<dir>/<slug>.jpg` —
+   * for sections whose photos are named by subject rather than by page.
+   */
+  heroSrc?: string
+  /**
    * Descriptive alt text for the hero photo. Falls back to a generic
    * "<service> across Kerala by ITSolute" when a product has not set one.
    */

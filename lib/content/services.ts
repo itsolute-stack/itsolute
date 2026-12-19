@@ -1,4 +1,5 @@
 import {
+  Router,
   Laptop,
   AppWindow,
   Wrench,
@@ -93,7 +94,22 @@ export const services: Service[] = [
     ],
     href: '/networking',
     startingPrice: '₹15,000',
+  },  {
+    slug: 'mesh-wifi',
+    title: 'Mesh WiFi / Whole-Home WiFi',
+    tagline: 'Strong WiFi on every floor of your home.',
+    description:
+      'Mesh WiFi supplied, placed and set up for Kerala homes \u2014 two- and three-storey houses, long single-floor homes, flats and villas \u2014 with your existing internet connection.',
+    icon: Router,
+    features: [
+      'Mesh kits supplied and placed',
+      'Set up with Jio, Kerala Vision, Asianet, BSNL or Airtel',
+      'Multi-floor homes and villas',
+      'Extender or mesh, whichever fixes it',
+    ],
+    href: '/mesh-wifi',
   },
+
   {
     slug: 'automation',
     title: 'Automation & Custom Tools',

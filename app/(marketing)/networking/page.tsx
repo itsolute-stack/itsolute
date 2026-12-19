@@ -225,6 +225,24 @@ export default function NetworkingPage() {
         </Container>
       </Section>
 
+      {/* Home WiFi lives on its own page — this one is for offices and shops. */}
+      <Section theme="light" size="sm">
+        <Container>
+          <Link
+            href="/mesh-wifi"
+            className="group flex flex-col gap-2 rounded-lg border border-slate-200 bg-white p-6 transition-colors hover:border-[color:var(--color-electric)] md:flex-row md:items-center md:justify-between"
+          >
+            <span className="text-lg font-medium text-[color:var(--color-ink)]">
+              Home WiFi weak upstairs? See mesh WiFi installation
+            </span>
+            <ArrowRight
+              aria-hidden
+              className="h-5 w-5 text-[color:var(--color-electric)] transition-transform group-hover:translate-x-1"
+            />
+          </Link>
+        </Container>
+      </Section>
+
       {/* FAQ */}
       <FAQ
         eyebrow="NETWORKING FAQS"

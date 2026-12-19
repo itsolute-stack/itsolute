@@ -54,7 +54,8 @@ type Props = {
   guidesCluster: ClusterSlug
   /** Breadcrumb label for the section hub. */
   parentName: string
-  finalCta: { headline: string; sub: string }
+  /** `href` sends the primary button somewhere other than the bare contact page. */
+  finalCta: { headline: string; sub: string; href?: string }
   /** Offer schema description. Only ever used when a price is published. */
   offerDescription: (rowLabel: string) => string
   /** Optional extra section rendered above the guides block. */
@@ -65,6 +66,13 @@ type Props = {
   providerId?: string
   /** GA4 location prefix for the hero and final CTA, e.g. 'blr'. */
   ctaPrefix?: string
+  /**
+   * Replaces the body of the pricing section (table or no-price note, the
+   * disclaimer and the survey button) with section-specific content — the
+   * mesh WiFi package cards. The section header stays, and Offer schema is
+   * still driven by `p.pricing.rows`. Omit it and nothing changes.
+   */
+  pricingContent?: React.ReactNode
 }
 
 export function ProductPage({
@@ -82,6 +90,7 @@ export function ProductPage({
   areaServed,
   providerId,
   ctaPrefix,
+  pricingContent,
 }: Props) {
   const contactHref = `/contact?service=${contactService}`
 
@@ -95,7 +104,7 @@ export function ProductPage({
         primaryCta={{ label: 'Request a site survey', href: contactHref }}
         secondaryCta={{ label: 'WhatsApp us', message: p.whatsappMessage }}
         image={{
-          src: `/images/${imageDir}/${slug}.jpg`,
+          src: p.heroSrc ?? `/images/${imageDir}/${slug}.jpg`,
           alt: p.heroAlt ?? `${p.serviceName} across Kerala by ITSolute`,
           // Only set on products whose photo does not exist yet, so they fall
           // back to a styled block instead of a broken image. Products with a
@@ -124,7 +133,7 @@ export function ProductPage({
                   <h3 className="text-lg font-medium tracking-tight text-[color:var(--color-ink)]">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">{item.body}</p>
+                  <p className="text-sm leading-relaxed text-slate-600">{item.body}</p>
                 </div>
               )
             })}
@@ -139,7 +148,7 @@ export function ProductPage({
             <div className="lg:col-span-5">
               <SectionHeader eyebrow={p.who.eyebrow} headline={p.who.headline} theme="dark" />
             </div>
-            <ul className="lg:col-span-7 flex flex-col gap-3">
+            <ul className="flex flex-col gap-3 lg:col-span-7">
               {p.who.items.map((item) => (
                 <li
                   key={item}
@@ -149,7 +158,7 @@ export function ProductPage({
                     className="mt-1 h-5 w-5 shrink-0 text-[color:var(--color-accent)]"
                     strokeWidth={2}
                   />
-                  <span className="text-base text-slate-200 leading-relaxed">{item}</span>
+                  <span className="text-base leading-relaxed text-slate-200">{item}</span>
                 </li>
               ))}
             </ul>
@@ -169,10 +178,10 @@ export function ProductPage({
                   className="h-7 w-7 text-[color:var(--color-electric)]"
                   strokeWidth={2}
                 />
-                <h3 className="text-lg md:text-xl font-medium tracking-tight text-[color:var(--color-ink)]">
+                <h3 className="text-lg font-medium tracking-tight text-[color:var(--color-ink)] md:text-xl">
                   {point.title}
                 </h3>
-                <p className="text-base text-slate-600 leading-relaxed">{point.body}</p>
+                <p className="text-base leading-relaxed text-slate-600">{point.body}</p>
               </div>
             ))}
           </div>
@@ -187,20 +196,20 @@ export function ProductPage({
             {p.process.steps.map((step, i) => (
               <li key={step.index} className="relative flex flex-col gap-3">
                 <div className="flex items-center gap-3">
-                  <span className="font-mono text-sm text-[color:var(--color-accent)] tracking-widest">
+                  <span className="font-mono text-sm tracking-widest text-[color:var(--color-accent)]">
                     {step.index}
                   </span>
                   {i < p.process.steps.length - 1 ? (
                     <span
                       aria-hidden
-                      className="hidden md:block flex-1 h-px bg-gradient-to-r from-white/30 to-transparent"
+                      className="hidden h-px flex-1 bg-gradient-to-r from-white/30 to-transparent md:block"
                     />
                   ) : null}
                 </div>
-                <h3 className="text-xl md:text-2xl font-medium tracking-tight text-white">
+                <h3 className="text-xl font-medium tracking-tight text-white md:text-2xl">
                   {step.title}
                 </h3>
-                <p className="text-base text-slate-300 leading-relaxed">{step.body}</p>
+                <p className="text-base leading-relaxed text-slate-300">{step.body}</p>
               </li>
             ))}
           </ol>
@@ -211,44 +220,46 @@ export function ProductPage({
       <Section theme="light">
         <Container>
           <SectionHeader eyebrow={p.pricing.eyebrow} headline={p.pricing.headline} />
-          <div className="mt-12 max-w-2xl">
-            {/*
+          {pricingContent ? (
+            <div className="mt-12">{pricingContent}</div>
+          ) : (
+            <div className="mt-12 max-w-2xl">
+              {/*
               An empty price slot is deliberate for products whose cost swings
               too much by model to quote a useful "from" figure. Render the
               note instead of an empty table shell — see entrancePricing.ts.
             */}
-            {p.pricing.rows.length > 0 ? (
-              <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
-                <table className="w-full text-left">
-                  <tbody>
-                    {p.pricing.rows.map((row, i) => (
-                      <tr key={row.label} className={i > 0 ? 'border-t border-slate-200' : ''}>
-                        <th
-                          scope="row"
-                          className="px-6 py-5 text-base md:text-lg font-normal text-[color:var(--color-ink)]"
-                        >
-                          {row.label}
-                        </th>
-                        <td className="whitespace-nowrap px-6 py-5 text-right font-mono text-lg md:text-xl font-medium tracking-tight text-[color:var(--color-ink)]">
-                          from {row.from}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            ) : (
-              <p className="rounded-lg border border-slate-200 bg-white px-6 py-5 text-base md:text-lg leading-relaxed text-[color:var(--color-ink)]">
-                {NO_PRICE_NOTE}
-              </p>
-            )}
-            <p className="mt-5 text-sm text-slate-500 leading-relaxed">
-              {p.pricing.disclaimer}
-            </p>
-            <Button asChild className="mt-6" variant="primary">
-              <Link href={contactHref}>Request a site survey</Link>
-            </Button>
-          </div>
+              {p.pricing.rows.length > 0 ? (
+                <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+                  <table className="w-full text-left">
+                    <tbody>
+                      {p.pricing.rows.map((row, i) => (
+                        <tr key={row.label} className={i > 0 ? 'border-t border-slate-200' : ''}>
+                          <th
+                            scope="row"
+                            className="px-6 py-5 text-base font-normal text-[color:var(--color-ink)] md:text-lg"
+                          >
+                            {row.label}
+                          </th>
+                          <td className="px-6 py-5 text-right font-mono text-lg font-medium tracking-tight whitespace-nowrap text-[color:var(--color-ink)] md:text-xl">
+                            from {row.from}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <p className="rounded-lg border border-slate-200 bg-white px-6 py-5 text-base leading-relaxed text-[color:var(--color-ink)] md:text-lg">
+                  {NO_PRICE_NOTE}
+                </p>
+              )}
+              <p className="mt-5 text-sm leading-relaxed text-slate-500">{p.pricing.disclaimer}</p>
+              <Button asChild className="mt-6" variant="primary">
+                <Link href={contactHref}>Request a site survey</Link>
+              </Button>
+            </div>
+          )}
         </Container>
       </Section>
 
@@ -263,14 +274,14 @@ export function ProductPage({
                   headline={p.retrofit.headline}
                   theme="dark"
                 />
-                <p className="mt-6 text-base md:text-lg text-slate-300 leading-relaxed">
+                <p className="mt-6 text-base leading-relaxed text-slate-300 md:text-lg">
                   {p.retrofit.body}
                 </p>
                 <Button asChild className="mt-8" variant="primary">
                   <Link href={contactHref}>Book a free site survey</Link>
                 </Button>
               </div>
-              <ul className="lg:col-span-7 flex flex-col gap-3">
+              <ul className="flex flex-col gap-3 lg:col-span-7">
                 {p.retrofit.points.map((point) => (
                   <li
                     key={point}
@@ -281,7 +292,7 @@ export function ProductPage({
                       className="mt-0.5 h-5 w-5 shrink-0 text-[color:var(--color-accent)]"
                       strokeWidth={2.5}
                     />
-                    <span className="text-base text-slate-200 leading-relaxed">{point}</span>
+                    <span className="text-base leading-relaxed text-slate-200">{point}</span>
                   </li>
                 ))}
               </ul>
@@ -299,14 +310,14 @@ export function ProductPage({
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
               <SectionHeader eyebrow={p.amc.eyebrow} headline={p.amc.headline} />
-              <p className="mt-6 text-base md:text-lg text-slate-600 leading-relaxed">
+              <p className="mt-6 text-base leading-relaxed text-slate-600 md:text-lg">
                 {p.amc.body}
               </p>
               <Button asChild className="mt-8" variant="secondary">
                 <Link href="/amc">See how AMC works</Link>
               </Button>
             </div>
-            <ul className="lg:col-span-7 flex flex-col gap-3">
+            <ul className="flex flex-col gap-3 lg:col-span-7">
               {p.amc.points.map((point) => (
                 <li
                   key={point}
@@ -317,7 +328,7 @@ export function ProductPage({
                     className="mt-0.5 h-5 w-5 shrink-0 text-[color:var(--color-electric)]"
                     strokeWidth={2.5}
                   />
-                  <span className="text-base text-slate-700 leading-relaxed">{point}</span>
+                  <span className="text-base leading-relaxed text-slate-700">{point}</span>
                 </li>
               ))}
             </ul>
@@ -338,15 +349,12 @@ export function ProductPage({
       />
 
       {/* FAQ */}
-      <FAQ
-        eyebrow="QUESTIONS"
-        headline="Common questions before your site survey."
-        faqs={p.faqs}
-      />
+      <FAQ eyebrow="QUESTIONS" headline="Common questions before your site survey." faqs={p.faqs} />
 
       <FinalCTA
         dataLocation={ctaPrefix ? `${ctaPrefix}_final_cta` : undefined}
         headline={finalCta.headline}
+        primaryHref={finalCta.href}
         sub={finalCta.sub}
         primary="Request a site survey"
         secondary="WhatsApp us"
@@ -366,9 +374,7 @@ export function ProductPage({
               serviceType: p.serviceType,
               // Omit the range entirely when there is no published price,
               // rather than claiming a range of empty strings.
-              priceRange: p.priceLow
-                ? { low: p.priceLow, high: p.priceHigh }
-                : undefined,
+              priceRange: p.priceLow ? { low: p.priceLow, high: p.priceHigh } : undefined,
               areaServed,
               providerId,
             }),

@@ -15,6 +15,8 @@ type Props = {
   headline: string
   sub: string
   primary?: string
+  /** Where the primary button goes. Defaults to the plain contact page. */
+  primaryHref?: string
   secondary?: string
   whatsappMessage?: string
   /** Overrides the default "final_cta" GA4 location. */
@@ -25,6 +27,7 @@ export function FinalCTA({
   headline,
   sub,
   primary = 'Book a free audit',
+  primaryHref = '/contact',
   secondary = 'WhatsApp us',
   whatsappMessage = "Hi ITSolute, I'd like to book a free IT audit.",
   dataLocation = 'final_cta',
@@ -47,7 +50,7 @@ export function FinalCTA({
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-4">
             <Button asChild size="lg" variant="primary">
-              <Link href="/contact">{primary}</Link>
+              <Link href={primaryHref}>{primary}</Link>
             </Button>
             <a
               href={whatsappLink(whatsappMessage)}

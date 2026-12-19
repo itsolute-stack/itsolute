@@ -118,6 +118,7 @@ export function PackagePicker({ district }: { district: string }) {
           `Weak area: ${label(WEAK_AREA_OPTIONS, weakArea!)}`,
           `Internet: ${isp}`,
           `Suggested: ${pkg.name}`,
+          ...(result?.outdoorNote ? ['Plus an outdoor / sit-out unit'] : []),
           `I can send photos of the router and the weak rooms.`,
         ].join('\n')
       : ''
@@ -163,6 +164,11 @@ export function PackagePicker({ district }: { district: string }) {
               <p className="text-sm leading-relaxed text-slate-600">
                 For a house this size, a cable between floors for wired backhaul, on selected
                 models, makes the system more consistent where a route exists.
+              </p>
+            ) : null}
+            {result.outdoorNote ? (
+              <p className="text-sm leading-relaxed text-slate-600">
+                Plus an outdoor / sit-out unit add-on, on selected models, quoted from your photos.
               </p>
             ) : null}
             {isp && isp !== 'Other' ? (

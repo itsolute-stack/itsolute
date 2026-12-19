@@ -108,9 +108,9 @@ export const MESH_PACKAGES: MeshPackage[] = [
   },
   {
     key: 'mesh_villa',
-    name: 'Villa / WiFi 6 Mesh',
-    shortName: 'Villa',
-    bestFor: 'Three or more floors, large homes, or coverage outside',
+    name: 'Large Home & Villa Mesh',
+    shortName: 'Large home',
+    bestFor: 'Three or more floors, or homes over 3,000 sq ft',
     floors: null,
     units: null,
     kitFrom: null,
@@ -221,28 +221,36 @@ export type PickerAnswers = {
 
 export type PickerResult = {
   key: MeshPackageKey
-  /** Shown with the villa result: cabling between units on selected models. */
+  /** Shown with the large-home result: cabling between units on selected models. */
   backhaulNote: boolean
+  /** Shown when coverage is wanted outside: an outdoor / sit-out unit add-on. */
+  outdoorNote: boolean
 }
 
 /**
  * Recommendation (owner rule, 2026-12-19):
- *   1. 3+ floors, over 3,000 sq ft, or
- *      coverage needed outside              -> Villa, with the backhaul note
- *   2. One weak room AND 1 floor AND
+ *   1. 3+ floors, or over 3,000 sq ft       -> Large Home & Villa, with the backhaul note
+ *   2. Coverage needed outside / sit-out    -> 3-Unit Mesh, with the outdoor-unit note
+ *   3. One weak room AND 1 floor AND
  *      up to 1,500 sq ft                    -> One-Room Fix
- *   3. 2 floors, or 1,500–3,000 sq ft       -> 3-Unit Mesh (even with one weak room)
- *   4. Otherwise (1 floor, up to 1,500)     -> 2-Unit Mesh
+ *   4. 2 floors, or 1,500–3,000 sq ft       -> 3-Unit Mesh (even with one weak room)
+ *   5. Otherwise (1 floor, up to 1,500)     -> 2-Unit Mesh
+ * The outdoor note also shows on a Large Home result when outside was picked.
+ * (Owner rule, revised 2026-12-19: "outside" alone no longer means Villa.)
  * The One-Room Fix is only for small single-floor homes: a bigger house with
  * one weak room today has the same walls and floors as one with several.
  */
 export function recommendPackage(a: PickerAnswers): PickerResult {
-  if (a.floors === '3+' || a.size === 'over3000' || a.weakArea === 'outside') {
-    return { key: 'mesh_villa', backhaulNote: true }
+  const outdoorNote = a.weakArea === 'outside'
+  if (a.floors === '3+' || a.size === 'over3000') {
+    return { key: 'mesh_villa', backhaulNote: true, outdoorNote }
   }
+  if (outdoorNote) return { key: 'mesh_3', backhaulNote: false, outdoorNote }
   if (a.weakArea === 'one_room' && a.floors === '1' && a.size === 'upto1500') {
-    return { key: 'extender_single', backhaulNote: false }
+    return { key: 'extender_single', backhaulNote: false, outdoorNote }
   }
-  if (a.floors === '2' || a.size === '1500to3000') return { key: 'mesh_3', backhaulNote: false }
-  return { key: 'mesh_2', backhaulNote: false }
+  if (a.floors === '2' || a.size === '1500to3000') {
+    return { key: 'mesh_3', backhaulNote: false, outdoorNote }
+  }
+  return { key: 'mesh_2', backhaulNote: false, outdoorNote }
 }

@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,css,md}\"",
-    "check:seo": "node scripts/check-seo.mts"
+    "check:seo": "node scripts/check-seo.mts",
+    "test:mesh": "node scripts/test-mesh-pricing.mts"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

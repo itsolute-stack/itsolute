@@ -165,10 +165,9 @@ export function DecoSections() {
             </table>
           </div>
           <p className="mt-4 max-w-3xl text-sm leading-relaxed text-slate-500">
-            Upgrade models are quoted on request, after survey. Ports, guest networks, parental
-            controls and Ethernet backhaul vary by model — we confirm what yours has before
-            ordering. Coverage is sized by floors and walls at the house, not by the figure on the
-            box.
+            Upgrade models are quoted on request. Ports, guest networks, parental controls and
+            Ethernet backhaul vary by model — we confirm what yours has before ordering. Coverage is
+            sized by floors and walls at the house, not by the figure on the box.
           </p>
           <BrandDisclaimer />
         </Container>
@@ -339,8 +338,8 @@ export function MultiFloorSections() {
             <p className="mt-6 text-base leading-relaxed text-slate-600">
               Indoor units are built for indoors. A unit near a door reaches part of the sit-out;
               the garden, the gate and the terrace need an outdoor unit on selected models, priced
-              after survey. And if there are cameras out there, they need that coverage more than
-              anyone sitting on the verandah does.
+              once we know the house. And if there are cameras out there, they need that coverage
+              more than anyone sitting on the verandah does.
             </p>
             <Link
               href="/cctv"

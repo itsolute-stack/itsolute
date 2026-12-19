@@ -112,8 +112,9 @@ export function MeshPackages() {
 
       <p className="mt-6 max-w-3xl text-sm leading-relaxed text-slate-500">
         Installation &amp; configuration from {inr(MESH_INSTALL_FROM)} {GST_SUFFIX}. Extra units,
-        cable runs for wired backhaul and outdoor units are priced after survey. WiFi 6 and WiFi 7,
-        guest networks, parental controls and app remote management are on selected models.
+        cable runs for wired backhaul and outdoor units are priced once we know the house. WiFi 6
+        and WiFi 7, guest networks, parental controls and app remote management are on selected
+        models.
       </p>
       <p className="mt-2 max-w-3xl text-xs leading-relaxed text-slate-400">{BRAND_DISCLAIMER}</p>
     </div>

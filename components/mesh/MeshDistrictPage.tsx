@@ -10,7 +10,13 @@ import { FinalCTA } from '@/components/home/FinalCTA'
 import { FAQ } from '@/components/home/FAQ'
 import { MeshPackages } from '@/components/mesh/MeshPackages'
 import { MeshDistrictChips } from '@/components/mesh/MeshSections'
-import { MESH_CHILD_LINKS, MESH_CONTACT, type MeshDistrict } from '@/lib/content/copy/meshWifi'
+import {
+  MESH_CHILD_LINKS,
+  MESH_CONTACT,
+  MESH_CTA_LABEL,
+  MESH_CTA_NOTE,
+  type MeshDistrict,
+} from '@/lib/content/copy/meshWifi'
 import { SITE_URL } from '@/lib/content/site'
 import { serviceSchema, faqSchema, breadcrumbSchema } from '@/lib/schema'
 
@@ -29,7 +35,8 @@ export function MeshDistrictPage({ d }: { d: MeshDistrict }) {
         eyebrow={d.hero.eyebrow}
         headline={d.hero.headline}
         sub={d.hero.sub}
-        primaryCta={{ label: 'Get a written quote', href: MESH_CONTACT }}
+        primaryCta={{ label: MESH_CTA_LABEL, href: MESH_CONTACT }}
+        ctaNote={MESH_CTA_NOTE}
         secondaryCta={{ label: 'WhatsApp us', message: d.whatsappMessage }}
         image={d.heroImage}
       />
@@ -165,7 +172,8 @@ export function MeshDistrictPage({ d }: { d: MeshDistrict }) {
         dataLocation={`mesh_${d.slug}_final_cta`}
         headline={d.finalCta.headline}
         sub={d.finalCta.sub}
-        primary="Get a written quote"
+        primary={MESH_CTA_LABEL}
+        note={MESH_CTA_NOTE}
         primaryHref={MESH_CONTACT}
         secondary="WhatsApp us"
         whatsappMessage={d.whatsappMessage}

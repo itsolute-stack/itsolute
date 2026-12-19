@@ -3,11 +3,7 @@
 import { useEffect, useState } from 'react'
 import { MessageCircle, Phone, ArrowRight } from 'lucide-react'
 import { whatsappLink, PHONE_TEL } from '@/lib/whatsapp'
-import {
-  fireWhatsAppOnce,
-  fireCallOnce,
-  captureAttribution,
-} from '@/components/lp/lpTracking'
+import { fireWhatsAppOnce, fireCallOnce, captureAttribution } from '@/components/lp/lpTracking'
 import { cn } from '@/lib/utils'
 
 /**
@@ -103,20 +99,22 @@ export function FormScrollButton({
   label,
   className,
   preset,
+  dataLocation,
 }: {
   label: string
   className?: string
+  /** Tags the button for analytics, like the call and WhatsApp actions. */
+  dataLocation?: string
   /** Preselects step 1 before scrolling (used by the price / audience cards). */
   preset?: string
 }) {
   return (
     <button
       type="button"
+      data-location={dataLocation}
       onClick={() => {
         if (preset) {
-          window.dispatchEvent(
-            new CustomEvent('lp:preselect', { detail: { preset } }),
-          )
+          window.dispatchEvent(new CustomEvent('lp:preselect', { detail: { preset } }))
         }
         scrollToForm()
       }}
@@ -140,10 +138,13 @@ export function FormScrollButton({
 export function StickyActionBar({
   whatsappMessage,
   locationPrefix = 'lp',
+  locations,
 }: {
   whatsappMessage: string
   /** GA4 placement prefix, so each landing page reports separately. */
   locationPrefix?: string
+  /** Per-button locations, for pages that report each button on its own. */
+  locations?: { call: string; whatsapp: string; quote: string }
 }) {
   const [formVisible, setFormVisible] = useState(false)
 
@@ -176,16 +177,17 @@ export function StickyActionBar({
     >
       <CallAction
         label="Call"
-        dataLocation={`${locationPrefix}_sticky_bar`}
+        dataLocation={locations?.call ?? `${locationPrefix}_sticky_bar`}
         className="border border-slate-300 text-[color:var(--color-ink)]"
       />
       <WhatsAppAction
         message={whatsappMessage}
         label="WhatsApp"
-        dataLocation={`${locationPrefix}_sticky_bar`}
+        dataLocation={locations?.whatsapp ?? `${locationPrefix}_sticky_bar`}
       />
       <FormScrollButton
         label="Quote"
+        dataLocation={locations?.quote}
         className="bg-[color:var(--color-electric)] text-white"
       />
     </div>

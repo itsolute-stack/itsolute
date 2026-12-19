@@ -17,8 +17,8 @@ export function PricingView({
   page,
   children,
 }: {
-  /** 'gate' | 'barrier' — reported as the `page` param. */
-  page: 'gate' | 'barrier'
+  /** Reported as the `page` param. */
+  page: 'gate' | 'barrier' | 'mesh'
   children: React.ReactNode
 }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -38,8 +38,7 @@ export function PricingView({
           //     happens on a phone where the section is taller than the screen
           //   - or at least half of the section is on screen, which is what
           //     happens on a desktop where it fits
-          const fillsViewport =
-            e.intersectionRect.height >= window.innerHeight * 0.4
+          const fillsViewport = e.intersectionRect.height >= window.innerHeight * 0.4
           const mostlyVisible = e.intersectionRatio >= 0.5
           if (fillsViewport || mostlyVisible) {
             trackEvent('pricing_view', { page })

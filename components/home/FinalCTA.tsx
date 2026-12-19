@@ -21,6 +21,8 @@ type Props = {
   whatsappMessage?: string
   /** Overrides the default "final_cta" GA4 location. */
   dataLocation?: string
+  /** Optional small line under the CTA row. Omit and nothing renders. */
+  note?: string
 }
 
 export function FinalCTA({
@@ -31,6 +33,7 @@ export function FinalCTA({
   secondary = 'WhatsApp us',
   whatsappMessage = "Hi ITSolute, I'd like to book a free IT audit.",
   dataLocation = 'final_cta',
+  note,
 }: Props) {
   return (
     <Section theme="dark" size="lg" className="relative">
@@ -43,12 +46,12 @@ export function FinalCTA({
           viewport={inView}
           variants={fadeUp}
         >
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-medium tracking-[-0.03em] leading-[1.05] text-white">
+          <h2 className="text-4xl leading-[1.05] font-medium tracking-[-0.03em] text-white md:text-5xl lg:text-6xl">
             {headline}
           </h2>
-          <p className="max-w-2xl text-base md:text-lg leading-relaxed text-slate-300">{sub}</p>
+          <p className="max-w-2xl text-base leading-relaxed text-slate-300 md:text-lg">{sub}</p>
 
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
             <Button asChild size="lg" variant="primary">
               <Link href={primaryHref}>{primary}</Link>
             </Button>
@@ -57,20 +60,23 @@ export function FinalCTA({
               data-location={dataLocation}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 px-2 text-white hover:text-[color:var(--color-accent)] transition-colors"
+              className="group inline-flex items-center gap-2 px-2 text-white transition-colors hover:text-[color:var(--color-accent)]"
             >
               <span>{secondary}</span>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </a>
           </div>
+          {note ? (
+            <p className="-mt-2 max-w-xl text-sm leading-relaxed text-slate-400">{note}</p>
+          ) : null}
 
-          <p className="mt-4 font-mono text-xs md:text-sm text-slate-500 tracking-wide">
+          <p className="mt-4 font-mono text-xs tracking-wide text-slate-500 md:text-sm">
             {SITE.contact.phoneDisplay} · {SITE.contact.email} ·{' '}
             <a
               href={GMAPS_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-white transition-colors"
+              className="transition-colors hover:text-white"
             >
               {SITE.hq.addressLine}
             </a>{' '}

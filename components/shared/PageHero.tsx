@@ -36,6 +36,8 @@ type Props = {
    * pass their own so those leads can be separated from Kerala ones.
    */
   dataLocation?: string
+  /** Optional small line under the CTA row. Omit and nothing renders. */
+  ctaNote?: string
 }
 
 export function PageHero({
@@ -46,6 +48,7 @@ export function PageHero({
   secondaryCta,
   image,
   dataLocation = 'hero',
+  ctaNote,
 }: Props) {
   const content = (
     <motion.div
@@ -55,14 +58,14 @@ export function PageHero({
       transition={{ duration: 0.7, ease: easeOutQuart }}
     >
       <Eyebrow theme="dark">{eyebrow}</Eyebrow>
-      <h1 className="text-5xl md:text-6xl lg:text-7xl font-medium tracking-[-0.04em] leading-[1.0]">
+      <h1 className="text-5xl leading-[1.0] font-medium tracking-[-0.04em] md:text-6xl lg:text-7xl">
         {headline}
       </h1>
       {sub ? (
-        <p className="max-w-2xl text-base md:text-lg leading-relaxed text-slate-300">{sub}</p>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-300 md:text-lg">{sub}</p>
       ) : null}
-      {(primaryCta || secondaryCta) ? (
-        <div className="mt-4 flex flex-col sm:flex-row sm:items-center gap-4">
+      {primaryCta || secondaryCta ? (
+        <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center">
           {primaryCta ? (
             <Button asChild size="lg" variant="primary">
               {primaryCta.href.startsWith('http') ? (
@@ -85,7 +88,7 @@ export function PageHero({
               data-location={dataLocation}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 px-2 text-white hover:text-[color:var(--color-accent)] transition-colors"
+              className="group inline-flex items-center gap-2 px-2 text-white transition-colors hover:text-[color:var(--color-accent)]"
             >
               <span>{secondaryCta.label}</span>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -93,23 +96,25 @@ export function PageHero({
           ) : null}
         </div>
       ) : null}
+      {ctaNote ? (
+        <p className="max-w-xl text-sm leading-relaxed text-slate-400">{ctaNote}</p>
+      ) : null}
     </motion.div>
   )
 
   return (
-    <section className="relative isolate overflow-hidden bg-[color:var(--color-ink)] text-white theme-dark pt-32 pb-20 md:pt-40 md:pb-28">
+    <section className="theme-dark relative isolate overflow-hidden bg-[color:var(--color-ink)] pt-32 pb-20 text-white md:pt-40 md:pb-28">
       <DotGrid />
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-32 top-20 h-[40vh] w-[40vh] rounded-full opacity-30 blur-3xl"
+        className="pointer-events-none absolute top-20 -right-32 h-[40vh] w-[40vh] rounded-full opacity-30 blur-3xl"
         style={{
-          background:
-            'radial-gradient(closest-side, rgba(6,182,212,0.3), transparent)',
+          background: 'radial-gradient(closest-side, rgba(6,182,212,0.3), transparent)',
         }}
       />
       <Container className="relative">
         {image ? (
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12 lg:items-center">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
             {content}
             <motion.div
               className="lg:col-span-5"

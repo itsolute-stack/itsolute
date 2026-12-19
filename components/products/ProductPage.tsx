@@ -73,6 +73,12 @@ type Props = {
    * still driven by `p.pricing.rows`. Omit it and nothing changes.
    */
   pricingContent?: React.ReactNode
+  /** Hero and final-CTA button text. Defaults to the site-survey wording. */
+  ctaLabel?: string
+  /** Small line under the hero and final-CTA buttons. */
+  ctaNote?: string
+  /** FAQ section headline. */
+  faqHeadline?: string
 }
 
 export function ProductPage({
@@ -91,6 +97,9 @@ export function ProductPage({
   providerId,
   ctaPrefix,
   pricingContent,
+  ctaLabel = 'Request a site survey',
+  ctaNote,
+  faqHeadline = 'Common questions before your site survey.',
 }: Props) {
   const contactHref = `/contact?service=${contactService}`
 
@@ -101,7 +110,8 @@ export function ProductPage({
         eyebrow={p.hero.eyebrow}
         headline={p.hero.headline}
         sub={p.hero.sub}
-        primaryCta={{ label: 'Request a site survey', href: contactHref }}
+        primaryCta={{ label: ctaLabel, href: contactHref }}
+        ctaNote={ctaNote}
         secondaryCta={{ label: 'WhatsApp us', message: p.whatsappMessage }}
         image={{
           src: p.heroSrc ?? `/images/${imageDir}/${slug}.jpg`,
@@ -349,14 +359,15 @@ export function ProductPage({
       />
 
       {/* FAQ */}
-      <FAQ eyebrow="QUESTIONS" headline="Common questions before your site survey." faqs={p.faqs} />
+      <FAQ eyebrow="QUESTIONS" headline={faqHeadline} faqs={p.faqs} />
 
       <FinalCTA
         dataLocation={ctaPrefix ? `${ctaPrefix}_final_cta` : undefined}
         headline={finalCta.headline}
         primaryHref={finalCta.href}
         sub={finalCta.sub}
-        primary="Request a site survey"
+        primary={ctaLabel}
+        note={ctaNote}
         secondary="WhatsApp us"
         whatsappMessage={p.whatsappMessage}
       />

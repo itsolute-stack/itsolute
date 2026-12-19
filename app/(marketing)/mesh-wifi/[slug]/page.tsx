@@ -18,6 +18,8 @@ import {
   getAllMeshDistrictSlugs,
   MESH_AREA_SERVED,
   MESH_CONTACT,
+  MESH_CTA_LABEL,
+  MESH_CTA_NOTE,
 } from '@/lib/content/copy/meshWifi'
 import { MESH_INSTALL_FROM, inr } from '@/lib/content/meshPricing'
 import { SITE_URL } from '@/lib/content/site'
@@ -119,6 +121,9 @@ export default async function MeshWifiSubPage({ params }: { params: Promise<{ sl
       areaServed={MESH_AREA_SERVED}
       finalCta={{ ...FINAL_CTA[slug], href: MESH_CONTACT }}
       pricingContent={<MeshPackages />}
+      ctaLabel={MESH_CTA_LABEL}
+      ctaNote={MESH_CTA_NOTE}
+      faqHeadline="Common questions before you order."
       extraSection={
         <>
           {EXTRAS[slug]?.()}

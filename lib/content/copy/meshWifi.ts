@@ -26,7 +26,7 @@ import {
  *
  * RULES (read before editing)
  *   - Prices come from lib/content/meshPricing.ts. Never type a figure here.
- *   - Brand names (TP-Link, Deco, Netgear, Orbi, Mercusys) appear only as
+ *   - Brand names (TP-Link, Deco, Netgear) appear only as
  *     products we supply and install. Every page that names one renders
  *     BRAND_DISCLAIMER.
  *   - Model-dependent features — WiFi 6/7, guest network, parental controls,
@@ -42,6 +42,12 @@ import {
 
 export const MESH_BASE = '/mesh-wifi'
 export const MESH_CONTACT = '/contact?service=mesh-wifi'
+
+/** Every mesh CTA says this — no survey visit is promised. */
+export const MESH_CTA_LABEL = 'Get a written quote'
+/** Shown under the CTAs on every mesh page. */
+export const MESH_CTA_NOTE =
+  'Send photos or a rough floor plan on WhatsApp \u2014 we\u2019ll recommend the right package. A home visit, if needed, is arranged before installation.'
 
 export const BRAND_DISCLAIMER =
   'ITSolute is an independent IT company. Brand names belong to their owners; we are not affiliated with or endorsed by them.'
@@ -110,12 +116,12 @@ const SHARED_PROCESS = [
   {
     index: '01',
     title: 'Tell us about the house',
-    body: 'Floors, rough size, which rooms are weak, and who your internet comes from. A WhatsApp message with a few photos of the router and the stairs is enough to start.',
+    body: 'Floors, rough size, which rooms are weak, and who your internet comes from. Send photos or a rough floor plan on WhatsApp and we recommend the package and send a written quote.',
   },
   {
     index: '02',
-    title: 'Placement at the house',
-    body: `We look at where the connection enters, what the walls and slabs are made of, and where each unit needs to sit. ${VISIT_LINE}`,
+    title: 'Installation at the house',
+    body: `On the day, each unit is placed where the walls and slabs need it, starting from where the connection enters. A home visit before installation is arranged only if the photos leave a question. ${VISIT_LINE}`,
   },
   {
     index: '03',
@@ -207,7 +213,7 @@ export const meshHub = {
   brands: {
     eyebrow: 'WHAT WE SUPPLY',
     headline: 'Mesh systems we install.',
-    body: 'TP-Link Deco is our standard, with the Deco M4 in the 3-unit package. We can also supply Netgear Orbi and Mercusys mesh systems. WiFi 6 and WiFi 7, guest networks, parental controls, Ethernet backhaul ports and app remote management are on selected models \u2014 we tell you which model has what before anything is ordered.',
+    body: 'TP-Link Deco is our standard, with the Deco M4 in the 3-unit package. We can also supply Netgear mesh systems. WiFi 6 and WiFi 7, guest networks, parental controls, Ethernet backhaul ports and app remote management are on selected models \u2014 we tell you which model has what before anything is ordered.',
   },
   who: {
     eyebrow: 'WHO IT\u2019S FOR',
@@ -245,7 +251,7 @@ export const meshHub = {
     },
     {
       q: 'Is the Deco M4 WiFi 6?',
-      a: 'No \u2014 the Deco M4 is WiFi 5 (AC1200), and for most homes on everyday broadband plans it is the sensible standard. WiFi 6 and WiFi 7 models are available as an upgrade on selected models, priced after survey. If your plan or your devices would genuinely benefit, we will say so; if not, we will not push you up.',
+      a: 'No \u2014 the Deco M4 is WiFi 5 (AC1200), and for most homes on everyday broadband plans it is the sensible standard. WiFi 6 and WiFi 7 models are available as an upgrade on selected models, quoted on request. If your plan or your devices would genuinely benefit, we will say so; if not, we will not push you up.',
     },
     {
       q: 'What about my office or shop?',
@@ -460,7 +466,7 @@ export const meshChildren: Record<string, MeshChild> = {
     },
     process: {
       eyebrow: 'HOW IT GOES',
-      headline: 'The same visit either way.',
+      headline: 'The same steps either way.',
       steps: SHARED_PROCESS,
     },
     pricing: meshPricing('Extender or mesh.'),
@@ -694,7 +700,7 @@ export const meshChildren: Record<string, MeshChild> = {
         },
         {
           title: 'Outside is separate',
-          body: 'An indoor unit near a window reaches part of the sit-out. Reliable coverage further out needs an outdoor unit on selected models, priced after survey.',
+          body: 'An indoor unit near a window reaches part of the sit-out. Reliable coverage further out needs an outdoor unit on selected models, priced once we know the house.',
         },
       ],
     },
@@ -709,7 +715,7 @@ export const meshChildren: Record<string, MeshChild> = {
     faqs: [
       {
         q: 'How many units does a three-storey house need?',
-        a: 'At least one per floor, and often more where the floor plan is long or the slab is thick. The exact number comes from the visit, because it depends on where the connection comes in, where the stairs are and what the walls are made of rather than on the floor area.',
+        a: 'At least one per floor, and often more where the floor plan is long or the slab is thick. The number comes from your photos or floor plan, because it depends on where the connection comes in, where the stairs are and what the walls are made of rather than on the floor area.',
       },
       {
         q: 'What is Ethernet backhaul?',
@@ -717,11 +723,11 @@ export const meshChildren: Record<string, MeshChild> = {
       },
       {
         q: 'Can you run a cable between floors?',
-        a: 'Where there is a route \u2014 an existing conduit, a duct, or along the stairwell \u2014 usually yes. Where there is not, the units use their wireless link instead, placed carefully around the stairs. Cable runs are priced after survey.',
+        a: 'Where there is a route \u2014 an existing conduit, a duct, or along the stairwell \u2014 usually yes. Where there is not, the units use their wireless link instead, placed carefully around the stairs. Cable runs are priced once we know the route.',
       },
       {
         q: 'Will it reach the sit-out and the terrace?',
-        a: 'An indoor unit near a door or window often reaches part of the sit-out. For reliable coverage further out \u2014 the garden, the gate, the terrace \u2014 an outdoor unit on selected models is the answer, priced after survey.',
+        a: 'An indoor unit near a door or window often reaches part of the sit-out. For reliable coverage further out \u2014 the garden, the gate, the terrace \u2014 an outdoor unit on selected models is the answer, priced once we know the house.',
       },
       {
         q: 'My cameras keep going offline. Will this help?',
@@ -845,7 +851,7 @@ export const meshChildren: Record<string, MeshChild> = {
       },
       {
         q: 'What does fixing it cost?',
-        a: `It depends on the fix. If placement solves it, very little. If it needs mesh, ${MESH_HEADLINE_PRICE} for the package most two-storey homes need; other packages are priced after survey.`,
+        a: `It depends on the fix. If placement solves it, very little. If it needs mesh, ${MESH_HEADLINE_PRICE} for the package most two-storey homes need; other packages are priced once we know the house.`,
       },
     ],
     guides: [],
@@ -1090,7 +1096,7 @@ export const meshDistricts: Record<string, MeshDistrict> = {
       },
       {
         q: 'Can you reach an outhouse or office across the yard?',
-        a: 'Usually, with its own unit. If the gap is short and clear, a wireless link may do it; if not, a cable run to that building is more reliable. Either way it is planned separately from the main house and priced after survey.',
+        a: 'Usually, with its own unit. If the gap is short and clear, a wireless link may do it; if not, a cable run to that building is more reliable. Either way it is planned separately from the main house and priced once we know the distance.',
       },
       {
         q: 'What if something needs changing later?',
@@ -1117,7 +1123,7 @@ export const meshDistricts: Record<string, MeshDistrict> = {
     hero: {
       eyebrow: 'MESH WIFI \u00b7 KOCHI',
       headline: 'Mesh WiFi for Kochi flats and villas',
-      sub: 'Concrete walls, long corridors and a router by the front door \u2014 the Kochi flat in one sentence. We place mesh for that, on a visit scheduled when you are home.',
+      sub: 'Concrete walls, long corridors and a router by the front door \u2014 the Kochi flat in one sentence. We place mesh for that, installed on a day you are home.',
     },
     whatsappMessage: 'Hi ITSolute, I want mesh WiFi at my home in Kochi.',
     local: {
@@ -1161,11 +1167,11 @@ export const meshDistricts: Record<string, MeshDistrict> = {
       steps: [
         {
           title: 'Message us first',
-          body: 'Send the flat or villa layout, a photo of the router and the rooms that are weak. Most of the plan starts there.',
+          body: 'Send the flat or villa layout, a photo of the router and the rooms that are weak. We recommend the package and send a written quote from that.',
         },
         {
-          title: 'A visit at a fixed time',
-          body: 'Our workshop is in Kottayam, so Kochi visits are scheduled. We agree a time that suits you, including the gate and lift access in your building.',
+          title: 'Installation at a fixed time',
+          body: 'Our workshop is in Kottayam, so Kochi installations are scheduled. We agree a time that suits you, including the gate and lift access in your building.',
         },
         {
           title: 'Set up in your flat',
@@ -1183,8 +1189,8 @@ export const meshDistricts: Record<string, MeshDistrict> = {
         a: 'Yes. Mesh units unplug and go with you, and set up again in the next home. Nothing is fixed to the landlord\u2019s walls.',
       },
       {
-        q: 'How do Kochi visits work if you are in Kottayam?',
-        a: 'They are scheduled. We agree a date and time with you in advance, so someone is home and building access is sorted. Kakkanad, Edappally, Aluva and Tripunithura are all covered.',
+        q: 'How does a Kochi installation work if you are in Kottayam?',
+        a: 'The package and the quote are sorted on WhatsApp first; the installation is then scheduled. We agree a date and time with you in advance, so someone is home and building access is sorted. Kakkanad, Edappally, Aluva and Tripunithura are all covered.',
       },
       {
         q: 'My building\u2019s WiFi is crowded with neighbours. Does that matter?',
@@ -1197,7 +1203,7 @@ export const meshDistricts: Record<string, MeshDistrict> = {
     ],
     finalCta: {
       headline: 'Get the far bedroom online.',
-      sub: 'Send us the layout on WhatsApp and we will schedule a visit when you are home.',
+      sub: 'Send us the layout on WhatsApp. We recommend a package, and schedule the installation for when you are home.',
     },
     schemaTowns: ['Kochi', 'Kakkanad', 'Edappally', 'Aluva', 'Tripunithura'],
   },
@@ -1279,7 +1285,7 @@ export const meshDistricts: Record<string, MeshDistrict> = {
       },
       {
         q: 'Can mesh reach a separate outhouse?',
-        a: 'Usually, with a unit of its own. If the outhouse is close with a clear line from the house, a wireless link may be enough; if it is further or blocked, a cable run is more reliable. That is planned and priced separately after survey.',
+        a: 'Usually, with a unit of its own. If the outhouse is close with a clear line from the house, a wireless link may be enough; if it is further or blocked, a cable run is more reliable. That is planned and priced separately.',
       },
       {
         q: 'Can guests at my homestay have their own network?',
@@ -1287,11 +1293,11 @@ export const meshDistricts: Record<string, MeshDistrict> = {
       },
       {
         q: 'What happens to the WiFi in a power cut?',
-        a: 'Mesh units need power like any router, so they go off in a cut and come back on their own when power returns. If the house has an inverter, putting the router and the units on it keeps the WiFi up \u2014 worth deciding when they are placed.',
+        a: 'Mesh units need power like any router, so they go off in a cut and come back on their own when power returns. Tip: keep the router and mesh units on your inverter or UPS so WiFi stays up in power cuts.',
       },
       {
         q: 'Do you cover Cherthala, Kayamkulam, Mavelikara and Haripad?',
-        a: 'Yes, along with Alappuzha town and the rest of the district. Visits are scheduled in advance.',
+        a: 'Yes, along with Alappuzha town and the rest of the district. Installations are scheduled in advance.',
       },
     ],
     finalCta: {
@@ -1323,7 +1329,7 @@ export const meshDistricts: Record<string, MeshDistrict> = {
       paragraphs: [
         'A great many houses in Pathanamthitta and Thiruvalla are large family homes whose owners live and work abroad. Parents may live there, a caretaker may look in, and the family comes home for a few weeks a year.',
         'That shapes what WiFi needs to do. It has to reach every floor for whoever lives there, keep the cameras online, and let the owner see what is happening from wherever they are \u2014 on selected models, the mesh app shows which devices are connected and whether the network is up.',
-        'It also shapes how the work is arranged. The decisions are made over WhatsApp with you; the visit is arranged with whoever is at the house.',
+        'It also shapes how the work is arranged. The decisions are made over WhatsApp with you; the installation is arranged with whoever is at the house.',
       ],
     },
     homes: {
@@ -1351,7 +1357,7 @@ export const meshDistricts: Record<string, MeshDistrict> = {
       note: 'Other parts of the district too \u2014 ask.',
     },
     packagesNote:
-      'The big family houses around Thiruvalla and Pathanamthitta are mostly 3-unit or villa jobs: two floors or more, cameras to keep online, and an owner abroad who wants the app. Where the house is empty much of the year, it is worth putting the router and units on the inverter.',
+      'The big family houses around Thiruvalla and Pathanamthitta are mostly 3-unit or villa jobs: two floors or more, cameras to keep online, and an owner abroad who wants the app. Tip: keep the router and mesh units on your inverter or UPS so WiFi stays up in power cuts.',
     howHere: {
       eyebrow: 'HOW IT WORKS FROM ABROAD',
       headline: 'All of it on WhatsApp.',
@@ -1361,8 +1367,8 @@ export const meshDistricts: Record<string, MeshDistrict> = {
           body: 'Tell us the floors, the weak rooms and who is at the house. Photos from them help.',
         },
         {
-          title: 'We visit with whoever is there',
-          body: 'Parents, a relative or a caretaker lets us in. We send you the plan and a written quote, and you approve it.',
+          title: 'You approve, we install',
+          body: 'From the photos we send you the recommended package and a written quote. Once you approve, parents, a relative or a caretaker lets us in on the day.',
         },
         {
           title: 'The app comes to you',
@@ -1373,7 +1379,7 @@ export const meshDistricts: Record<string, MeshDistrict> = {
     faqs: [
       {
         q: 'Can the whole thing be arranged while we are abroad?',
-        a: 'Yes. You tell us what you need on WhatsApp, someone at the house lets us in, we send you the plan and a written quote, and you approve it from wherever you are. You do not need to be in Kerala for any of it.',
+        a: 'Yes. You tell us what you need on WhatsApp, with photos from whoever is at the house, we send you a recommended package and a written quote, you approve it from wherever you are, and someone at the house lets us in for the installation. You do not need to be in Kerala for any of it.',
       },
       {
         q: 'Can I check the WiFi from abroad?',
@@ -1385,11 +1391,11 @@ export const meshDistricts: Record<string, MeshDistrict> = {
       },
       {
         q: 'What happens after a power cut when nobody is home?',
-        a: 'Mesh units come back on by themselves when power returns, like any router. If the house has an inverter, putting the router and units on it keeps the network and the cameras up through the cut.',
+        a: 'Mesh units come back on by themselves when power returns, like any router. Tip: keep the router and mesh units on your inverter or UPS so WiFi stays up in power cuts.',
       },
       {
         q: 'Do you cover Thiruvalla, Adoor, Kozhencherry and Ranni?',
-        a: 'Yes, along with Pathanamthitta town and the rest of the district. Visits are scheduled with whoever will be at the house.',
+        a: 'Yes, along with Pathanamthitta town and the rest of the district. Installations are scheduled with whoever will be at the house.',
       },
     ],
     finalCta: {

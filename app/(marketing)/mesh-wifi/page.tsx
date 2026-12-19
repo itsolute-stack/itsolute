@@ -16,6 +16,8 @@ import {
   meshHub,
   MESH_CHILD_LINKS,
   MESH_CONTACT,
+  MESH_CTA_LABEL,
+  MESH_CTA_NOTE,
   MESH_AREA_SERVED,
 } from '@/lib/content/copy/meshWifi'
 import {
@@ -57,7 +59,8 @@ export default function MeshWifiHubPage() {
         eyebrow={meshHub.hero.eyebrow}
         headline={meshHub.hero.headline}
         sub={meshHub.hero.sub}
-        primaryCta={{ label: 'Get a written quote', href: MESH_CONTACT }}
+        primaryCta={{ label: MESH_CTA_LABEL, href: MESH_CONTACT }}
+        ctaNote={MESH_CTA_NOTE}
         secondaryCta={{ label: 'WhatsApp us', message: meshHub.hero.whatsappMessage }}
         image={HERO}
       />
@@ -271,7 +274,8 @@ export default function MeshWifiHubPage() {
         dataLocation="mesh_final_cta"
         headline="WiFi upstairs, finally."
         sub="Tell us the floors and the weak rooms. You get a written quote before anything is ordered."
-        primary="Get a written quote"
+        primary={MESH_CTA_LABEL}
+        note={MESH_CTA_NOTE}
         primaryHref={MESH_CONTACT}
         secondary="WhatsApp us"
         whatsappMessage={meshHub.hero.whatsappMessage}

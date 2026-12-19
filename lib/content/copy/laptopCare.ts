@@ -31,7 +31,7 @@ export const laptopCareCopy = {
       { icon: BatteryCharging, title: 'Dying batteries', body: 'Diagnose, source, and swap — quicker for popular models we stock.' },
       { icon: Gauge, title: 'Slow performance', body: 'RAM and SSD upgrades that bring older laptops back to life.' },
       { icon: Thermometer, title: 'Overheating & fan issues', body: 'Thermal paste, fan replacement, cleaning and dust removal.' },
-      { icon: Droplets, title: 'Liquid damage recovery', body: 'Cleaning, drying, board-level inspection — best chances at fast intervention.' },
+      { icon: Droplets, title: 'Liquid damage recovery', body: 'Cleaning, drying, board-level inspection. The sooner it reaches us, the better the chances.' },
       { icon: HardDrive, title: 'Data recovery', body: 'Recover data from dead drives, dropped laptops, formatted disks.' },
       { icon: ShieldAlert, title: 'Virus & malware cleanup', body: 'Ransomware, adware, browser hijacks — full cleanup and lockdown.' },
       { icon: RefreshCw, title: 'OS reinstall & migration', body: 'Windows/macOS reinstalls. Move from old laptop to new without losing data.' },

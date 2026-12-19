@@ -384,7 +384,7 @@ export const meshChildren: Record<string, MeshChild> = {
         a: 'No. We quote what the supplied, placed and configured system costs from us, with GST included. If you would rather buy the kit yourself, we install it for you.',
       },
     ],
-    guides: [],
+    guides: ['choosing-mesh-wifi-kerala-home', 'wifi-6-vs-wifi-5-mesh'],
     siblings: ['wifi-extender', 'multi-floor-home'],
   },
 
@@ -502,7 +502,7 @@ export const meshChildren: Record<string, MeshChild> = {
         a: 'Answer the three questions on this page. If all three are yes, an extender may be enough; if any is no, you need mesh. If you are still unsure, send us a WhatsApp with the floors and the weak rooms and we will tell you.',
       },
     ],
-    guides: [],
+    guides: ['wifi-extender-vs-mesh', 'why-wifi-weak-upstairs-kerala'],
     siblings: ['dead-zone-fix', 'tp-link-deco'],
   },
 
@@ -622,7 +622,7 @@ export const meshChildren: Record<string, MeshChild> = {
         a: 'Not necessarily. Test the speed right beside the router: if it is good there and poor upstairs, mesh is the fix. If it is poor even beside the router, the plan or the line is the limit, and mesh cannot change that.',
       },
     ],
-    guides: [],
+    guides: ['jio-fiber-router-tp-link-deco', 'kerala-vision-asianet-bsnl-mesh'],
     siblings: ['tp-link-deco', 'dead-zone-fix'],
   },
 
@@ -738,7 +738,7 @@ export const meshChildren: Record<string, MeshChild> = {
         a: 'Not because the house is big. Bigger houses need more units and better placement. WiFi 6 and WiFi 7 make sense when your plan is fast or you have a lot of newer devices, and they are available on selected models in the villa package.',
       },
     ],
-    guides: [],
+    guides: ['wired-backhaul-mesh-wifi', 'why-wifi-weak-upstairs-kerala'],
     siblings: ['tp-link-deco', 'jio-fiber-mesh'],
   },
 
@@ -854,7 +854,7 @@ export const meshChildren: Record<string, MeshChild> = {
         a: `It depends on the fix. If placement solves it, very little. If it needs mesh, ${MESH_HEADLINE_PRICE} for the package most two-storey homes need; other packages are priced once we know the house.`,
       },
     ],
-    guides: [],
+    guides: ['why-wifi-weak-upstairs-kerala', 'wifi-extender-vs-mesh'],
     siblings: ['wifi-extender', 'jio-fiber-mesh'],
   },
 }

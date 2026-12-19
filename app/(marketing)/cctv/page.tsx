@@ -225,6 +225,16 @@ export default function CctvPage() {
             </Link>
             {' '}— one team wires the cameras, the gate and everything between them.
           </p>
+          <p className="mt-4 max-w-2xl text-sm text-slate-500 leading-relaxed">
+            Cameras need stable WiFi.{' '}
+            <Link
+              href="/mesh-wifi/multi-floor-home"
+              className="text-[color:var(--color-electric)] hover:underline"
+            >
+              See mesh WiFi for multi-floor homes
+            </Link>
+            , including coverage out to the sit-out and the gate.
+          </p>
         </Container>
       </Section>
 

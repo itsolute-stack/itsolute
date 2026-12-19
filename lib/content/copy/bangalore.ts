@@ -46,6 +46,7 @@ export const BANGALORE_SERVICE_LINKS = [
   { title: 'Gate service, repair & AMC', href: '/bangalore/gate-repair-amc', blurb: 'Gate not closing, sensor faults, remote replacement, scheduled servicing.' },
   { title: 'Video door phones', href: '/bangalore/video-door-phones', blurb: 'Multi-flat panels and villa systems, wired or over Wi-Fi.' },
   { title: 'Smart door locks', href: '/bangalore/smart-door-locks', blurb: 'Fingerprint, PIN and card entry for owned and rented flats.' },
+  { title: 'Rolling shutters', href: '/bangalore/rolling-shutter-automation', blurb: 'Window and car porch shutters for independent houses, villas and ground-floor flats.' },
 ] as const
 
 export const bangaloreCopy = {

@@ -72,6 +72,7 @@ export const footerNav: { heading: string; links: NavLink[] }[] = [
     links: [
       { label: 'Bangalore', href: '/bangalore' },
       { label: 'Karnataka', href: '/karnataka' },
+      { label: 'Rolling Shutters, Bangalore', href: '/bangalore/rolling-shutter-automation' },
       { label: 'Mysuru', href: '/karnataka/mysuru' },
       { label: 'Mangaluru', href: '/karnataka/mangaluru' },
       { label: 'Hubballi-Dharwad', href: '/karnataka/hubballi-dharwad' },

@@ -45,6 +45,7 @@ const SERVICE_AREAS: Record<string, string[]> = {
   'gate-repair-amc': ['south-bangalore', 'whitefield', 'electronic-city'],
   'video-door-phones': ['whitefield', 'sarjapur-road'],
   'smart-door-locks': ['hsr-bellandur', 'whitefield'],
+  'rolling-shutter-automation': ['south-bangalore', 'north-bangalore', 'whitefield'],
 }
 
 export function generateStaticParams() {
@@ -87,6 +88,8 @@ export default async function BangaloreServicePage({
 
   const p = getBangaloreService(slug)
   if (!p) notFound()
+
+  const isShutter = slug === 'rolling-shutter-automation'
 
   const areaLinks = (SERVICE_AREAS[slug] ?? [])
     .map((a) => getBangaloreArea(a))
@@ -134,10 +137,17 @@ export default async function BangaloreServicePage({
       providerId={BENGALURU_BUSINESS_ID}
       ctaPrefix="blr"
       areaServed={BENGALURU_AREA_SERVED}
-      finalCta={{
-        headline: 'Get your Bengaluru entrance surveyed.',
-        sub: 'Free site survey across the city. Fixed written quote before you commit, and prices that include GST.',
-      }}
+      finalCta={
+        isShutter
+          ? {
+              headline: 'Get your Bengaluru home surveyed.',
+              sub: 'Free site survey across the city. Every opening measured, and a fixed written quote before you commit.',
+            }
+          : {
+              headline: 'Get your Bengaluru entrance surveyed.',
+              sub: 'Free site survey across the city. Fixed written quote before you commit, and prices that include GST.',
+            }
+      }
       extraSection={
         <>
           {slug === 'roller-gate-automation' ? <ShutterCrossLink /> : null}
@@ -171,7 +181,9 @@ export default async function BangaloreServicePage({
         </>
       }
       offerDescription={(rowLabel) =>
-        `${rowLabel} installed by ITSolute across Bengaluru, with safety sensors and 2 remotes in the kit. Starting price includes GST.`
+        isShutter
+          ? `${rowLabel} installed by ITSolute across Bengaluru. Starting price includes GST.`
+          : `${rowLabel} installed by ITSolute across Bengaluru, with safety sensors and 2 remotes in the kit. Starting price includes GST.`
       }
     />
   )

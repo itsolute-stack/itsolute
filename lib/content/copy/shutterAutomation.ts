@@ -38,7 +38,7 @@ import { regionShutterPrices, SHUTTER_NO_PRICE_NOTE } from '@/lib/content/entran
  * schema until a slot is filled.
  */
 
-const PRICE_DISCLAIMER =
+export const SHUTTER_PRICE_DISCLAIMER =
   'Installation is quoted after the free site survey, because it depends on the shutter and the site. Civil or structural work, if any is needed, is the customer’s scope. Warranty is the manufacturer’s and varies by brand.'
 
 /** The two motor types, described once so every page says the same thing. */
@@ -190,7 +190,7 @@ function shutterPricing(key: Parameters<typeof regionShutterPrices>[0]) {
     eyebrow: 'PRICING',
     headline: 'Quoted after the survey.',
     rows: regionShutterPrices(key, 'kerala'),
-    disclaimer: `${SHUTTER_NO_PRICE_NOTE} ${PRICE_DISCLAIMER}`,
+    disclaimer: `${SHUTTER_NO_PRICE_NOTE} ${SHUTTER_PRICE_DISCLAIMER}`,
   }
 }
 

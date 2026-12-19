@@ -16,6 +16,8 @@ import {
   Users,
   Fingerprint,
   Settings,
+  Home,
+  Wind,
 } from 'lucide-react'
 import type { EntranceProduct } from '@/lib/content/copy/entranceAutomation'
 import {
@@ -25,7 +27,10 @@ import {
   regionBarrierFrom,
   BATTERY_ADDON,
   INSTALLATION_ANSWER,
+  regionShutterPrices,
+  SHUTTER_NO_PRICE_NOTE,
 } from '@/lib/content/entrancePricing'
+import { SHUTTER_PRICE_DISCLAIMER } from '@/lib/content/copy/shutterAutomation'
 
 /**
  * Bengaluru service pages, served at /bangalore/<slug>.
@@ -1258,6 +1263,160 @@ export const bangaloreServices: Record<string, EntranceProduct> = {
       {
         q: 'Can it work with a video door phone?',
         a: 'On compatible setups, yes — the door phone’s indoor unit can release the lock, so you see the visitor, speak to them and let them in without walking to the door. In a flat that combination is more useful than either on its own. Whether a particular lock and a particular door phone will talk to each other depends on both, so we check the specific pairing before quoting it.',
+      },
+    ],
+    guides: [],
+  },
+  'rolling-shutter-automation': {
+    slug: 'rolling-shutter-automation',
+    contactService: 'shutter-automation',
+    metaTitle: 'Rolling Shutter Automation in Bangalore | ITSolute',
+    metaDescription:
+      'Motorised window and car porch rolling shutters for Bengaluru villas, independent houses and ground-floor flats. Remote control. Free site survey.',
+    serviceName: 'Rolling Shutter Automation in Bangalore',
+    serviceType: 'Rolling Shutter Automation',
+    priceLow: '',
+    priceHigh: '',
+    whatsappMessage: 'Hi ITSolute, I want automatic rolling shutters for my home in Bangalore.',
+    heroIntent:
+      'Aluminium roller shutters closed over the ground-floor windows of an independent house in Bengaluru',
+    heroAlt: 'Motorised roller shutters over the windows of an independent house in Bengaluru',
+    hero: {
+      eyebrow: 'ROLLING SHUTTERS \u00b7 BENGALURU',
+      headline: 'Automatic Rolling Shutters for Homes in Bangalore',
+      sub: 'Window and car porch shutters for villas, independent houses and ground-floor flats \u2014 closed on a remote, fitted to new or existing shutters where the shutter allows.',
+    },
+    install: {
+      eyebrow: 'WHAT WE INSTALL',
+      headline: 'The ground floor is where shutters earn their place.',
+      items: [
+        {
+          icon: RectangleHorizontal,
+          title: 'Window shutters',
+          body: 'Aluminium roller shutters over the windows, usually on a tubular motor inside the barrel. On selected models one remote closes every window at once.',
+        },
+        {
+          icon: Car,
+          title: 'Car porch and garage',
+          body: 'The shutter across the parking at the front of an independent house, opened from the car rather than by whoever gets out first.',
+        },
+        {
+          icon: Home,
+          title: 'Ground-floor flats',
+          body: 'Windows and a balcony that open onto a common path or a road. A closed shutter is privacy by day and a physical barrier at night.',
+        },
+        {
+          icon: Wind,
+          title: 'Perforated where you want air',
+          body: 'Perforated and vision shutters keep light and air coming through while still closing the opening \u2014 the usual choice for balconies and utility areas.',
+        },
+      ],
+    },
+    who: {
+      eyebrow: 'WHO IT\u2019S FOR',
+      headline: 'Homes with more ground floor than they can watch.',
+      items: [
+        'Independent houses with the owner below and tenants on the floors above',
+        'Villas in gated communities, where the front faces a shared road',
+        'Ground-floor flats with windows onto a common path or the car park',
+        'Houses near a site under construction, where dust gets in through every window',
+        'Homes left locked for weeks while the family travels',
+        'Shops and showrooms too \u2014 the same motors on a heavier shutter',
+      ],
+    },
+    why: {
+      eyebrow: 'HOW WE APPROACH IT',
+      headline: 'What a Bengaluru house actually needs checking.',
+      points: [
+        {
+          title: 'Association rules, before anything is ordered',
+          body: 'Many gated communities control what can be fixed to an elevation. A shutter box on the outside of a window is exactly that, so it is worth asking the association first. We can mount inside the reveal where the rules say the facade stays as it is.',
+        },
+        {
+          title: 'Dust, not salt',
+          body: 'Bengaluru shutters do not fight sea air; they fight dust from the road and from whichever plot is being built on next door. Dust in the guides is what makes a motor strain, so that is what servicing here concentrates on.',
+        },
+        {
+          title: 'Power at each box',
+          body: 'Every motorised shutter needs power where its box is. In an independent house that usually means a short run from the nearest board; in a flat, it decides which windows are practical. We say which before quoting.',
+        },
+        {
+          title: 'Visits by appointment',
+          body: 'The Bengaluru office is visits by appointment. The survey comes to you \u2014 we measure every opening on site rather than quoting from photographs.',
+        },
+      ],
+    },
+    process: {
+      eyebrow: 'HOW IT GOES',
+      headline: 'Survey, written quote, one installation.',
+      steps: [
+        {
+          index: '01',
+          title: 'Free site survey',
+          body: 'Each opening measured, the space above it checked for the shutter box, inside or outside mounting decided, and power located.',
+        },
+        {
+          index: '02',
+          title: 'Written quote',
+          body: 'Per opening, so the porch and the front windows can go first and the rest later. Group control and timers listed only where the model supports them.',
+        },
+        {
+          index: '03',
+          title: 'Installation',
+          body: 'Boxes and guides fixed, motors set, limits adjusted so each shutter seats properly, remotes paired.',
+        },
+        {
+          index: '04',
+          title: 'Handover',
+          body: 'The household is shown the remotes, any group button, and the manual override on every shutter \u2014 including whoever manages the house when you are away.',
+        },
+      ],
+    },
+    pricing: {
+      eyebrow: 'PRICING',
+      headline: 'Quoted after the survey.',
+      rows: [
+        ...regionShutterPrices('window-shutter', 'karnataka'),
+        ...regionShutterPrices('home-garage-shutter', 'karnataka'),
+      ],
+      disclaimer: `${SHUTTER_NO_PRICE_NOTE} ${SHUTTER_PRICE_DISCLAIMER}`,
+    },
+    amc: {
+      eyebrow: 'AFTER INSTALLATION',
+      headline: 'Most of the work is keeping the guides clean.',
+      body: 'A shutter dragging through dusty guides makes its motor work harder on every cycle, and a motor that strains long enough fails early. An AMC is a scheduled visit that keeps that from happening.',
+      points: [
+        'Guides cleared of dust on every shutter',
+        'Boxes, barrels and mountings checked',
+        'Limits re-set so each shutter still seats fully',
+        'Group pairing and timers re-checked on models that have them',
+        'Manual override tested on each shutter',
+      ],
+    },
+    faqs: [
+      {
+        q: 'Our gated community has rules about the facade. Can we still fit shutters?',
+        a: 'Often yes, but ask the association before ordering anything. A shutter box mounted outside a window changes the elevation, which is exactly what many communities regulate. Where the facade has to stay as it is, the box can usually sit inside the window reveal instead \u2014 tidier from outside, at the cost of a little opening width. We look at both options at the survey so you can take something specific to the association.',
+      },
+      {
+        q: 'We own the ground floor and rent out the floors above. Does that change anything?',
+        a: 'Mostly it changes who uses which shutter. The porch shutter is usually shared, so it is worth deciding how many remotes go to tenants and whether you want them able to open it at all. Remote control is standard; extra remotes are quoted at the survey. Window shutters on your own floor are yours alone and can be grouped separately on selected models.',
+      },
+      {
+        q: 'Can you fit shutters to a ground-floor flat?',
+        a: 'Usually, provided the building allows changes to your windows and there is somewhere for the shutter box to go. The survey checks the space above each window, inside or outside mounting, and where power can reach each box \u2014 in a flat that last point usually decides which windows are practical. If the association needs to approve anything, we tell you what before you commit.',
+      },
+      {
+        q: 'Will a shutter keep construction dust out?',
+        a: 'A closed shutter keeps most of it off the window and out of the room, which is why houses next to a building site often fit them on the side facing the work. What it does not do is stop dust getting into the shutter itself, and dusty guides are the commonest cause of a motor straining. If there is construction next door, plan on the guides being cleaned more often than the usual schedule.',
+      },
+      {
+        q: 'Can they close on a schedule while we are travelling?',
+        a: 'On selected models, timers open and close shutters on a schedule so the house does not look shut up for three weeks. App control, also on selected models, lets you check or change that from wherever you are. Both depend on the motor, so if they matter they decide the model at the survey rather than being added afterwards.',
+      },
+      {
+        q: 'Do you do shop shutters in Bangalore as well?',
+        a: 'Yes. Shopfronts and showrooms use the same motors as homes, on a wider and heavier shutter, usually with a side motor rather than a tubular one. The survey is the same: width, weight, the space above the shutter, and the shutter\u2019s condition if you are motorising one you already have.',
       },
     ],
     guides: [],

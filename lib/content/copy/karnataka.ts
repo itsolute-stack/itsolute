@@ -63,6 +63,12 @@ export const karnatakaHub = {
         from: null,
         blurb: 'Fingerprint, PIN and card entry, fitted to the door you already have, with a mechanical key as backup.',
       },
+      {
+        title: 'Rolling shutters',
+        href: '/bangalore/rolling-shutter-automation',
+        from: null,
+        blurb: 'Motorised window and porch shutters for houses and villas, closed on a remote, with shopfronts done the same way.',
+      },
     ],
   },
   cities: {

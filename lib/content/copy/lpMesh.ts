@@ -94,7 +94,8 @@ export const LP_MESH = {
     'Mesh WiFi supplied, placed and set up with your existing connection. Deco M4 3-unit kit ₹12,000 incl. GST + installation from ₹1,000.',
   eyebrow: 'MESH WIFI · {DISTRICT}',
   priceChip: packagePriceLine(M3),
-  priceChipNote: `Extenders for one room from ${inr(getMeshPackage('extender_single_band').kitRange![0])} incl. GST. Other packages are quoted from your photos.`,
+  priceChipNote:
+    'Single-room extender options also available. Larger homes are quoted from your photos.',
   ctaNote: MESH_CTA_NOTE,
   whatsappMessage:
     'Hi ITSolute, I would like mesh WiFi for my home in {district}. I can send photos of the router and the weak rooms.',

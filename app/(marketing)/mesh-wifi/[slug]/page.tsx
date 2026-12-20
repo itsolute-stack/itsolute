@@ -21,7 +21,7 @@ import {
   MESH_CTA_LABEL,
   MESH_CTA_NOTE,
 } from '@/lib/content/copy/meshWifi'
-import { MESH_INSTALL_FROM, inr } from '@/lib/content/meshPricing'
+import { MESH_INSTALL_FROM, EXTENDER_INSTALL, inr } from '@/lib/content/meshPricing'
 import { SITE_URL } from '@/lib/content/site'
 import { ogImagesIfPresent } from '@/lib/ogImage'
 
@@ -131,7 +131,9 @@ export default async function MeshWifiSubPage({ params }: { params: Promise<{ sl
         </>
       }
       offerDescription={(rowLabel) =>
-        `${rowLabel} supplied by ITSolute across Kottayam, Ernakulam, Alappuzha and Pathanamthitta; installation and configuration from ${inr(MESH_INSTALL_FROM)}, quoted separately. Price includes GST.`
+        /Extender/.test(rowLabel)
+          ? `${rowLabel} supplied and installed by ITSolute across Kottayam, Ernakulam, Alappuzha and Pathanamthitta; price depends on the model, installation ${inr(EXTENDER_INSTALL)}. Price includes GST.`
+          : `${rowLabel} supplied by ITSolute across Kottayam, Ernakulam, Alappuzha and Pathanamthitta; installation and configuration from ${inr(MESH_INSTALL_FROM)}, quoted separately. Price includes GST.`
       }
     />
   )

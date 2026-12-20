@@ -203,7 +203,8 @@ export function serviceSchema(opts: {
 export function productOffersSchema(opts: {
   pageSlug: string
   listName: string
-  items: { name: string; description: string; minPrice: number }[]
+  /** maxPrice: the high end of a price range; omit for a single "from" price. */
+  items: { name: string; description: string; minPrice: number; maxPrice?: number }[]
 }) {
   return {
     '@context': 'https://schema.org',
@@ -226,6 +227,7 @@ export function productOffersSchema(opts: {
             '@type': 'UnitPriceSpecification',
             priceCurrency: 'INR',
             minPrice: item.minPrice,
+            ...(item.maxPrice !== undefined ? { maxPrice: item.maxPrice } : {}),
             valueAddedTaxIncluded: true,
           },
         },
@@ -247,8 +249,7 @@ export function videoObjectSchema(v: {
     name: v.title,
     description: v.description,
     uploadDate: v.uploadDate,
-    thumbnailUrl:
-      v.thumbnailUrl ?? `https://i.ytimg.com/vi/${v.youtubeId}/maxresdefault.jpg`,
+    thumbnailUrl: v.thumbnailUrl ?? `https://i.ytimg.com/vi/${v.youtubeId}/maxresdefault.jpg`,
     embedUrl: `https://www.youtube-nocookie.com/embed/${v.youtubeId}`,
   }
 }
@@ -286,9 +287,7 @@ export function faqSchema(faqs: { q: string; a: string }[]) {
  * published posts (position-ordered) so search engines understand the index
  * page as a collection and can surface individual posts from it.
  */
-export function blogListingSchema(
-  posts: { title: string; slug: string; date: string }[],
-) {
+export function blogListingSchema(posts: { title: string; slug: string; date: string }[]) {
   return {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',

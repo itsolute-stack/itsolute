@@ -7,7 +7,10 @@ import {
   recommendPackage,
   getMeshPackage,
   packagePriceLine,
+  isPriced,
   MESH_NO_PRICE,
+  EXTENDER_NOTE,
+  ONE_ROOM_NAME,
   type PickerFloors,
   type PickerSize,
   type PickerWeakArea,
@@ -88,6 +91,10 @@ export function PackagePicker({ district }: { district: string }) {
     ? recommendPackage({ floors: floors!, size: size!, weakArea: weakArea! })
     : null
   const pkg = result ? getMeshPackage(result.key) : null
+  // One weak room: both extender options, dual-band first. Otherwise one package.
+  const options = result ? result.options.map(getMeshPackage) : []
+  const isExtender = options.length > 1
+  const title = isExtender ? ONE_ROOM_NAME : pkg?.name
 
   useEffect(() => {
     if (!floors || !size || !weakArea || !isp) return
@@ -117,7 +124,9 @@ export function PackagePicker({ district }: { district: string }) {
           `Size: ${label(SIZE_OPTIONS, size!)}`,
           `Weak area: ${label(WEAK_AREA_OPTIONS, weakArea!)}`,
           `Internet: ${isp}`,
-          `Suggested: ${pkg.name}`,
+          isExtender
+            ? `Suggested: ${ONE_ROOM_NAME} (${options.map((o) => o.name.toLowerCase()).join(' or ')})`
+            : `Suggested: ${pkg.name}`,
           ...(result?.outdoorNote ? ['Plus an outdoor / sit-out unit'] : []),
           `I can send photos of the router and the weak rooms.`,
         ].join('\n')
@@ -154,12 +163,33 @@ export function PackagePicker({ district }: { district: string }) {
               Our suggestion
             </p>
             <p className="text-2xl font-medium tracking-tight text-[color:var(--color-ink)]">
-              {pkg.name}
+              {title}
             </p>
-            <p className="text-sm leading-relaxed text-slate-600">{pkg.bestFor}</p>
-            <p className="text-base font-medium text-[color:var(--color-ink)]">
-              {pkg.kitFrom === null ? MESH_NO_PRICE : packagePriceLine(pkg)}
-            </p>
+            {isExtender ? (
+              <>
+                <ul className="flex flex-col gap-2">
+                  {options.map((o) => (
+                    <li key={o.key} className="rounded-md border border-slate-200 p-3">
+                      <p className="text-base font-medium text-[color:var(--color-ink)]">
+                        {o.name}
+                      </p>
+                      <p className="text-sm leading-relaxed text-slate-600">{o.bestFor}</p>
+                      <p className="mt-1 text-sm font-medium text-[color:var(--color-ink)]">
+                        {packagePriceLine(o)}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+                <p className="text-sm leading-relaxed text-slate-600">{EXTENDER_NOTE}</p>
+              </>
+            ) : (
+              <>
+                <p className="text-sm leading-relaxed text-slate-600">{pkg.bestFor}</p>
+                <p className="text-base font-medium text-[color:var(--color-ink)]">
+                  {isPriced(pkg) ? packagePriceLine(pkg) : MESH_NO_PRICE}
+                </p>
+              </>
+            )}
             {result.backhaulNote ? (
               <p className="text-sm leading-relaxed text-slate-600">
                 For a house this size, a cable between floors for wired backhaul, on selected

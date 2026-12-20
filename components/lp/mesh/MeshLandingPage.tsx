@@ -38,11 +38,13 @@ import {
   MESH_PACKAGES,
   MESH_NO_PRICE,
   packagePriceLine,
+  isPriced,
   type MeshPackage,
 } from '@/lib/content/meshPricing'
 import type { PlaceReviews } from '@/lib/reviews/googlePlaces'
 import { SITE, GMAPS_URL } from '@/lib/content/site'
 import { cn } from '@/lib/utils'
+import { ExtenderCards } from '@/components/mesh/ExtenderCards'
 
 /**
  * /lp/mesh-wifi — Google Ads landing page for mesh WiFi.
@@ -116,7 +118,7 @@ function LpPackageCard({ pkg, waMessage }: { pkg: MeshPackage; waMessage: string
         <p className="mt-1 text-sm leading-relaxed text-slate-600">{pkg.bestFor}</p>
       </div>
       <p className="text-base leading-snug font-medium text-[color:var(--color-ink)]">
-        {pkg.kitFrom === null ? MESH_NO_PRICE : packagePriceLine(pkg)}
+        {isPriced(pkg) ? packagePriceLine(pkg) : MESH_NO_PRICE}
       </p>
       {pkg.wifiNote ? (
         <p className="font-mono text-xs tracking-wider text-slate-500 uppercase">{pkg.wifiNote}</p>
@@ -166,7 +168,6 @@ export function MeshLandingPage({
   const hero = LP_MESH_HERO[intent]
   const waMessage = d(LP_MESH.whatsappMessage)
   const byKey = (k: string) => MESH_PACKAGES.find((p) => p.key === k)!
-  const oneRoom = byKey('extender_single')
 
   return (
     <>
@@ -297,18 +298,8 @@ export function MeshLandingPage({
                   <LpPackageCard key={k} pkg={byKey(k)} waMessage={waMessage} />
                 ))}
               </div>
-              <div className="mt-6 flex flex-col gap-1 rounded-lg border border-slate-200 bg-white p-5">
-                <p className="text-base font-medium text-[color:var(--color-ink)]">
-                  {oneRoom.name}
-                  <span className="font-normal text-slate-600">
-                    {' '}
-                    — {oneRoom.bestFor.toLowerCase()}
-                  </span>
-                </p>
-                <p className="text-sm text-slate-600">
-                  {oneRoom.kitFrom === null ? MESH_NO_PRICE : packagePriceLine(oneRoom)}. Only for
-                  one weak room in a single-floor home up to about 1,500 sq ft.
-                </p>
+              <div className="mt-6">
+                <ExtenderCards />
               </div>
               <p className="mt-6 max-w-3xl text-sm leading-relaxed text-slate-500">
                 {LP_MESH_PACKAGES_NOTE}

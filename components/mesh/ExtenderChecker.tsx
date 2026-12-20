@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { whatsappLink } from '@/lib/whatsapp'
 import { cn } from '@/lib/utils'
+import { EXTENDER_KEYS, getMeshPackage, packagePriceLine } from '@/lib/content/meshPricing'
 
 /**
  * Extender or mesh, in three yes/no questions.
@@ -74,6 +75,19 @@ export function ExtenderChecker() {
                 ? 'One weak room on the router\u2019s floor, in a small single-floor house, is what the One-Room Fix is for \u2014 placed halfway between the router and the room.'
                 : 'With more than one weak room, another floor, or a bigger house, an extender usually moves the problem rather than fixing it. Mesh covers the house under one network name.'}
             </p>
+            {extender ? (
+              <ul className="mt-3 flex flex-col gap-1 text-sm text-slate-700">
+                {EXTENDER_KEYS.map((key) => {
+                  const pkg = getMeshPackage(key)
+                  return (
+                    <li key={key}>
+                      <span className="font-medium text-[color:var(--color-ink)]">{pkg.name}:</span>{' '}
+                      {packagePriceLine(pkg)}
+                    </li>
+                  )
+                })}
+              </ul>
+            ) : null}
             <div className="mt-4 flex flex-wrap gap-4">
               <Link
                 href="#packages"

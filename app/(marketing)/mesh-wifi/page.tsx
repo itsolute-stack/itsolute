@@ -19,13 +19,9 @@ import {
   MESH_CTA_LABEL,
   MESH_CTA_NOTE,
   MESH_AREA_SERVED,
+  MESH_OFFER_ROWS,
 } from '@/lib/content/copy/meshWifi'
-import {
-  getMeshPackage,
-  MESH_PRICES_INCLUDE_GST,
-  MESH_INSTALL_FROM,
-  inr,
-} from '@/lib/content/meshPricing'
+import { MESH_INSTALL_FROM, EXTENDER_INSTALL, inr } from '@/lib/content/meshPricing'
 import { SITE_URL } from '@/lib/content/site'
 import { heroImage, ogImagesIfPresent } from '@/lib/localImage'
 import { LocalPhoto } from '@/components/shared/LocalPhoto'
@@ -37,8 +33,6 @@ const HERO = {
   intent:
     'A two-storey Kerala home in cross-section feel: one mesh unit by the router downstairs, one on the stairwell landing',
 }
-
-const P3 = getMeshPackage('mesh_3')
 
 export const metadata: Metadata = {
   title: { absolute: meshHub.metaTitle },
@@ -320,7 +314,7 @@ export default function MeshWifiHubPage() {
           ),
         }}
       />
-      {P3.kitFrom !== null && MESH_PRICES_INCLUDE_GST ? (
+      {MESH_OFFER_ROWS.length > 0 ? (
         <Script
           id="mesh-hub-offers-schema"
           type="application/ld+json"
@@ -330,13 +324,14 @@ export default function MeshWifiHubPage() {
               productOffersSchema({
                 pageSlug: 'mesh-wifi',
                 listName: 'Mesh WiFi packages',
-                items: [
-                  {
-                    name: 'TP-Link Deco M4 3-unit kit',
-                    description: `3-unit mesh WiFi kit supplied by ITSolute; installation and configuration from ${inr(MESH_INSTALL_FROM)}, quoted separately. Price includes GST.`,
-                    minPrice: P3.kitFrom,
-                  },
-                ],
+                items: MESH_OFFER_ROWS.map((row) => ({
+                  name: row.label,
+                  description: row.maxPrice
+                    ? `${row.label} supplied and installed by ITSolute; price depends on the model, installation ${inr(EXTENDER_INSTALL)}. Price includes GST.`
+                    : `${row.label} supplied by ITSolute; installation and configuration from ${inr(MESH_INSTALL_FROM)}, quoted separately. Price includes GST.`,
+                  minPrice: row.minPrice,
+                  maxPrice: row.maxPrice,
+                })),
               }),
             ),
           }}

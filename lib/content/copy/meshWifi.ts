@@ -11,7 +11,7 @@ import {
   Network,
 } from 'lucide-react'
 import type { FAQ } from '@/lib/content/faqs'
-import type { EntranceProduct } from '@/lib/content/copy/entranceAutomation'
+import type { EntranceProduct, EntrancePriceRow } from '@/lib/content/copy/entranceAutomation'
 import {
   MESH_FLAGS,
   MESH_PRICES_INCLUDE_GST,
@@ -19,6 +19,9 @@ import {
   inr,
   packagePriceLine,
   formatInstallOnly,
+  EXTENDER_KEYS,
+  GST_SUFFIX,
+  kitPriceBounds,
 } from '@/lib/content/meshPricing'
 
 /**
@@ -61,6 +64,12 @@ const P3 = getMeshPackage('mesh_3')
 
 /** The highlighted package's price line, e.g. "Deco M4 3-unit kit ₹12,000 incl. GST + installation from ₹1,000". */
 export const MESH_HEADLINE_PRICE = packagePriceLine(P3)
+
+/** "a dual-band extender is ₹2,000–₹2,900 incl. GST + installation ₹1,000, or single-band …" */
+export const EXTENDER_LINE = (() => {
+  const [dual, single] = EXTENDER_KEYS.map(getMeshPackage)
+  return `a dual-band extender is ${packagePriceLine(dual)}, or a single-band one ${packagePriceLine(single)}`
+})()
 
 /** Short price phrase for meta descriptions: "Deco M4 3-unit kit from ₹12,000 incl. GST". */
 const META_PRICE =
@@ -136,19 +145,34 @@ const SHARED_PROCESS = [
 ]
 
 /**
- * Offer schema rows. Only the confirmed 3-unit kit, and only while prices are
+ * Offer schema rows: the confirmed 3-unit kit and the two extender ranges
+ * (low end as minPrice, high end as maxPrice). Only while prices are
  * GST-inclusive, because productOffersSchema marks valueAddedTaxIncluded.
  */
-function meshPricing(headline: string) {
-  return {
-    eyebrow: 'PACKAGES',
-    headline,
-    rows:
-      P3.kitFrom !== null && MESH_PRICES_INCLUDE_GST
+export const MESH_OFFER_ROWS: EntrancePriceRow[] = MESH_PRICES_INCLUDE_GST
+  ? [
+      ...(P3.kitFrom !== null
         ? [{ label: 'TP-Link Deco M4 3-unit kit', from: inr(P3.kitFrom), minPrice: P3.kitFrom }]
-        : [],
-    disclaimer: '',
-  }
+        : []),
+      ...EXTENDER_KEYS.flatMap((key) => {
+        const pkg = getMeshPackage(key)
+        const b = kitPriceBounds(pkg)
+        return b
+          ? [
+              {
+                label: pkg.name,
+                from: inr(b.min),
+                minPrice: b.min,
+                ...(b.max ? { maxPrice: b.max } : {}),
+              },
+            ]
+          : []
+      }),
+    ]
+  : []
+
+function meshPricing(headline: string) {
+  return { eyebrow: 'PACKAGES', headline, rows: MESH_OFFER_ROWS, disclaimer: '' }
 }
 
 const AFTER_INSTALL_POINTS = [
@@ -235,7 +259,7 @@ export const meshHub = {
     },
     {
       q: 'How much does mesh WiFi cost?',
-      a: `${MESH_HEADLINE_PRICE}. That is the package most two-storey homes need. The 2-unit, villa and one-room options are priced after we have seen the house, because the number of units and whether any cable needs running decide the figure. Prices include GST.`,
+      a: `${MESH_HEADLINE_PRICE}. That is the package most two-storey homes need. For one weak room on the router\u2019s floor, ${EXTENDER_LINE}. The 2-unit and Large Home & Villa packages are quoted from your photos, because the number of units and whether any cable needs running decide the figure. Prices include GST.`,
     },
     {
       q: 'Do I need to change my internet plan or my ISP?',
@@ -401,7 +425,8 @@ export const meshChildren: Record<string, MeshChild> = {
     whatsappMessage: 'Hi ITSolute, I am not sure whether I need an extender or mesh WiFi.',
     heroSrc: '/images/mesh-wifi/extender-vs-mesh.jpg',
     heroIntent: 'A plug-in WiFi extender beside a mesh unit, on a table in a Kerala home',
-    heroAlt: 'Split view: a plug-in WiFi extender in a hallway socket, and a mesh WiFi unit on a bedroom desk',
+    heroAlt:
+      'Split view: a plug-in WiFi extender in a hallway socket, and a mesh WiFi unit on a bedroom desk',
     hero: {
       eyebrow: 'EXTENDER OR MESH \u00b7 KERALA',
       headline: 'WiFi extender or mesh? Get the right fix installed',
@@ -495,7 +520,7 @@ export const meshChildren: Record<string, MeshChild> = {
       },
       {
         q: 'Does mesh cost much more than an extender?',
-        a: `More, because it is more units doing more. ${MESH_HEADLINE_PRICE}. The One-Room Fix is priced after we have seen the room. We would rather sell you the cheaper fix that works than the bigger one you do not need.`,
+        a: `More, because it is more units doing more. ${MESH_HEADLINE_PRICE}. For one room, ${EXTENDER_LINE}. We would rather sell you the cheaper fix that works than the bigger one you do not need.`,
       },
       {
         q: 'What if I am not sure which I need?',
@@ -520,7 +545,8 @@ export const meshChildren: Record<string, MeshChild> = {
     heroSrc: '/images/mesh-wifi/isp-router-mesh.jpg',
     heroIntent:
       'An ISP fibre router on a shelf with a mesh unit connected beside it by a short cable',
-    heroAlt: 'Fibre router with two antennas connected by cable to a white mesh WiFi unit on a wooden cabinet',
+    heroAlt:
+      'Fibre router with two antennas connected by cable to a white mesh WiFi unit on a wooden cabinet',
     hero: {
       eyebrow: 'MESH WITH YOUR ISP \u00b7 KERALA',
       headline: 'Mesh WiFi with your Jio, Kerala Vision, Asianet or BSNL router',
@@ -640,7 +666,8 @@ export const meshChildren: Record<string, MeshChild> = {
     heroSrc: '/images/mesh-wifi/ethernet-backhaul.jpg',
     heroIntent:
       'A mesh unit on a stairwell landing of a two-storey Kerala house, with a cable running to it',
-    heroAlt: 'Mesh WiFi unit on the upper landing of a staircase, its cable running down the wall in white conduit',
+    heroAlt:
+      'Mesh WiFi unit on the upper landing of a staircase, its cable running down the wall in white conduit',
     hero: {
       eyebrow: 'MULTI-FLOOR HOMES \u00b7 KERALA',
       headline: 'WiFi for two- and three-storey homes and villas',
@@ -755,7 +782,8 @@ export const meshChildren: Record<string, MeshChild> = {
     whatsappMessage: 'Hi ITSolute, my WiFi has dead zones at home.',
     heroSrc: '/images/mesh-wifi/technician-install.jpg',
     heroIntent: 'A technician placing a mesh unit on a cabinet in a Kerala home',
-    heroAlt: 'Technician setting up a mesh WiFi unit on a stairwell shelf while the homeowner watches',
+    heroAlt:
+      'Technician setting up a mesh WiFi unit on a stairwell shelf while the homeowner watches',
     hero: {
       eyebrow: 'DEAD ZONES \u00b7 KERALA',
       headline: 'Fix slow WiFi and dead zones at home',
@@ -877,34 +905,42 @@ export const DECO_MODELS = [
     wifi: 'WiFi 5',
     cls: 'AC1200',
     role: 'Our standard 3-unit package',
+    price:
+      P3.kitFrom === null
+        ? 'Quoted from your photos'
+        : `${inr(P3.kitFrom)} ${GST_SUFFIX}, 3-unit kit`,
     suits: 'Most two-storey homes on everyday broadband plans',
   },
   {
     model: 'Deco X10',
     wifi: 'WiFi 6',
     cls: 'AX1500',
-    role: 'Upgrade option, quoted on request',
+    role: 'Upgrade option',
+    price: 'Quoted on request',
     suits: 'Homes with many devices, or WiFi 6 phones and laptops',
   },
   {
     model: 'Deco X20',
     wifi: 'WiFi 6',
     cls: 'AX1800',
-    role: 'Upgrade option, quoted on request',
+    role: 'Upgrade option',
+    price: 'Quoted on request',
     suits: 'Busier homes that want more headroom than the X10',
   },
   {
     model: 'Deco X55',
     wifi: 'WiFi 6',
     cls: 'AX3000',
-    role: 'Upgrade option, quoted on request',
+    role: 'Upgrade option',
+    price: 'Quoted on request',
     suits: 'Faster fibre plans, and homes where cable can run between units',
   },
   {
     model: 'Deco BE25',
     wifi: 'WiFi 7',
     cls: 'BE5000',
-    role: 'Upgrade option, quoted on request',
+    role: 'Upgrade option',
+    price: 'Quoted on request',
     suits: 'Homes with WiFi 7 devices, or a system meant to last',
   },
 ]

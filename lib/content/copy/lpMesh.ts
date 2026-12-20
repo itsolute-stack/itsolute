@@ -94,7 +94,7 @@ export const LP_MESH = {
     'Mesh WiFi supplied, placed and set up with your existing connection. Deco M4 3-unit kit ₹12,000 incl. GST + installation from ₹1,000.',
   eyebrow: 'MESH WIFI · {DISTRICT}',
   priceChip: packagePriceLine(M3),
-  priceChipNote: 'Other packages are priced once we know the floors and the walls.',
+  priceChipNote: `Extenders for one room from ${inr(getMeshPackage('extender_single_band').kitRange![0])} incl. GST. Other packages are quoted from your photos.`,
   ctaNote: MESH_CTA_NOTE,
   whatsappMessage:
     'Hi ITSolute, I would like mesh WiFi for my home in {district}. I can send photos of the router and the weak rooms.',
@@ -135,7 +135,7 @@ export const LP_MESH_STEPS = [
   },
 ]
 
-export const LP_MESH_PACKAGES_NOTE = `Installation & configuration from ${inr(MESH_INSTALL_FROM)} incl. GST. Extra units, cable runs for wired backhaul and outdoor units are priced once we know the house. WiFi 6 and WiFi 7, guest networks, parental controls and app remote management are on selected models.`
+export const LP_MESH_PACKAGES_NOTE = `Mesh installation & configuration from ${inr(MESH_INSTALL_FROM)} incl. GST. Extra units, cable runs for wired backhaul and outdoor units are priced once we know the house. WiFi 6 and WiFi 7, guest networks, parental controls and app remote management are on selected models.`
 
 /* ------------------------------ Picker + form -------------------------- */
 

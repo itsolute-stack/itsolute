@@ -407,6 +407,7 @@ export function ProductPage({
                   name: `${row.label} — ${p.serviceName}`,
                   description: offerDescription(row.label),
                   minPrice: row.minPrice,
+                  maxPrice: row.maxPrice,
                 })),
               }),
             ),

@@ -28,7 +28,26 @@ eq(
 eq('formatPrice mesh_3', m.formatPrice(p3), 'from ₹12,000 incl. GST')
 eq('installed total mesh_3', m.installedTotalFrom(p3), 13000)
 eq('formatInstall', m.formatInstall(p3), 'installation & configuration from ₹1,000')
-for (const k of ['extender_single', 'mesh_2', 'mesh_villa'] as const) {
+// Extenders: price ranges, fixed installation, dual-band listed first
+const dual = m.getMeshPackage('extender_dual_band')
+const single = m.getMeshPackage('extender_single_band')
+eq('dual-band line', m.packagePriceLine(dual), '₹2,000–₹2,900 incl. GST + installation ₹1,000')
+eq('single-band line', m.packagePriceLine(single), '₹1,500–₹2,000 incl. GST + installation ₹1,000')
+eq('formatPrice range', m.formatPrice(single), '₹1,500–₹2,000 incl. GST')
+eq('extender install is fixed', m.formatInstall(dual), 'installation ₹1,000')
+eq('schema bounds dual', m.kitPriceBounds(dual), { min: 2000, max: 2900 })
+eq('schema bounds single', m.kitPriceBounds(single), { min: 1500, max: 2000 })
+eq('schema bounds mesh_3 (single price)', m.kitPriceBounds(p3), { min: 12000, max: null })
+eq('installed total single-band (low end)', m.installedTotalFrom(single), 2500)
+eq('extenders dual first', m.EXTENDER_KEYS, ['extender_dual_band', 'extender_single_band'])
+eq('both extenders priced', [m.isPriced(dual), m.isPriced(single)], [true, true])
+eq(
+  'extender note',
+  m.EXTENDER_NOTE,
+  'Good for one weak room on the same floor. For upstairs or several rooms, mesh is the better fix.',
+)
+
+for (const k of ['mesh_2', 'mesh_villa'] as const) {
   const p = m.getMeshPackage(k)
   eq(
     `${k}: null price -> "Quoted from your photos"`,
@@ -70,7 +89,8 @@ const R = (floors: PickerFloors, size: PickerSize, weakArea: PickerWeakArea) =>
 
 // One-Room Fix: only one room, 1 floor, up to 1,500
 eq('one room, small single floor -> extender', R('1', 'upto1500', 'one_room'), {
-  key: 'extender_single',
+  key: 'extender_dual_band',
+  options: ['extender_dual_band', 'extender_single_band'],
   backhaulNote: false,
   outdoorNote: false,
 })
@@ -80,6 +100,7 @@ eq('one room, 1 floor 1500-3000 -> mesh_3', R('1', '1500to3000', 'one_room').key
 // Large Home & Villa: only 3+ floors or over 3,000
 eq('3+ floors -> villa + backhaul', R('3+', 'upto1500', 'upstairs'), {
   key: 'mesh_villa',
+  options: ['mesh_villa'],
   backhaulNote: true,
   outdoorNote: false,
 })
@@ -89,21 +110,25 @@ eq('one room, 3+ floors -> villa', R('3+', 'upto1500', 'one_room').key, 'mesh_vi
 // Outside / sit-out alone: mesh_3 with the outdoor note, never villa
 eq('outside, small single floor -> mesh_3 + outdoor', R('1', 'upto1500', 'outside'), {
   key: 'mesh_3',
+  options: ['mesh_3'],
   backhaulNote: false,
   outdoorNote: true,
 })
 eq('outside, 2 floors -> mesh_3 + outdoor', R('2', '1500to3000', 'outside'), {
   key: 'mesh_3',
+  options: ['mesh_3'],
   backhaulNote: false,
   outdoorNote: true,
 })
 eq('outside, 3+ floors -> villa + outdoor', R('3+', 'upto1500', 'outside'), {
   key: 'mesh_villa',
+  options: ['mesh_villa'],
   backhaulNote: true,
   outdoorNote: true,
 })
 eq('outside, over 3000 -> villa + outdoor', R('2', 'over3000', 'outside'), {
   key: 'mesh_villa',
+  options: ['mesh_villa'],
   backhaulNote: true,
   outdoorNote: true,
 })
@@ -133,17 +158,19 @@ for (const f of FLOORS)
         : w === 'outside'
           ? 'mesh_3'
           : ext
-            ? 'extender_single'
+            ? 'extender_dual_band'
             : f === '2' || s === '1500to3000'
               ? 'mesh_3'
               : 'mesh_2'
       if (r.key !== want) bad++
+      if (r.options[0] !== r.key) bad++
+      if (r.options.length !== (ext && !large ? 2 : 1)) bad++
       if (r.outdoorNote !== (w === 'outside')) bad++
       if (r.backhaulNote !== large) bad++
     }
 eq('36 combinations, every rule holds', [combos, bad], [36, 0])
 eq('villa only for 3+ floors or over 3,000 (20 of 36)', tally.mesh_villa, 20)
-eq('extender exactly once', tally.extender_single, 1)
+eq('extenders exactly once', tally.extender_dual_band, 1)
 
 console.log(fail ? `\n${fail} FAILED` : '\nall passed')
 process.exit(fail ? 1 : 0)

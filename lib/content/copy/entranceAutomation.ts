@@ -73,31 +73,36 @@ export const entranceHubCopy = {
         title: 'Automatic Gates',
         href: '/entrance-automation/automatic-gates',
         tagline: 'Sliding and swing gate automation.',
-        blurb: 'Motorise a new or existing sliding or swing gate — opened from a remote, with safety sensors fitted as standard. For homes, villas, apartments, and commercial compounds.',
+        blurb:
+          'Motorise a new or existing sliding or swing gate — opened from a remote, with safety sensors fitted as standard. For homes, villas, apartments, and commercial compounds.',
       },
       {
         title: 'Boom Barriers',
         href: '/entrance-automation/boom-barriers',
         tagline: 'Fast barriers for parking and access control.',
-        blurb: 'Boom barriers for car parks, apartments, offices, and commercial entrances — DC motor, arm up to 5 m, remote control as standard and RFID tags available as an add-on.',
+        blurb:
+          'Boom barriers for car parks, apartments, offices, and commercial entrances — DC motor, arm up to 5 m, remote control as standard and RFID tags available as an add-on.',
       },
       {
         title: 'Video Door Phones',
         href: '/entrance-automation/video-door-phones',
         tagline: 'See who is there before you open.',
-        blurb: 'An outdoor camera unit at the entrance and a monitor inside, wired or over Wi-Fi. Answering on your phone and visitor recording are available on selected models, and multi-apartment systems suit flats.',
+        blurb:
+          'An outdoor camera unit at the entrance and a monitor inside, wired or over Wi-Fi. Answering on your phone and visitor recording are available on selected models, and multi-apartment systems suit flats.',
       },
       {
         title: 'Smart Door Locks',
         href: '/entrance-automation/smart-door-locks',
         tagline: 'Fingerprint, PIN, card or app.',
-        blurb: 'Keyless entry fitted to the door you already have, with a mechanical key as backup. Unlock methods vary by model, and temporary codes for guests or domestic help are available on selected models.',
+        blurb:
+          'Keyless entry fitted to the door you already have, with a mechanical key as backup. Unlock methods vary by model, and temporary codes for guests or domestic help are available on selected models.',
       },
       {
         title: 'Rolling Shutter Automation',
         href: '/shutter-automation',
         tagline: 'Motorise a new or existing shutter.',
-        blurb: 'Automatic rolling shutters for shops, homes and garages — side and centre motors, opened on a remote instead of by hand. Fitted to the shutter you already have, or a new one.',
+        blurb:
+          'Automatic rolling shutters for shops, homes and garages — side and centre motors, opened on a remote instead of by hand. Fitted to the shutter you already have, or a new one.',
       },
     ],
   },
@@ -197,7 +202,13 @@ export const entranceHubFAQs: FAQ[] = [
 ]
 
 /** `from` is the display string; `minPrice` is the same figure for Offer schema. */
-export type EntrancePriceRow = { label: string; from: string; minPrice: number }
+export type EntrancePriceRow = {
+  label: string
+  from: string
+  minPrice: number
+  /** Upper end of a price range, for Offer schema. Omit for a single "from" price. */
+  maxPrice?: number
+}
 
 export type EntranceProduct = {
   slug: string
@@ -258,8 +269,7 @@ export const entranceProducts: Record<string, EntranceProduct> = {
   'automatic-gates': {
     slug: 'automatic-gates',
     metaTitle: `Automatic Gates in Kerala from ${GATE_FROM} | Sliding & Swing`,
-    metaDescription:
-      `Sliding, swing and roller gates from ${GATE_FROM} incl. GST, with sensors and 2 remotes. Free site survey in Kottayam, Ernakulam and Alappuzha.`,
+    metaDescription: `Sliding, swing and roller gates from ${GATE_FROM} incl. GST, with sensors and 2 remotes. Free site survey in Kottayam, Ernakulam and Alappuzha.`,
     serviceName: 'Automatic Gate Installation',
     serviceType: 'Automatic Gate Installation',
     priceLow: String(GATE_FROM_MIN),
@@ -282,15 +292,51 @@ export const entranceProducts: Record<string, EntranceProduct> = {
       eyebrow: 'WHAT WE INSTALL',
       headline: 'The full automatic-gate setup, fitted and configured.',
       items: [
-        { icon: DoorOpen, title: 'Sliding gate motors', body: 'Rack-driven motors sized to your gate’s weight and length, for smooth reliable travel.' },
-        { icon: Fence, title: 'Swing gate motors', body: 'Arm or underground motors for single and double swing gates.' },
-        { icon: RadioTower, title: 'Remote control', body: 'Two remotes come with every motor kit, and extra remotes are available.' },
-        { icon: ScanLine, title: 'RFID access (add-on)', body: `Readers, tags and cards issued per person or per vehicle. ${RFID_ADDON_NOTE}` },
-        { icon: Mic, title: 'Voice control (Alexa / Google)', body: 'On DC motors, a WiFi smart-switch module wired into the motor’s remote-control input gives Alexa and Google Home voice control alongside the remote. Not available on AC motors.' },
-        { icon: ShieldCheck, title: 'Safety sensors', body: 'A photocell pair is included, so the gate stops rather than closing on a person or vehicle.' },
-        { icon: BatteryCharging, title: 'Power cuts', body: 'DC motors carry battery backup on two 12V batteries — built in on some brands, a ₹5,500 add-on on others. AC motors have no battery but run from your home inverter connection, which we can wire in at installation.' },
-        { icon: Cctv, title: 'Intercom & CCTV integration', body: 'See and speak to visitors, and tie the gate into your camera system.' },
-        { icon: KeyRound, title: 'Retrofit existing gates', body: 'We motorise your existing sliding or swing gate — you don’t need a new one.' },
+        {
+          icon: DoorOpen,
+          title: 'Sliding gate motors',
+          body: 'Rack-driven motors sized to your gate’s weight and length, for smooth reliable travel.',
+        },
+        {
+          icon: Fence,
+          title: 'Swing gate motors',
+          body: 'Arm or underground motors for single and double swing gates.',
+        },
+        {
+          icon: RadioTower,
+          title: 'Remote control',
+          body: 'Two remotes come with every motor kit, and extra remotes are available.',
+        },
+        {
+          icon: ScanLine,
+          title: 'RFID access (add-on)',
+          body: `Readers, tags and cards issued per person or per vehicle. ${RFID_ADDON_NOTE}`,
+        },
+        {
+          icon: Mic,
+          title: 'Voice control (Alexa / Google)',
+          body: 'On DC motors, a WiFi smart-switch module wired into the motor’s remote-control input gives Alexa and Google Home voice control alongside the remote. Not available on AC motors.',
+        },
+        {
+          icon: ShieldCheck,
+          title: 'Safety sensors',
+          body: 'A photocell pair is included, so the gate stops rather than closing on a person or vehicle.',
+        },
+        {
+          icon: BatteryCharging,
+          title: 'Power cuts',
+          body: 'DC motors carry battery backup on two 12V batteries — built in on some brands, a ₹5,500 add-on on others. AC motors have no battery but run from your home inverter connection, which we can wire in at installation.',
+        },
+        {
+          icon: Cctv,
+          title: 'Intercom & CCTV integration',
+          body: 'See and speak to visitors, and tie the gate into your camera system.',
+        },
+        {
+          icon: KeyRound,
+          title: 'Retrofit existing gates',
+          body: 'We motorise your existing sliding or swing gate — you don’t need a new one.',
+        },
       ],
     },
     who: {
@@ -309,23 +355,61 @@ export const entranceProducts: Record<string, EntranceProduct> = {
       eyebrow: 'WHY ITSOLUTE FOR GATES',
       headline: 'Motorising a gate is easy. Making it safe and reliable is the job.',
       points: [
-        { title: 'Safety-first installation', body: 'Photocell sensors and obstacle detection as standard, so the gate stops rather than crushing anything in its path.' },
-        { title: 'Motor sized to your gate', body: 'We match the motor to your gate’s weight and length — an undersized motor is the most common cause of early failure.' },
-        { title: 'Genuine motors, real warranty', body: 'Motors from trusted brands through trusted suppliers, with manufacturer warranty on every unit.' },
-        { title: 'Battery backup for power cuts', body: 'Fitted as standard, because a gate that dies with the power isn’t much use in Kerala.' },
-        { title: 'Connected, not standalone', body: 'Tied into intercom and CCTV where you want it — because we install those too.' },
-        { title: 'AMC to keep it moving', body: 'Ongoing servicing so sensors, motor, and battery stay in good order.' },
+        {
+          title: 'Safety-first installation',
+          body: 'Photocell sensors and obstacle detection as standard, so the gate stops rather than crushing anything in its path.',
+        },
+        {
+          title: 'Motor sized to your gate',
+          body: 'We match the motor to your gate’s weight and length — an undersized motor is the most common cause of early failure.',
+        },
+        {
+          title: 'Genuine motors, real warranty',
+          body: 'Motors from trusted brands through trusted suppliers, with manufacturer warranty on every unit.',
+        },
+        {
+          title: 'Battery backup for power cuts',
+          body: 'Fitted as standard, because a gate that dies with the power isn’t much use in Kerala.',
+        },
+        {
+          title: 'Connected, not standalone',
+          body: 'Tied into intercom and CCTV where you want it — because we install those too.',
+        },
+        {
+          title: 'AMC to keep it moving',
+          body: 'Ongoing servicing so sensors, motor, and battery stay in good order.',
+        },
       ],
     },
     process: {
       eyebrow: 'HOW IT WORKS',
       headline: 'Five steps from manual gate to automatic.',
       steps: [
-        { index: '01', title: 'Site survey', body: 'We measure the gate, check the weight and travel, and assess power and layout — free across Kerala.' },
-        { index: '02', title: 'Recommend & quote', body: 'The right motor and access method for your gate, with a fixed written quote. Approved before we start.' },
-        { index: '03', title: 'Install & wire', body: 'Motor, sensors, wiring, and access fitted neatly, with the electrical side done properly.' },
-        { index: '04', title: 'Configure & test', body: 'Remotes, safety sensors and the manual release set up and tested, with a walkthrough for you.' },
-        { index: '05', title: 'Support & AMC', body: 'Optional AMC to keep the gate serviced and reliable year-round.' },
+        {
+          index: '01',
+          title: 'Site survey',
+          body: 'We measure the gate, check the weight and travel, and assess power and layout — free across Kerala.',
+        },
+        {
+          index: '02',
+          title: 'Recommend & quote',
+          body: 'The right motor and access method for your gate, with a fixed written quote. Approved before we start.',
+        },
+        {
+          index: '03',
+          title: 'Install & wire',
+          body: 'Motor, sensors, wiring, and access fitted neatly, with the electrical side done properly.',
+        },
+        {
+          index: '04',
+          title: 'Configure & test',
+          body: 'Remotes, safety sensors and the manual release set up and tested, with a walkthrough for you.',
+        },
+        {
+          index: '05',
+          title: 'Support & AMC',
+          body: 'Optional AMC to keep the gate serviced and reliable year-round.',
+        },
       ],
     },
     pricing: {
@@ -358,8 +442,7 @@ export const entranceProducts: Record<string, EntranceProduct> = {
           minPrice: entranceProduct('roller').dc.minPrice,
         },
       ],
-      disclaimer:
-        ENTRANCE_PRICE_NOTE,
+      disclaimer: ENTRANCE_PRICE_NOTE,
     },
     retrofit: {
       eyebrow: 'RETROFIT',
@@ -418,8 +501,7 @@ export const entranceProducts: Record<string, EntranceProduct> = {
     // "| ITSolute" dropped: it pushed this to 61 characters, and the brand is
     // the least useful thing in a title that already has the keyword and price.
     metaTitle: `Boom Barriers in Kerala from ${BARRIER_FROM} | Installation`,
-    metaDescription:
-      `Boom barriers from ${BARRIER_FROM} incl. GST for apartments, offices and car parks. Arm to 5 m. Free site survey in Kottayam, Ernakulam and Alappuzha.`,
+    metaDescription: `Boom barriers from ${BARRIER_FROM} incl. GST for apartments, offices and car parks. Arm to 5 m. Free site survey in Kottayam, Ernakulam and Alappuzha.`,
     serviceName: 'Boom Barrier Installation',
     serviceType: 'Boom Barrier Installation',
     priceLow: String(BARRIER_FROM_MIN),
@@ -439,14 +521,46 @@ export const entranceProducts: Record<string, EntranceProduct> = {
       eyebrow: 'WHAT WE INSTALL',
       headline: 'The full boom-barrier setup, fitted and integrated.',
       items: [
-        { icon: RectangleHorizontal, title: 'Boom barrier units', body: 'Straight, folding, and curved arms sized to your entrance width and traffic.' },
-        { icon: RadioTower, title: 'Remote control', body: 'Two remotes come with the barrier, and extra remotes are available.' },
-        { icon: ScanLine, title: 'RFID access (add-on)', body: `Tags or cards for residents and staff, issued and revoked per vehicle. ${RFID_ADDON_NOTE}` },
-        { icon: Mic, title: 'Voice control (Alexa / Google)', body: 'A WiFi smart-switch module wired into the barrier motor’s remote-control input gives Alexa and Google Home voice control alongside the remote. Boom barriers run on DC motors, so this is always an option.' },
-        { icon: ShieldCheck, title: 'Safety & anti-crash', body: 'Sensors so the arm never drops on a vehicle or person.' },
-        { icon: Cctv, title: 'CCTV integration', body: 'Tie the entrance into your camera system — because we install those too.' },
-        { icon: BatteryCharging, title: 'Battery backup', body: 'The DC motor takes battery backup on two 12V batteries — built in on some brands, a ₹5,500 add-on on others. A manual release raises the arm by hand either way.' },
-        { icon: Siren, title: 'High-duty motors', body: 'Rated for high-traffic entrances that cycle all day.' },
+        {
+          icon: RectangleHorizontal,
+          title: 'Boom barrier units',
+          body: 'Straight, folding, and curved arms sized to your entrance width and traffic.',
+        },
+        {
+          icon: RadioTower,
+          title: 'Remote control',
+          body: 'Two remotes come with the barrier, and extra remotes are available.',
+        },
+        {
+          icon: ScanLine,
+          title: 'RFID access (add-on)',
+          body: `Tags or cards for residents and staff, issued and revoked per vehicle. ${RFID_ADDON_NOTE}`,
+        },
+        {
+          icon: Mic,
+          title: 'Voice control (Alexa / Google)',
+          body: 'A WiFi smart-switch module wired into the barrier motor’s remote-control input gives Alexa and Google Home voice control alongside the remote. Boom barriers run on DC motors, so this is always an option.',
+        },
+        {
+          icon: ShieldCheck,
+          title: 'Safety & anti-crash',
+          body: 'Sensors so the arm never drops on a vehicle or person.',
+        },
+        {
+          icon: Cctv,
+          title: 'CCTV integration',
+          body: 'Tie the entrance into your camera system — because we install those too.',
+        },
+        {
+          icon: BatteryCharging,
+          title: 'Battery backup',
+          body: 'The DC motor takes battery backup on two 12V batteries — built in on some brands, a ₹5,500 add-on on others. A manual release raises the arm by hand either way.',
+        },
+        {
+          icon: Siren,
+          title: 'High-duty motors',
+          body: 'Rated for high-traffic entrances that cycle all day.',
+        },
       ],
     },
     who: {
@@ -465,23 +579,61 @@ export const entranceProducts: Record<string, EntranceProduct> = {
       eyebrow: 'WHY ITSOLUTE FOR BARRIERS',
       headline: 'A barrier is only as good as the access system behind it.',
       points: [
-        { title: 'Access done right', body: 'Remotes paired and safety sensors aligned so the right vehicles pass quickly and the arm closes safely.' },
-        { title: 'Integrated with your systems', body: 'Ties into CCTV, number-plate cameras, and access records — because we install those too.' },
-        { title: 'High-duty, genuine units', body: 'Barriers rated for your traffic volume, from trusted brands through trusted suppliers, with manufacturer warranty.' },
-        { title: 'Safety and anti-crash', body: 'Loop and safety sensors so the arm never drops on a vehicle or person.' },
-        { title: 'Battery backup', body: 'Keeps the entrance controlled through power cuts, standard in every install.' },
-        { title: 'AMC for high-cycle reliability', body: 'Barriers cycle constantly — our AMC keeps the motor, arm, and sensors serviced.' },
+        {
+          title: 'Access done right',
+          body: 'Remotes paired and safety sensors aligned so the right vehicles pass quickly and the arm closes safely.',
+        },
+        {
+          title: 'Integrated with your systems',
+          body: 'Ties into CCTV, number-plate cameras, and access records — because we install those too.',
+        },
+        {
+          title: 'High-duty, genuine units',
+          body: 'Barriers rated for your traffic volume, from trusted brands through trusted suppliers, with manufacturer warranty.',
+        },
+        {
+          title: 'Safety and anti-crash',
+          body: 'Loop and safety sensors so the arm never drops on a vehicle or person.',
+        },
+        {
+          title: 'Battery backup',
+          body: 'Keeps the entrance controlled through power cuts, standard in every install.',
+        },
+        {
+          title: 'AMC for high-cycle reliability',
+          body: 'Barriers cycle constantly — our AMC keeps the motor, arm, and sensors serviced.',
+        },
       ],
     },
     process: {
       eyebrow: 'HOW IT WORKS',
       headline: 'Five steps from open entry to controlled access.',
       steps: [
-        { index: '01', title: 'Site survey', body: 'We assess the entrance width, traffic volume, and access needs — free across Kerala.' },
-        { index: '02', title: 'Recommend & quote', body: 'The right barrier and arm length for your entrance, with a fixed written quote.' },
-        { index: '03', title: 'Install & wire', body: 'Barrier, loops, sensors, and access hardware fitted and wired properly.' },
-        { index: '04', title: 'Configure & test', body: 'Access tags, loop detection, safety, and backup set up and tested, with a walkthrough.' },
-        { index: '05', title: 'Support & AMC', body: 'Optional AMC to keep a high-cycle barrier reliable year-round.' },
+        {
+          index: '01',
+          title: 'Site survey',
+          body: 'We assess the entrance width, traffic volume, and access needs — free across Kerala.',
+        },
+        {
+          index: '02',
+          title: 'Recommend & quote',
+          body: 'The right barrier and arm length for your entrance, with a fixed written quote.',
+        },
+        {
+          index: '03',
+          title: 'Install & wire',
+          body: 'Barrier, loops, sensors, and access hardware fitted and wired properly.',
+        },
+        {
+          index: '04',
+          title: 'Configure & test',
+          body: 'Access tags, loop detection, safety, and backup set up and tested, with a walkthrough.',
+        },
+        {
+          index: '05',
+          title: 'Support & AMC',
+          body: 'Optional AMC to keep a high-cycle barrier reliable year-round.',
+        },
       ],
     },
     pricing: {
@@ -494,8 +646,7 @@ export const entranceProducts: Record<string, EntranceProduct> = {
           minPrice: entranceProduct('boom-barrier').dc.minPrice,
         },
       ],
-      disclaimer:
-        BARRIER_PRICE_NOTE,
+      disclaimer: BARRIER_PRICE_NOTE,
     },
     amc: {
       eyebrow: 'AMC & MAINTENANCE',

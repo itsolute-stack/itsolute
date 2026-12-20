@@ -122,7 +122,7 @@ export function DecoSections() {
             headline="The M4 as standard. The rest on request."
           />
           <div className="mt-10 overflow-x-auto rounded-lg border border-slate-200 bg-white">
-            <table className="w-full min-w-[640px] text-left text-sm">
+            <table className="w-full min-w-[760px] text-left text-sm">
               <thead className="bg-slate-50 font-mono text-xs tracking-wider text-slate-500 uppercase">
                 <tr>
                   <th scope="col" className="px-5 py-3">
@@ -136,6 +136,9 @@ export function DecoSections() {
                   </th>
                   <th scope="col" className="px-5 py-3">
                     With us
+                  </th>
+                  <th scope="col" className="px-5 py-3">
+                    Price
                   </th>
                   <th scope="col" className="px-5 py-3">
                     Suits
@@ -158,6 +161,7 @@ export function DecoSections() {
                     <td className="px-5 py-4 text-slate-700">{m.wifi}</td>
                     <td className="px-5 py-4 font-mono text-slate-700">{m.cls}</td>
                     <td className="px-5 py-4 text-slate-700">{m.role}</td>
+                    <td className="px-5 py-4 text-slate-700">{m.price}</td>
                     <td className="px-5 py-4 text-slate-700">{m.suits}</td>
                   </tr>
                 ))}

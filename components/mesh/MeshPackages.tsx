@@ -7,9 +7,11 @@ import {
   GST_SUFFIX,
   MESH_INSTALL_FROM,
   inr,
+  isPriced,
   packagePriceLine,
   type MeshPackage,
 } from '@/lib/content/meshPricing'
+import { ExtenderCards } from '@/components/mesh/ExtenderCards'
 import { MESH_CONTACT, BRAND_DISCLAIMER } from '@/lib/content/copy/meshWifi'
 import { cn } from '@/lib/utils'
 
@@ -17,9 +19,9 @@ import { cn } from '@/lib/utils'
  * The mesh packages, read straight from lib/content/meshPricing.ts.
  *
  * Order is fixed: the highlighted 3-unit package first, then 2-unit, then
- * villa, with the One-Room Fix as a smaller card after them — an extender is
- * the exception, not the offer. Prices that are null render as "Price after
- * survey"; nothing here types a figure.
+ * Large Home & Villa, with the One-Room Fix (two extender options) smaller
+ * after them — an extender is the exception, not the offer. Prices that are
+ * null render as "Quoted from your photos"; nothing here types a figure.
  */
 const ORDER = ['mesh_3', 'mesh_2', 'mesh_villa'] as const
 
@@ -28,7 +30,7 @@ function byKey(key: string): MeshPackage {
 }
 
 function PackageCard({ pkg }: { pkg: MeshPackage }) {
-  const priced = pkg.kitFrom !== null
+  const priced = isPriced(pkg)
   return (
     <div
       className={cn(
@@ -83,7 +85,6 @@ function PackageCard({ pkg }: { pkg: MeshPackage }) {
 }
 
 export function MeshPackages() {
-  const oneRoom = byKey('extender_single')
   return (
     <div id="packages" className="scroll-mt-24">
       <div className="grid grid-cols-1 gap-6 pt-3 md:grid-cols-3">
@@ -92,29 +93,24 @@ export function MeshPackages() {
         ))}
       </div>
 
-      <div className="mt-6 flex flex-col gap-3 rounded-lg border border-slate-200 bg-white p-5 md:flex-row md:items-center md:justify-between md:p-6">
-        <div>
-          <p className="text-base font-medium text-[color:var(--color-ink)]">
-            {oneRoom.name}{' '}
-            <span className="font-normal text-slate-600">— {oneRoom.bestFor.toLowerCase()}</span>
-          </p>
-          <p className="mt-1 text-sm text-slate-600">
-            {oneRoom.kitFrom === null ? MESH_NO_PRICE : packagePriceLine(oneRoom)}
-          </p>
-        </div>
-        <Link
-          href="/mesh-wifi/wifi-extender"
-          className="text-sm font-medium text-[color:var(--color-electric)] hover:underline"
-        >
-          Extender or mesh? Check in three questions →
-        </Link>
+      <div className="mt-6">
+        <ExtenderCards
+          footer={
+            <Link
+              href="/mesh-wifi/wifi-extender"
+              className="text-sm font-medium text-[color:var(--color-electric)] hover:underline"
+            >
+              Extender or mesh? Check in three questions →
+            </Link>
+          }
+        />
       </div>
 
       <p className="mt-6 max-w-3xl text-sm leading-relaxed text-slate-500">
-        Installation &amp; configuration from {inr(MESH_INSTALL_FROM)} {GST_SUFFIX}. Extra units,
-        cable runs for wired backhaul and outdoor units are priced once we know the house. WiFi 6
-        and WiFi 7, guest networks, parental controls and app remote management are on selected
-        models.
+        Mesh installation &amp; configuration from {inr(MESH_INSTALL_FROM)} {GST_SUFFIX}. Extra
+        units, cable runs for wired backhaul and outdoor units are priced once we know the house.
+        WiFi 6 and WiFi 7, guest networks, parental controls and app remote management are on
+        selected models.
       </p>
       <p className="mt-2 max-w-3xl text-xs leading-relaxed text-slate-400">{BRAND_DISCLAIMER}</p>
     </div>

@@ -10,13 +10,7 @@ import { FinalCTA } from '@/components/home/FinalCTA'
 import { FAQ } from '@/components/home/FAQ'
 import { VideoEmbed } from '@/components/shared/VideoEmbed'
 import { RelatedGuides } from '@/components/shared/RelatedGuides'
-import {
-  serviceSchema,
-  faqSchema,
-  breadcrumbSchema,
-  productOffersSchema,
-  videoObjectSchema,
-} from '@/lib/schema'
+import { serviceSchema, faqSchema, breadcrumbSchema, videoObjectSchema } from '@/lib/schema'
 import { SITE_URL } from '@/lib/content/site'
 import { NO_PRICE_NOTE } from '@/lib/content/entrancePricing'
 import type { EntranceProduct } from '@/lib/content/copy/entranceAutomation'
@@ -386,34 +380,20 @@ export function ProductPage({
               // Omit the range entirely when there is no published price,
               // rather than claiming a range of empty strings.
               priceRange: p.priceLow ? { low: p.priceLow, high: p.priceHigh } : undefined,
+              // Published prices go on the Service as offers (and replace the
+              // range). No rows means no published price, so no offers.
+              offers: p.pricing.rows.map((row) => ({
+                name: `${row.label} — ${p.serviceName}`,
+                description: offerDescription(row.label),
+                price: row.minPrice,
+                maxPrice: row.maxPrice,
+              })),
               areaServed,
               providerId,
             }),
           ),
         }}
       />
-      {/* No rows means no published price, so emit no Offer schema at all. */}
-      {p.pricing.rows.length > 0 ? (
-        <Script
-          id={`${schemaIdPrefix}-offers-schema-${slug}`}
-          type="application/ld+json"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(
-              productOffersSchema({
-                pageSlug: `${basePath}/${slug}`,
-                listName: p.pricing.headline,
-                items: p.pricing.rows.map((row) => ({
-                  name: `${row.label} — ${p.serviceName}`,
-                  description: offerDescription(row.label),
-                  minPrice: row.minPrice,
-                  maxPrice: row.maxPrice,
-                })),
-              }),
-            ),
-          }}
-        />
-      ) : null}
       {p.video ? (
         <Script
           id={`${schemaIdPrefix}-video-schema-${slug}`}

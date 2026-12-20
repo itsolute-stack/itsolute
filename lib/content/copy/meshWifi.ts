@@ -147,7 +147,7 @@ const SHARED_PROCESS = [
 /**
  * Offer schema rows: the confirmed 3-unit kit and the two extender ranges
  * (low end as minPrice, high end as maxPrice). Only while prices are
- * GST-inclusive, because productOffersSchema marks valueAddedTaxIncluded.
+ * GST-inclusive, because serviceOffers marks valueAddedTaxIncluded.
  */
 export const MESH_OFFER_ROWS: EntrancePriceRow[] = MESH_PRICES_INCLUDE_GST
   ? [

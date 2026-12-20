@@ -25,7 +25,7 @@ import { MESH_INSTALL_FROM, EXTENDER_INSTALL, inr } from '@/lib/content/meshPric
 import { SITE_URL } from '@/lib/content/site'
 import { heroImage, ogImagesIfPresent } from '@/lib/localImage'
 import { LocalPhoto } from '@/components/shared/LocalPhoto'
-import { serviceSchema, faqSchema, breadcrumbSchema, productOffersSchema } from '@/lib/schema'
+import { serviceSchema, faqSchema, breadcrumbSchema } from '@/lib/schema'
 
 const HERO = {
   src: '/images/mesh-wifi/mesh-wifi-hero.jpg',
@@ -310,33 +310,18 @@ export default function MeshWifiHubPage() {
               slug: 'mesh-wifi',
               serviceType: 'Mesh WiFi Installation',
               areaServed: MESH_AREA_SERVED,
+              offers: MESH_OFFER_ROWS.map((row) => ({
+                name: row.label,
+                description: row.maxPrice
+                  ? `${row.label} supplied and installed by ITSolute; price depends on the model, installation ${inr(EXTENDER_INSTALL)}. Price includes GST.`
+                  : `${row.label} supplied by ITSolute; installation and configuration from ${inr(MESH_INSTALL_FROM)}, quoted separately. Price includes GST.`,
+                price: row.minPrice,
+                maxPrice: row.maxPrice,
+              })),
             }),
           ),
         }}
       />
-      {MESH_OFFER_ROWS.length > 0 ? (
-        <Script
-          id="mesh-hub-offers-schema"
-          type="application/ld+json"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(
-              productOffersSchema({
-                pageSlug: 'mesh-wifi',
-                listName: 'Mesh WiFi packages',
-                items: MESH_OFFER_ROWS.map((row) => ({
-                  name: row.label,
-                  description: row.maxPrice
-                    ? `${row.label} supplied and installed by ITSolute; price depends on the model, installation ${inr(EXTENDER_INSTALL)}. Price includes GST.`
-                    : `${row.label} supplied by ITSolute; installation and configuration from ${inr(MESH_INSTALL_FROM)}, quoted separately. Price includes GST.`,
-                  minPrice: row.minPrice,
-                  maxPrice: row.maxPrice,
-                })),
-              }),
-            ),
-          }}
-        />
-      ) : null}
       <Script
         id="mesh-hub-faq-schema"
         type="application/ld+json"

@@ -143,6 +143,62 @@ export function bengaluruBusinessSchema() {
   }
 }
 
+/** One priced option on a Service: a single price, or a range when maxPrice is set. */
+export type ServiceOfferItem = {
+  name: string
+  description: string
+  /** Price in INR including GST; the low end when maxPrice is set. */
+  price: number
+  /** The high end of a price range; omit for a single price. */
+  maxPrice?: number
+}
+
+/**
+ * Offers for a Service node. Installed services, not shop products, so prices
+ * sit on the Service itself — never on a Product, which Search Console checks
+ * against the Product-snippet and Merchant-listing rules. A single price is an
+ * Offer; a range is an AggregateOffer. Every price includes GST.
+ *
+ * Deliberately no aggregateRating/review — we don't publish self-issued ratings.
+ */
+export function serviceOffers(url: string, items: ServiceOfferItem[]) {
+  return items.map((item) =>
+    item.maxPrice !== undefined
+      ? {
+          '@type': 'AggregateOffer',
+          name: item.name,
+          description: item.description,
+          url,
+          priceCurrency: 'INR',
+          lowPrice: item.price,
+          highPrice: item.maxPrice,
+          availability: 'https://schema.org/InStock',
+          priceSpecification: {
+            '@type': 'PriceSpecification',
+            priceCurrency: 'INR',
+            minPrice: item.price,
+            maxPrice: item.maxPrice,
+            valueAddedTaxIncluded: true,
+          },
+        }
+      : {
+          '@type': 'Offer',
+          name: item.name,
+          description: item.description,
+          url,
+          priceCurrency: 'INR',
+          price: item.price,
+          availability: 'https://schema.org/InStock',
+          priceSpecification: {
+            '@type': 'PriceSpecification',
+            priceCurrency: 'INR',
+            price: item.price,
+            valueAddedTaxIncluded: true,
+          },
+        },
+  )
+}
+
 export function serviceSchema(opts: {
   name: string
   description: string
@@ -161,6 +217,11 @@ export function serviceSchema(opts: {
    * to the office that actually turns up, not to the head office.
    */
   providerId?: string
+  /**
+   * Priced options for this service. When given, they replace `priceRange`:
+   * one claim about price per page, not two.
+   */
+  offers?: ServiceOfferItem[]
 }) {
   const base = {
     '@context': 'https://schema.org',
@@ -177,6 +238,9 @@ export function serviceSchema(opts: {
       })),
     url: `${SITE_URL}/${opts.slug}`,
   }
+  if (opts.offers && opts.offers.length > 0) {
+    return { ...base, offers: serviceOffers(base.url, opts.offers) }
+  }
   if (opts.priceRange) {
     return {
       ...base,
@@ -189,51 +253,6 @@ export function serviceSchema(opts: {
     }
   }
   return base
-}
-
-/**
- * Product/Offer markup for pages that list several priced variants (the gate
- * types, the boom barrier). Prices are "from" figures including GST, so each
- * Offer carries a priceSpecification with `minPrice` and
- * `valueAddedTaxIncluded: true` rather than a flat `price` — entrance
- * automation prices are quoted inclusive of GST.
- *
- * Deliberately no aggregateRating/review — we don't publish self-issued ratings.
- */
-export function productOffersSchema(opts: {
-  pageSlug: string
-  listName: string
-  /** maxPrice: the high end of a price range; omit for a single "from" price. */
-  items: { name: string; description: string; minPrice: number; maxPrice?: number }[]
-}) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    name: opts.listName,
-    itemListElement: opts.items.map((item, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      item: {
-        '@type': 'Product',
-        name: item.name,
-        description: item.description,
-        url: `${SITE_URL}/${opts.pageSlug}`,
-        offers: {
-          '@type': 'Offer',
-          priceCurrency: 'INR',
-          availability: 'https://schema.org/InStock',
-          seller: { '@id': LOCAL_BUSINESS_ID },
-          priceSpecification: {
-            '@type': 'UnitPriceSpecification',
-            priceCurrency: 'INR',
-            minPrice: item.minPrice,
-            ...(item.maxPrice !== undefined ? { maxPrice: item.maxPrice } : {}),
-            valueAddedTaxIncluded: true,
-          },
-        },
-      },
-    })),
-  }
 }
 
 export function videoObjectSchema(v: {

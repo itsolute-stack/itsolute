@@ -11,7 +11,7 @@ import { RelatedGuides } from '@/components/shared/RelatedGuides'
 import { shutterHub, SHUTTER_MOTOR_TYPES } from '@/lib/content/copy/shutterAutomation'
 import { allShutterPrices, SHUTTER_NO_PRICE_NOTE } from '@/lib/content/entrancePricing'
 import { SITE_URL } from '@/lib/content/site'
-import { serviceSchema, faqSchema, breadcrumbSchema, productOffersSchema } from '@/lib/schema'
+import { serviceSchema, faqSchema, breadcrumbSchema } from '@/lib/schema'
 import { heroImage, ogImagesIfPresent } from '@/lib/localImage'
 
 /** Empty until a slot in SHUTTER_PRICES is filled; then the table appears. */
@@ -288,31 +288,16 @@ export default function ShutterAutomationPage() {
                 'Motorising new and existing rolling shutters for shops, homes and garages across Kerala.',
               slug: 'shutter-automation',
               serviceType: 'Rolling Shutter Automation',
+              // No published price means no offers.
+              offers: ROWS.map((row) => ({
+                name: row.label,
+                description: `${row.label} installed by ITSolute across Kerala. Starting price includes GST.`,
+                price: row.minPrice,
+              })),
             }),
           ),
         }}
       />
-      {/* No published price means no Offer schema. */}
-      {ROWS.length > 0 ? (
-        <Script
-          id="shutter-hub-offers-schema"
-          type="application/ld+json"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(
-              productOffersSchema({
-                pageSlug: 'shutter-automation',
-                listName: 'Rolling shutter automation',
-                items: ROWS.map((row) => ({
-                  name: row.label,
-                  description: `${row.label} installed by ITSolute across Kerala. Starting price includes GST.`,
-                  minPrice: row.minPrice,
-                })),
-              }),
-            ),
-          }}
-        />
-      ) : null}
       <Script
         id="shutter-hub-faq-schema"
         type="application/ld+json"

@@ -150,7 +150,7 @@ export const laptopCareFAQs = [
   },
   {
     q: 'What if my data is on a dead hard drive?',
-    a: 'Bring it in. We do logical and basic physical-level data recovery, with a typical success rate above 80% on drives that haven’t been opened by anyone else. We do not charge for recovery attempts that fail. For clean-room class recoveries we partner with specialised labs and quote you transparently.',
+    a: 'Bring it in. We do logical and basic physical-level data recovery. We tell you the cost before starting, and if the data can’t be recovered we’ll explain why. For clean-room class recoveries we partner with specialised labs and quote you transparently.',
   },
   {
     q: 'What cover comes with a repair?',

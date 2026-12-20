@@ -30,7 +30,18 @@ type Props = {
    * TODO chip) instead of a broken image, and upgrades automatically once the
    * file is dropped in.
    */
-  image?: { src: string; alt: string; intent?: string }
+  image?: {
+    src: string
+    alt: string
+    intent?: string
+    /**
+     * The photo's real size (see lib/localImage heroImage). When given, the
+     * frame takes the photo's own shape, so nothing is cropped and the space
+     * is reserved before it loads. Without it the frame is 4:3.
+     */
+    width?: number
+    height?: number
+  }
   /**
    * Overrides the default "hero" GA4 location. Bengaluru and Karnataka pages
    * pass their own so those leads can be separated from Kerala ones.
@@ -135,14 +146,21 @@ export function PageHero({
                   className="aspect-[4/3] w-full rounded-lg border border-white/10"
                 />
               ) : (
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-white/10">
+                <div
+                  className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-white/10"
+                  style={
+                    image.width && image.height
+                      ? { aspectRatio: `${image.width} / ${image.height}` }
+                      : undefined
+                  }
+                >
                   <Image
                     src={image.src}
                     alt={image.alt}
                     fill
                     sizes="(max-width: 1024px) 100vw, 40vw"
                     className="object-cover"
-                    priority
+                    preload
                   />
                 </div>
               )}

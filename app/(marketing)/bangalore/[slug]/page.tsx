@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { ProductPage } from '@/components/products/ProductPage'
+import { ProductPage, productHeroSrc } from '@/components/products/ProductPage'
+import { ogImagesIfPresent } from '@/lib/localImage'
 import Link from 'next/link'
 import { ArrowRight, Check, MapPin } from 'lucide-react'
 import { Container } from '@/components/layout/Container'
@@ -11,10 +12,7 @@ import {
   getAllBangaloreServiceSlugs,
   GATE_INCLUDED,
 } from '@/lib/content/copy/bangaloreServices'
-import {
-  getBangaloreArea,
-  getAllBangaloreAreaSlugs,
-} from '@/lib/content/copy/bangaloreAreas'
+import { getBangaloreArea, getAllBangaloreAreaSlugs } from '@/lib/content/copy/bangaloreAreas'
 import { AreaPage } from '@/components/bangalore/AreaPage'
 import { ShutterCrossLink } from '@/components/shutter/ShutterCrossLink'
 import { BENGALURU_BUSINESS_ID } from '@/lib/schema'
@@ -49,9 +47,7 @@ const SERVICE_AREAS: Record<string, string[]> = {
 }
 
 export function generateStaticParams() {
-  return [...getAllBangaloreServiceSlugs(), ...getAllBangaloreAreaSlugs()].map(
-    (slug) => ({ slug }),
-  )
+  return [...getAllBangaloreServiceSlugs(), ...getAllBangaloreAreaSlugs()].map((slug) => ({ slug }))
 }
 
 export async function generateMetadata({
@@ -60,8 +56,16 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>
 }): Promise<Metadata> {
   const { slug } = await params
-  const entry = getBangaloreService(slug) ?? getBangaloreArea(slug)
+  const service = getBangaloreService(slug)
+  const entry = service ?? getBangaloreArea(slug)
   if (!entry) return {}
+  // Service pages share their hero photo as og:image once the file exists.
+  const ogImages = service
+    ? ogImagesIfPresent(
+        productHeroSrc(service, 'bangalore'),
+        service.heroAlt ?? service.serviceName,
+      )
+    : undefined
   return {
     title: { absolute: entry.metaTitle },
     description: entry.metaDescription,
@@ -70,6 +74,7 @@ export async function generateMetadata({
       title: entry.metaTitle,
       description: entry.metaDescription,
       url: `${SITE_URL}/bangalore/${slug}`,
+      images: ogImages,
     },
   }
 }
@@ -155,10 +160,7 @@ export default async function BangaloreServicePage({
           {areaLinks.length > 0 ? (
             <Section theme="light" size="md">
               <Container>
-                <SectionHeader
-                  eyebrow="AREAS WE COVER"
-                  headline="Where we install this most."
-                />
+                <SectionHeader eyebrow="AREAS WE COVER" headline="Where we install this most." />
                 <div className="mt-10 flex flex-wrap gap-3">
                   {areaLinks.map((a) => (
                     <Link

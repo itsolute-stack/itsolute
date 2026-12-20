@@ -18,6 +18,7 @@ import {
   type MeshDistrict,
 } from '@/lib/content/copy/meshWifi'
 import { SITE_URL } from '@/lib/content/site'
+import { heroImage } from '@/lib/localImage'
 import { serviceSchema, faqSchema, breadcrumbSchema } from '@/lib/schema'
 
 /**
@@ -38,7 +39,7 @@ export function MeshDistrictPage({ d }: { d: MeshDistrict }) {
         primaryCta={{ label: MESH_CTA_LABEL, href: MESH_CONTACT }}
         ctaNote={MESH_CTA_NOTE}
         secondaryCta={{ label: 'WhatsApp us', message: d.whatsappMessage }}
-        image={d.heroImage}
+        image={heroImage(d.heroImage.src, d.heroImage.alt, d.heroImage.intent)}
       />
 
       <Section theme="light">

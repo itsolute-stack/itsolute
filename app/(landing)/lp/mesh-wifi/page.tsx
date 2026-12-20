@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { MeshLandingPage } from '@/components/lp/mesh/MeshLandingPage'
 import { SITE_URL } from '@/lib/content/site'
+import { localImageSize } from '@/lib/localImage'
 import { getPlaceReviews } from '@/lib/reviews/googlePlaces'
 import { withDistrict } from '@/lib/content/copy/landing'
 import { LP_MESH, resolveMeshDistrict, resolveMeshIntent } from '@/lib/content/copy/lpMesh'
@@ -22,12 +23,17 @@ export async function generateMetadata({
   const { d } = await searchParams
   const { name } = resolveMeshDistrict(d)
   const title = withDistrict(LP_MESH.title, name)
+  const { desktop, alt } = LP_MESH.heroImage
+  const ogImages = localImageSize(desktop) ? [{ url: `${SITE_URL}${desktop}`, alt }] : undefined
   return {
     title: { absolute: title },
     description: LP_MESH.description,
     robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
     // Self-canonical, with ?d=, ?intent=, gclid and utm_* dropped.
     alternates: { canonical: `${SITE_URL}/lp/mesh-wifi` },
+    // Link previews use the desktop hero, once the file is in /public.
+    openGraph: { title, description: LP_MESH.description, images: ogImages },
+    twitter: { card: 'summary_large_image', images: ogImages?.map((i) => i.url) },
   }
 }
 

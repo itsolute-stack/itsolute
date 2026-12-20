@@ -3,7 +3,7 @@ import { ArrowRight, MapPin } from 'lucide-react'
 import { Container } from '@/components/layout/Container'
 import { Section } from '@/components/layout/Section'
 import { SectionHeader } from '@/components/shared/SectionHeader'
-import { PlaceholderImage } from '@/components/shared/PlaceholderImage'
+import { LocalPhoto } from '@/components/shared/LocalPhoto'
 import {
   Accordion,
   AccordionItem,
@@ -353,14 +353,13 @@ export function MultiFloorSections() {
             </Link>
           </div>
           <div className="lg:col-span-6">
-            <PlaceholderImage
+            <LocalPhoto
               src="/images/mesh-wifi/sitout-coverage.jpg"
-              alt="A covered sit-out of a Kerala house in the evening"
+              alt="Man on a laptop video call in the covered sit-out of a Kerala home while it rains"
               intent="The sit-out of a two-storey Kerala house in the evening, chairs out, a mesh unit visible just inside the door"
-              width={1600}
-              height={900}
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="aspect-[16/9] w-full rounded-lg"
+              fallbackAspect="aspect-[16/9]"
+              className="rounded-lg"
             />
           </div>
         </div>

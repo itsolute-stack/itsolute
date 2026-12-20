@@ -8,16 +8,21 @@ import { PageHero } from '@/components/shared/PageHero'
 import { FinalCTA } from '@/components/home/FinalCTA'
 import { FAQ } from '@/components/home/FAQ'
 import { RelatedGuides } from '@/components/shared/RelatedGuides'
-import {
-  shutterHub,
-  SHUTTER_MOTOR_TYPES,
-} from '@/lib/content/copy/shutterAutomation'
+import { shutterHub, SHUTTER_MOTOR_TYPES } from '@/lib/content/copy/shutterAutomation'
 import { allShutterPrices, SHUTTER_NO_PRICE_NOTE } from '@/lib/content/entrancePricing'
 import { SITE_URL } from '@/lib/content/site'
 import { serviceSchema, faqSchema, breadcrumbSchema, productOffersSchema } from '@/lib/schema'
+import { heroImage, ogImagesIfPresent } from '@/lib/localImage'
 
 /** Empty until a slot in SHUTTER_PRICES is filled; then the table appears. */
 const ROWS = allShutterPrices('kerala')
+
+const HERO = {
+  src: '/images/shutter-automation/hub.jpg',
+  alt: 'Modern Kerala home at dusk with roller shutters half down over its windows and garage',
+  intent:
+    'Aluminium roller shutters part-way down over the windows of a Kerala house, rain starting outside',
+}
 
 export const metadata = {
   title: { absolute: 'Automatic Rolling Shutters for Homes in Kerala' },
@@ -29,6 +34,7 @@ export const metadata = {
     description:
       'Motorised window, car porch, garage and balcony rolling shutters for Kerala homes. Free site survey.',
     url: `${SITE_URL}/shutter-automation`,
+    images: ogImagesIfPresent(HERO.src, HERO.alt),
   },
 }
 
@@ -43,12 +49,7 @@ export default function ShutterAutomationPage() {
         sub={shutterHub.hero.sub}
         primaryCta={{ label: 'Request a site survey', href: contactHref }}
         secondaryCta={{ label: 'WhatsApp us', message: shutterHub.hero.whatsappMessage }}
-        image={{
-          src: '/images/shutter-automation/hub.jpg',
-          alt: 'Motorised rolling shutters closing over the windows of a Kerala home',
-          intent:
-            'Aluminium roller shutters part-way down over the windows of a Kerala house, rain starting outside',
-        }}
+        image={heroImage(HERO.src, HERO.alt, HERO.intent)}
       />
 
       {/* What it is */}
@@ -61,11 +62,11 @@ export default function ShutterAutomationPage() {
                 headline={shutterHub.intro.headline}
               />
             </div>
-            <div className="lg:col-span-7 flex flex-col gap-5">
+            <div className="flex flex-col gap-5 lg:col-span-7">
               {shutterHub.intro.paragraphs.map((para) => (
                 <p
                   key={para.slice(0, 40)}
-                  className="text-base md:text-lg text-slate-600 leading-relaxed"
+                  className="text-base leading-relaxed text-slate-600 md:text-lg"
                 >
                   {para}
                 </p>
@@ -90,11 +91,11 @@ export default function ShutterAutomationPage() {
                 className="flex flex-col gap-3 rounded-lg border border-white/10 bg-white/[0.02] p-8"
               >
                 <h3 className="text-2xl font-medium tracking-tight text-white">{m.title}</h3>
-                <p className="text-base text-slate-300 leading-relaxed">{m.body}</p>
+                <p className="text-base leading-relaxed text-slate-300">{m.body}</p>
               </div>
             ))}
           </div>
-          <p className="mt-8 max-w-3xl text-base text-slate-300 leading-relaxed">
+          <p className="mt-8 max-w-3xl text-base leading-relaxed text-slate-300">
             {shutterHub.motors.body}
           </p>
         </Container>
@@ -140,10 +141,13 @@ export default function ShutterAutomationPage() {
                 <h3 className="text-xl font-medium tracking-tight text-[color:var(--color-ink)]">
                   {item.title}
                 </h3>
-                <p className="text-sm text-slate-600 leading-relaxed">{item.blurb}</p>
+                <p className="text-sm leading-relaxed text-slate-600">{item.blurb}</p>
                 <span className="mt-auto inline-flex items-center gap-1.5 pt-2 text-sm font-medium text-[color:var(--color-electric)]">
                   See details
-                  <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight
+                    aria-hidden
+                    className="h-4 w-4 transition-transform group-hover:translate-x-1"
+                  />
                 </span>
               </Link>
             ))}
@@ -159,7 +163,7 @@ export default function ShutterAutomationPage() {
               eyebrow={shutterHub.shops.eyebrow}
               headline={shutterHub.shops.headline}
             />
-            <p className="mt-6 text-base md:text-lg leading-relaxed text-slate-600">
+            <p className="mt-6 text-base leading-relaxed text-slate-600 md:text-lg">
               {shutterHub.shops.body}
             </p>
             <Link
@@ -167,7 +171,10 @@ export default function ShutterAutomationPage() {
               className="group mt-6 inline-flex items-center gap-2 text-base font-medium text-[color:var(--color-electric)] hover:underline"
             >
               {shutterHub.shops.label}
-              <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              <ArrowRight
+                aria-hidden
+                className="h-4 w-4 transition-transform group-hover:translate-x-1"
+              />
             </Link>
           </div>
         </Container>
@@ -190,7 +197,7 @@ export default function ShutterAutomationPage() {
                         >
                           {row.label}
                         </th>
-                        <td className="whitespace-nowrap px-6 py-5 text-right font-mono text-lg font-medium tracking-tight text-[color:var(--color-ink)]">
+                        <td className="px-6 py-5 text-right font-mono text-lg font-medium tracking-tight whitespace-nowrap text-[color:var(--color-ink)]">
                           from {row.from}
                         </td>
                       </tr>
@@ -199,7 +206,7 @@ export default function ShutterAutomationPage() {
                 </table>
               </div>
             ) : (
-              <p className="rounded-lg border border-slate-200 bg-white px-6 py-5 text-base md:text-lg leading-relaxed text-[color:var(--color-ink)]">
+              <p className="rounded-lg border border-slate-200 bg-white px-6 py-5 text-base leading-relaxed text-[color:var(--color-ink)] md:text-lg">
                 {SHUTTER_NO_PRICE_NOTE}
               </p>
             )}
@@ -215,7 +222,7 @@ export default function ShutterAutomationPage() {
               eyebrow={shutterHub.power.eyebrow}
               headline={shutterHub.power.headline}
             />
-            <p className="mt-6 text-base md:text-lg text-slate-600 leading-relaxed">
+            <p className="mt-6 text-base leading-relaxed text-slate-600 md:text-lg">
               {shutterHub.power.body}
             </p>
           </div>
@@ -240,7 +247,7 @@ export default function ShutterAutomationPage() {
                 <h3 className="text-lg font-medium tracking-tight text-[color:var(--color-ink)]">
                   {l.label}
                 </h3>
-                <p className="text-sm text-slate-600 leading-relaxed">{l.why}</p>
+                <p className="text-sm leading-relaxed text-slate-600">{l.why}</p>
               </Link>
             ))}
           </div>

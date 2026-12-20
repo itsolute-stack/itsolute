@@ -105,7 +105,7 @@ export const LP_MESH = {
   heroImage: {
     desktop: '/images/lp/lp-mesh-hero.jpg',
     mobile: '/images/lp/lp-mesh-hero-mobile.jpg',
-    alt: 'A mesh WiFi unit on a shelf in a Kerala home',
+    alt: 'Family using a tablet, laptop and TV in a Kerala living room, with a mesh WiFi unit on the shelf',
   },
 }
 

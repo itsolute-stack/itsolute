@@ -481,7 +481,7 @@ export const lpShutterAutomation: LpPage = {
     'Hi ITSolute, I want a quote for automatic shutters at my home in {district}.',
   heroImage: {
     src: '/images/lp/shutter-hero.jpg',
-    alt: 'Motorised roller shutters closing over the windows of a home',
+    alt: 'Man on a sit-out chair closing his home’s roller shutters with a remote as rain clouds gather',
   },
   pain: {
     heading: 'Four reasons homes fit them',
@@ -513,21 +513,21 @@ export const lpShutterAutomation: LpPage = {
         bestFor:
           'Aluminium roller shutters over your windows, for security, rain and the afternoon sun. Group control on selected models closes the whole house at once.',
         preset: 'Windows',
-        image: { src: '/images/lp/shutter-window.jpg', alt: 'Roller shutter closing over a house window' },
+        image: { src: '/images/lp/shutter-window.jpg', alt: 'Aluminium roller shutter half closed over a lit window of a Kerala home' },
       },
       {
         label: 'Car porch & garage',
         bestFor:
           'Opened from the driver’s seat so nobody gets out in the rain. The shutter most Kerala homes automate first.',
         preset: 'Car porch or garage',
-        image: { src: '/images/lp/shutter-porch.jpg', alt: 'Shutter rising at the car porch of a house' },
+        image: { src: '/images/lp/shutter-porch.jpg', alt: 'Motorised roller shutter opening at a car porch in heavy rain, a car inside' },
       },
       {
         label: 'Balcony & sit-out',
         bestFor:
           'Close an open sit-out into a secure, rain-proof room at night, with perforated shutters that keep the air moving.',
         preset: 'Balcony or sit-out',
-        image: { src: '/images/lp/shutter-balcony.jpg', alt: 'Perforated shutter across the sit-out of a house' },
+        image: { src: '/images/lp/shutter-balcony.jpg', alt: 'Perforated aluminium shutter closed across a sit-out, lit by wall lights at dusk' },
       },
     ],
   },
@@ -544,8 +544,8 @@ export const lpShutterAutomation: LpPage = {
     addOns:
       'Add-ons quoted at the survey: extra remotes, group control to close the house from one button, timers while you are away, app and voice control — all on selected models — plus safety sensors on selected models and an AMC.',
     images: [
-      { src: '/images/lp/shutter-motor.jpg', alt: 'Tubular motor inside a rolling shutter barrel' },
-      { src: '/images/lp/shutter-remote.jpg', alt: 'Remote control closing a house shutter' },
+      { src: '/images/lp/shutter-motor.jpg', alt: 'Technician fitting a tubular motor into the barrel of a rolling shutter' },
+      { src: '/images/lp/shutter-remote.jpg', alt: 'Hand pressing a remote to close a roller shutter over a house window' },
     ],
   },
   retrofit: {

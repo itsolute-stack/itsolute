@@ -209,7 +209,7 @@ export default async function PostPage({
                 fill
                 sizes="(max-width: 768px) 100vw, 768px"
                 className="object-cover"
-                priority
+                preload
               />
             </div>
           ) : null}

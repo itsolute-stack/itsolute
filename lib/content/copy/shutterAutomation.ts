@@ -208,7 +208,7 @@ export const shutterProducts: Record<string, EntranceProduct> = {
     whatsappMessage: 'Hi ITSolute, I want automatic window shutters for my home.',
     heroIntent:
       'Aluminium roller shutter coming down over a window of a Kerala home, remote in hand',
-    heroAlt: 'Motorised aluminium roller shutter over a window of a Kerala home',
+    heroAlt: 'Roller shutter half closed over a large living-room window of a Kerala home, rain outside',
     hero: {
       eyebrow: 'WINDOW SHUTTERS · KERALA',
       headline: 'Motorised Window Rolling Shutters for Kerala Homes',
@@ -354,7 +354,7 @@ export const shutterProducts: Record<string, EntranceProduct> = {
     whatsappMessage: 'Hi ITSolute, I want motorised shutters for my balcony or sit-out.',
     heroIntent:
       'Perforated roller shutter half-closed across the sit-out of a Kerala house in the evening',
-    heroAlt: 'Motorised perforated shutter across the sit-out of a Kerala home',
+    heroAlt: 'Perforated roller shutter half closed across the first-floor balcony of a Kerala home at night',
     hero: {
       eyebrow: 'BALCONY & SIT-OUT · KERALA',
       headline: 'Motorised Shutters for Balconies & Sit-outs',
@@ -499,7 +499,7 @@ export const shutterProducts: Record<string, EntranceProduct> = {
     whatsappMessage: 'Hi ITSolute, I want an automatic shutter for my shop.',
     heroIntent:
       'Motorised rolling shutter opening at a Kerala shopfront in the morning, shopkeeper holding a remote',
-    heroAlt: 'Automatic rolling shutter opening at a shopfront in Kerala',
+    heroAlt: 'Rolling shutter raised over a grocery shopfront on a Kerala street',
     hero: {
       eyebrow: 'SHOP SHUTTERS · KERALA',
       headline: 'Automatic Shop Shutter Installation in Kerala',
@@ -644,7 +644,7 @@ export const shutterProducts: Record<string, EntranceProduct> = {
     whatsappMessage: 'Hi ITSolute, I want an automatic rolling shutter for my home garage.',
     heroIntent:
       'Rolling shutter rising at a Kerala house car porch in the rain, car waiting with headlights on',
-    heroAlt: 'Automatic rolling shutter opening at the car porch of a Kerala home',
+    heroAlt: 'Automatic rolling shutter raised at the garage of a Kerala home, a car on the wet driveway',
     hero: {
       eyebrow: 'CAR PORCH & GARAGE · KERALA',
       headline: 'Automatic Car Porch & Garage Rolling Shutters',
@@ -789,7 +789,7 @@ export const shutterProducts: Record<string, EntranceProduct> = {
     whatsappMessage: 'Hi ITSolute, I want to motorise my existing rolling shutter.',
     heroIntent:
       'Technician fitting a side motor to an existing rolling shutter barrel at a Kerala shop',
-    heroAlt: 'Side motor being fitted to an existing rolling shutter in Kerala',
+    heroAlt: 'Technician on a ladder fitting a motor to an existing rolling shutter',
     hero: {
       eyebrow: 'RETROFIT · KERALA',
       headline: 'Convert Your Manual Rolling Shutter to Automatic',

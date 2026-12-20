@@ -21,6 +21,7 @@ import { SITE_URL } from '@/lib/content/site'
 import { NO_PRICE_NOTE } from '@/lib/content/entrancePricing'
 import type { EntranceProduct } from '@/lib/content/copy/entranceAutomation'
 import type { ClusterSlug } from '@/lib/content/clusters'
+import { heroImage } from '@/lib/localImage'
 
 /**
  * The product page used by both /entrance-automation/[slug] and
@@ -113,14 +114,13 @@ export function ProductPage({
         primaryCta={{ label: ctaLabel, href: contactHref }}
         ctaNote={ctaNote}
         secondaryCta={{ label: 'WhatsApp us', message: p.whatsappMessage }}
-        image={{
-          src: p.heroSrc ?? `/images/${imageDir}/${slug}.jpg`,
-          alt: p.heroAlt ?? `${p.serviceName} across Kerala by ITSolute`,
-          // Only set on products whose photo does not exist yet, so they fall
-          // back to a styled block instead of a broken image. Products with a
-          // real photo leave it undefined and render through next/image.
-          intent: p.heroIntent,
-        }}
+        // The real photo when the file is in /public (at its true size), else
+        // the styled placeholder described by heroIntent. Decided per build.
+        image={heroImage(
+          productHeroSrc(p, imageDir),
+          p.heroAlt ?? `${p.serviceName} across Kerala by ITSolute`,
+          p.heroIntent,
+        )}
       />
 
       {/* What we install */}
@@ -445,4 +445,9 @@ export function ProductPage({
       />
     </>
   )
+}
+
+/** Hero photo path for a product: its own heroSrc, else `/images/<dir>/<slug>.jpg`. */
+export function productHeroSrc(p: EntranceProduct, imageDir: string) {
+  return p.heroSrc ?? `/images/${imageDir}/${p.slug}.jpg`
 }

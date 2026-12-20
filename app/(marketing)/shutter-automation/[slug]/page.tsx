@@ -5,7 +5,8 @@ import { ArrowRight } from 'lucide-react'
 import { Container } from '@/components/layout/Container'
 import { Section } from '@/components/layout/Section'
 import { SectionHeader } from '@/components/shared/SectionHeader'
-import { ProductPage } from '@/components/products/ProductPage'
+import { ProductPage, productHeroSrc } from '@/components/products/ProductPage'
+import { ogImagesIfPresent } from '@/lib/localImage'
 import {
   getShutterProduct,
   getAllShutterSlugs,
@@ -33,6 +34,10 @@ export async function generateMetadata({
       title: p.metaTitle,
       description: p.metaDescription,
       url: `${SITE_URL}/shutter-automation/${slug}`,
+      images: ogImagesIfPresent(
+        productHeroSrc(p, 'shutter-automation'),
+        p.heroAlt ?? p.serviceName,
+      ),
     },
   }
 }
@@ -48,9 +53,7 @@ export default async function ShutterProductPage({
 
   // The other two shutter jobs, so no product page is a dead end and each has
   // inbound links from its siblings rather than only from the hub.
-  const siblings = shutterHub.products.items.filter(
-    (i) => i.href !== `/shutter-automation/${slug}`,
-  )
+  const siblings = shutterHub.products.items.filter((i) => i.href !== `/shutter-automation/${slug}`)
 
   return (
     <ProductPage
@@ -70,10 +73,7 @@ export default async function ShutterProductPage({
       extraSection={
         <Section theme="light" size="md">
           <Container>
-            <SectionHeader
-              eyebrow="ALSO IN SHUTTER AUTOMATION"
-              headline="The other two jobs."
-            />
+            <SectionHeader eyebrow="ALSO IN SHUTTER AUTOMATION" headline="The other two jobs." />
             <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-5">
               {siblings.map((sib) => (
                 <Link

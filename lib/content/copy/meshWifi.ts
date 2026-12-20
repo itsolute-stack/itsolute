@@ -282,7 +282,7 @@ export const meshChildren: Record<string, MeshChild> = {
     whatsappMessage: 'Hi ITSolute, I want a TP-Link Deco mesh set up at home.',
     heroSrc: '/images/mesh-wifi/mesh-unit-shelf.jpg',
     heroIntent: 'A white TP-Link Deco unit on a shelf in a Kerala living room',
-    heroAlt: 'A TP-Link Deco mesh unit on a living-room shelf',
+    heroAlt: 'White mesh WiFi unit on a wooden shelf beside a brass lamp in a Kerala home',
     hero: {
       eyebrow: 'TP-LINK DECO \u00b7 KERALA',
       headline: 'TP-Link Deco mesh, supplied and set up',
@@ -401,7 +401,7 @@ export const meshChildren: Record<string, MeshChild> = {
     whatsappMessage: 'Hi ITSolute, I am not sure whether I need an extender or mesh WiFi.',
     heroSrc: '/images/mesh-wifi/extender-vs-mesh.jpg',
     heroIntent: 'A plug-in WiFi extender beside a mesh unit, on a table in a Kerala home',
-    heroAlt: 'A WiFi extender next to a mesh WiFi unit',
+    heroAlt: 'Split view: a plug-in WiFi extender in a hallway socket, and a mesh WiFi unit on a bedroom desk',
     hero: {
       eyebrow: 'EXTENDER OR MESH \u00b7 KERALA',
       headline: 'WiFi extender or mesh? Get the right fix installed',
@@ -520,7 +520,7 @@ export const meshChildren: Record<string, MeshChild> = {
     heroSrc: '/images/mesh-wifi/isp-router-mesh.jpg',
     heroIntent:
       'An ISP fibre router on a shelf with a mesh unit connected beside it by a short cable',
-    heroAlt: 'An ISP fibre router connected to a mesh WiFi unit',
+    heroAlt: 'Fibre router with two antennas connected by cable to a white mesh WiFi unit on a wooden cabinet',
     hero: {
       eyebrow: 'MESH WITH YOUR ISP \u00b7 KERALA',
       headline: 'Mesh WiFi with your Jio, Kerala Vision, Asianet or BSNL router',
@@ -640,7 +640,7 @@ export const meshChildren: Record<string, MeshChild> = {
     heroSrc: '/images/mesh-wifi/ethernet-backhaul.jpg',
     heroIntent:
       'A mesh unit on a stairwell landing of a two-storey Kerala house, with a cable running to it',
-    heroAlt: 'A mesh WiFi unit on the stairwell landing of a two-storey house',
+    heroAlt: 'Mesh WiFi unit on the upper landing of a staircase, its cable running down the wall in white conduit',
     hero: {
       eyebrow: 'MULTI-FLOOR HOMES \u00b7 KERALA',
       headline: 'WiFi for two- and three-storey homes and villas',
@@ -755,7 +755,7 @@ export const meshChildren: Record<string, MeshChild> = {
     whatsappMessage: 'Hi ITSolute, my WiFi has dead zones at home.',
     heroSrc: '/images/mesh-wifi/technician-install.jpg',
     heroIntent: 'A technician placing a mesh unit on a cabinet in a Kerala home',
-    heroAlt: 'A technician setting up a mesh WiFi unit in a home',
+    heroAlt: 'Technician setting up a mesh WiFi unit on a stairwell shelf while the homeowner watches',
     hero: {
       eyebrow: 'DEAD ZONES \u00b7 KERALA',
       headline: 'Fix slow WiFi and dead zones at home',
@@ -1019,7 +1019,7 @@ export const meshDistricts: Record<string, MeshDistrict> = {
     metaDescription: `Mesh WiFi installed in Kottayam, Pala, Changanassery and Ettumanoor, from our Parthas Lane workshop. ${META_PRICE}.`,
     heroImage: {
       src: '/images/mesh-wifi/kottayam-home.jpg',
-      alt: 'A two-storey house in Kottayam',
+      alt: 'Two-storey Kottayam house with a tiled roof and a laterite compound wall, among tall trees',
       intent: 'A two-storey RCC house in Kottayam with a sit-out, late afternoon',
     },
     hero: {
@@ -1117,7 +1117,7 @@ export const meshDistricts: Record<string, MeshDistrict> = {
     metaDescription: `Mesh WiFi for Kochi flats and villas in Kakkanad, Edappally, Aluva and Tripunithura, placed for concrete walls. ${META_PRICE}.`,
     heroImage: {
       src: '/images/mesh-wifi/kochi-flat.jpg',
-      alt: 'A long corridor inside a Kochi apartment',
+      alt: 'Living room and corridor of a Kochi flat, with a mesh WiFi unit on a console table',
       intent: 'The long corridor of a Kochi apartment, router visible at the far end by the door',
     },
     hero: {
@@ -1215,7 +1215,7 @@ export const meshDistricts: Record<string, MeshDistrict> = {
     metaDescription: `Mesh WiFi for long Alappuzha homes, outhouses and homestays in Cherthala, Kayamkulam, Mavelikara and Haripad. ${META_PRICE}.`,
     heroImage: {
       src: '/images/mesh-wifi/alappuzha-home.jpg',
-      alt: 'A long single-floor house in Alappuzha',
+      alt: 'Tiled-roof home on the bank of a backwater in Alappuzha, coconut palms along the water',
       intent:
         'A long single-storey house in Alappuzha with an outhouse beside it and coconut palms',
     },
@@ -1314,7 +1314,7 @@ export const meshDistricts: Record<string, MeshDistrict> = {
     metaDescription: `Mesh WiFi for Thiruvalla, Adoor, Kozhencherry and Ranni homes, set up over WhatsApp for families abroad. ${META_PRICE}.`,
     heroImage: {
       src: '/images/mesh-wifi/pathanamthitta-home.jpg',
-      alt: 'A large two-storey house in Pathanamthitta',
+      alt: 'Large house with a gated driveway, wet after rain, in Pathanamthitta',
       intent: 'A large two-storey family house in Thiruvalla with closed windows, gate in front',
     },
     hero: {

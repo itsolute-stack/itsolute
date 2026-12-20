@@ -80,8 +80,7 @@ export const bangaloreServices: Record<string, EntranceProduct> = {
     whatsappMessage: 'Hi ITSolute, I want an automatic gate quote in Bangalore.',
     heroIntent:
       'Automatic sliding gate opening at the entrance of a Bengaluru villa, remote control visible',
-    heroAlt:
-      'Automatic gate opening at the entrance of a villa in Bengaluru',
+    heroAlt: 'Automatic swing gate opening onto the driveway of a modern house in Bengaluru',
     hero: {
       eyebrow: 'GATE AUTOMATION · BENGALURU',
       headline: 'Automatic Gate & Gate Automation Systems in Bangalore',
@@ -230,7 +229,7 @@ export const bangaloreServices: Record<string, EntranceProduct> = {
     whatsappMessage: 'Hi ITSolute, I want a sliding gate motor quote in Bangalore.',
     heroIntent:
       'Rack-driven sliding gate motor mounted on a plinth beside a sliding gate at a Bengaluru home',
-    heroAlt: 'Sliding gate motor mounted beside the track of a gate in Bengaluru',
+    heroAlt: 'Black slatted sliding gate with its motor beside the track at a Bengaluru house',
     hero: {
       eyebrow: 'SLIDING GATES · BENGALURU',
       headline: 'Automatic Sliding Gate Motor Installation in Bangalore',
@@ -379,7 +378,7 @@ export const bangaloreServices: Record<string, EntranceProduct> = {
     whatsappMessage: 'Hi ITSolute, I want a swing gate opener quote in Bangalore.',
     heroIntent:
       'Arm motor fitted to the hinge post of a double swing gate at a Bengaluru house, gate opening inward',
-    heroAlt: 'Arm motor opening a double swing gate at a house in Bengaluru',
+    heroAlt: 'Wooden-panel double swing gate held open by arm motors at a Bengaluru house',
     hero: {
       eyebrow: 'SWING GATES · BENGALURU',
       headline: 'Automatic Swing Gate Openers in Bangalore — Single & Double',
@@ -528,8 +527,7 @@ export const bangaloreServices: Record<string, EntranceProduct> = {
     whatsappMessage: 'Hi ITSolute, I want a roller gate motor quote in Bangalore.',
     heroIntent:
       'Wheel-drive motor at the bottom of a swing gate leaf rolling along a sloped driveway in Bengaluru',
-    heroAlt:
-      'Wheel-drive roller gate motor at the base of a gate leaf on a sloped Bengaluru driveway',
+    heroAlt: 'Double gate with a wheel-drive motor at the base of each leaf, at a Bengaluru house',
     hero: {
       eyebrow: 'ROLLER GATES · BENGALURU',
       headline: 'Wheel-Drive Roller Gate Motors in Bangalore',
@@ -678,7 +676,7 @@ export const bangaloreServices: Record<string, EntranceProduct> = {
     whatsappMessage: 'Hi ITSolute, I want a boom barrier quote in Bangalore.',
     heroIntent:
       'Boom barrier arm raised at the vehicle entrance of a Bengaluru apartment complex with a guard cabin beside it',
-    heroAlt: 'Boom barrier at the vehicle entrance of an apartment complex in Bengaluru',
+    heroAlt: 'Boom barrier raised for a car at an apartment entrance in Bengaluru, a guard cabin beside it',
     hero: {
       eyebrow: 'BOOM BARRIERS · BENGALURU',
       headline: 'Automatic Boom Barriers for Apartments, Offices & Parking',
@@ -828,7 +826,7 @@ export const bangaloreServices: Record<string, EntranceProduct> = {
     whatsappMessage: 'Hi ITSolute, my automatic gate in Bangalore needs service.',
     heroIntent:
       'Technician servicing the motor of an automatic sliding gate at a Bengaluru property, cover removed',
-    heroAlt: 'Technician servicing an automatic gate motor in Bengaluru',
+    heroAlt: 'Technician servicing the motor of a sliding gate in Bengaluru, his toolbox open beside him',
     hero: {
       eyebrow: 'SERVICE & AMC · BENGALURU',
       headline: 'Automatic Gate Service, Repair & AMC in Bangalore',
@@ -979,7 +977,7 @@ export const bangaloreServices: Record<string, EntranceProduct> = {
     whatsappMessage: 'Hi ITSolute, I want a video door phone in Bangalore.',
     heroIntent:
       'Indoor video door phone monitor in a Bengaluru apartment hallway showing a visitor at the lobby panel',
-    heroAlt: 'Video door phone monitor in a Bengaluru flat showing a visitor at the entrance panel',
+    heroAlt: 'Resident answering a video door phone indoors while a visitor waits at the gate panel',
     hero: {
       eyebrow: 'VIDEO DOOR PHONES · BENGALURU',
       headline: 'Video Door Phone Installation in Bangalore',
@@ -1130,7 +1128,7 @@ export const bangaloreServices: Record<string, EntranceProduct> = {
     whatsappMessage: 'Hi ITSolute, I want a smart door lock in Bangalore.',
     heroIntent:
       'Smart door lock with fingerprint reader and keypad on the front door of a Bengaluru apartment',
-    heroAlt: 'Smart door lock with a fingerprint reader on a flat door in Bengaluru',
+    heroAlt: 'Finger on the fingerprint reader of a smart door lock on a wooden flat door',
     hero: {
       eyebrow: 'SMART DOOR LOCKS · BENGALURU',
       headline: 'Smart Door Lock Installation in Bangalore',
@@ -1280,7 +1278,7 @@ export const bangaloreServices: Record<string, EntranceProduct> = {
     whatsappMessage: 'Hi ITSolute, I want automatic rolling shutters for my home in Bangalore.',
     heroIntent:
       'Aluminium roller shutters closed over the ground-floor windows of an independent house in Bengaluru',
-    heroAlt: 'Motorised roller shutters over the windows of an independent house in Bengaluru',
+    heroAlt: 'House in Bengaluru at dusk with roller shutters over its windows and the garage shutter open',
     hero: {
       eyebrow: 'ROLLING SHUTTERS \u00b7 BENGALURU',
       headline: 'Automatic Rolling Shutters for Homes in Bangalore',

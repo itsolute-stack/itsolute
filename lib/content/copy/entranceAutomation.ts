@@ -231,9 +231,10 @@ export type EntranceProduct = {
   /** Optional YouTube video. Leave undefined and nothing renders. */
   video?: PageVideo
   /**
-   * Set only while the hero photo does not exist yet: the hero then renders
-   * through PlaceholderImage, which falls back to a styled block instead of a
-   * broken image. Delete the field once the photo is in place.
+   * Describes the photo the hero should show. Used only while the file is
+   * missing: ProductPage checks /public at build time and renders the real
+   * photo when it exists, else a styled placeholder (with this as the dev
+   * TODO chip). Safe to leave in place once the photo lands.
    */
   heroIntent?: string
   /**

@@ -27,12 +27,13 @@ import {
   inr,
 } from '@/lib/content/meshPricing'
 import { SITE_URL } from '@/lib/content/site'
-import { ogImagesIfPresent } from '@/lib/ogImage'
+import { heroImage, ogImagesIfPresent } from '@/lib/localImage'
+import { LocalPhoto } from '@/components/shared/LocalPhoto'
 import { serviceSchema, faqSchema, breadcrumbSchema, productOffersSchema } from '@/lib/schema'
 
 const HERO = {
   src: '/images/mesh-wifi/mesh-wifi-hero.jpg',
-  alt: 'Mesh WiFi units placed on two floors of a Kerala home',
+  alt: 'Two-storey Kerala home with tiled roofs and lit verandas at dusk',
   intent:
     'A two-storey Kerala home in cross-section feel: one mesh unit by the router downstairs, one on the stairwell landing',
 }
@@ -62,7 +63,7 @@ export default function MeshWifiHubPage() {
         primaryCta={{ label: MESH_CTA_LABEL, href: MESH_CONTACT }}
         ctaNote={MESH_CTA_NOTE}
         secondaryCta={{ label: 'WhatsApp us', message: meshHub.hero.whatsappMessage }}
-        image={HERO}
+        image={heroImage(HERO.src, HERO.alt, HERO.intent)}
       />
 
       {/* Packages, from lib/content/meshPricing.ts */}
@@ -124,6 +125,15 @@ export default function MeshWifiHubPage() {
             eyebrow={meshHub.extenderVsMesh.eyebrow}
             headline={meshHub.extenderVsMesh.headline}
           />
+          <div className="mt-10 max-w-3xl">
+            <LocalPhoto
+              src="/images/mesh-wifi/extender-vs-mesh.jpg"
+              alt="Split view: a plug-in WiFi extender in a hallway socket, and a mesh WiFi unit on a bedroom desk"
+              sizes="(max-width: 768px) 100vw, 768px"
+              fallbackAspect="aspect-[16/9]"
+              className="rounded-lg"
+            />
+          </div>
           <CompareTable />
           <Link
             href="/mesh-wifi/wifi-extender"
@@ -210,7 +220,20 @@ export default function MeshWifiHubPage() {
       {/* Process */}
       <Section theme="cream">
         <Container>
-          <SectionHeader eyebrow="HOW IT GOES" headline="From a message to WiFi upstairs." />
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
+            <div className="lg:col-span-7">
+              <SectionHeader eyebrow="HOW IT GOES" headline="From a message to WiFi upstairs." />
+            </div>
+            <div className="lg:col-span-5">
+              <LocalPhoto
+                src="/images/mesh-wifi/technician-install.jpg"
+                alt="Technician setting up a mesh WiFi unit on a stairwell shelf while the homeowner watches"
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                fallbackAspect="aspect-[4/3]"
+                className="rounded-lg"
+              />
+            </div>
+          </div>
           <ol className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
             {meshHub.process.map((s) => (
               <li

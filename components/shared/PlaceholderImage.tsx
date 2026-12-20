@@ -63,7 +63,7 @@ export function PlaceholderImage({
           sizes={sizes ?? '100vw'}
           quality={85}
           className="object-cover"
-          priority={priority}
+          preload={priority}
           onError={() => setErrored(true)}
         />
       ) : (
@@ -75,16 +75,17 @@ export function PlaceholderImage({
           sizes={sizes}
           quality={85}
           className="h-full w-full object-cover"
-          priority={priority}
+          preload={priority}
           onError={() => setErrored(true)}
         />
       )}
       {isDev && intent ? (
         <span
           aria-hidden
-          className="absolute left-2 top-2 z-10 rounded bg-amber-400/95 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-black"
+          className="absolute top-2 left-2 z-10 rounded bg-amber-400/95 px-2 py-1 font-mono text-[10px] tracking-wider text-black uppercase"
         >
-          {showFallback ? 'TODO: image missing — ' : 'TODO: '}{intent}
+          {showFallback ? 'TODO: image missing — ' : 'TODO: '}
+          {intent}
         </span>
       ) : null}
     </div>
@@ -107,11 +108,7 @@ function FallbackBlock({ fill, alt }: { fill?: boolean; alt: string }) {
         fill ? 'absolute inset-0' : 'h-full w-full',
       )}
     >
-      <ImageIcon
-        aria-hidden
-        className="h-10 w-10 text-slate-400"
-        strokeWidth={1.5}
-      />
+      <ImageIcon aria-hidden className="h-10 w-10 text-slate-400" strokeWidth={1.5} />
     </div>
   )
 }
